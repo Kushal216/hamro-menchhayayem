@@ -69,7 +69,7 @@ const NavigationComponents = ({ children }) => {
             <aside
               ref={menuRef}
               className={
-                `fixed top-17 right-0 z-50 h-[calc(100vh-4.25rem)] w-72 bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
+                `fixed top-16 right-0 z-50 h-[calc(100vh-4rem)] w-72 bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
                   isMenuOpen ? 'translate-x-0' : 'translate-x-full'
                 }`
               }
@@ -83,7 +83,7 @@ const NavigationComponents = ({ children }) => {
         )}
 
         {menuNeeded && (
-          <aside className="hidden lg:block lg:w-fit xl:w-50 bg-[#cacaca] min-h-screen pt-0 static">
+          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 bg-[#E5E7EB] lg:block">
             <Menubar />
           </aside>
         )}
