@@ -1,107 +1,64 @@
 'use client';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+
+import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { RiArrowLeftWideFill, RiArrowRightWideFill } from 'react-icons/ri';
 
-const HeroImage = () => {
-  const heroPhotos = [
-    { src: '/images/hero-images/hero0.webp', title: 'हाम्रो मोराहाङ्ग बजार' },
-    { src: '/images/hero-images/hero1.webp', title: 'पालिका कार्यलय' },
-    { src: '/images/hero-images/hero3.webp', title: 'गौखुरिधाम' },
-    { src: '/images/hero-images/hero2.webp', title: 'ऐतिहासिक गुम्बा' },
-    { src: '/images/hero-images/hero4.webp', title: 'पालिका सदस्यहरु' },
-    { src: '/images/hero-images/hero5.webp', title: 'धान नाच' },
-  ];
+const heroPhotos = [
+  { src: '/images/hero-images/hero0.webp', title: 'हाम्रो मोराहाङ्ग बजार' },
+  { src: '/images/hero-images/hero1.webp', title: 'पालिका कार्यलय' },
+  { src: '/images/hero-images/hero3.webp', title: 'गौखुरिधाम' },
+  { src: '/images/hero-images/hero2.webp', title: 'ऐतिहासिक गुम्बा' },
+  { src: '/images/hero-images/hero4.webp', title: 'पालिका सदस्यहरु' },
+  { src: '/images/hero-images/hero5.webp', title: 'धान नाच' },
+];
 
+export default function HeroImage() {
   const [heroIndex, setHeroIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const intervalRef = useRef(null);
-
-  const showNextImage = useCallback(() => {
-    setHeroIndex((prev) => (prev + 1) % heroPhotos.length);
-  }, [heroPhotos.length]);
-
-  const showPreviousImage = useCallback(() => {
-    setHeroIndex((prev) => (prev - 1 + heroPhotos.length) % heroPhotos.length);
-  }, [heroPhotos.length]);
+  const showNextImage = useCallback(() => setHeroIndex((index) => (index + 1) % heroPhotos.length), []);
+  const showPreviousImage = useCallback(() => setHeroIndex((index) => (index - 1 + heroPhotos.length) % heroPhotos.length), []);
 
   useEffect(() => {
-    if (isPaused) return;
-    intervalRef.current = setInterval(showNextImage, 3000);
-    return () => clearInterval(intervalRef.current);
+    if (isPaused) return undefined;
+    const interval = setInterval(showNextImage, 5000);
+    return () => clearInterval(interval);
   }, [isPaused, showNextImage]);
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') showPreviousImage();
-      if (e.key === 'ArrowRight') showNextImage();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showNextImage, showPreviousImage]);
-
-  const photo = heroPhotos[heroIndex];
-  const nextPhoto = heroPhotos[(heroIndex + 1) % heroPhotos.length];
-
   return (
-    <div
-      className="relative w-full aspect-video xl:aspect-5/2 select-none"
+    <section
+      aria-label="प्रमुख दृश्यहरू"
+      aria-roledescription="carousel"
+      className="relative aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-lg bg-[#00796B] shadow-sm lg:aspect-[16/7] lg:min-h-[320px]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <Image
-        sizes="(max-width: 768px) 100vw, 50vw"
-        src={photo.src}
-        alt={photo.title}
+        key={heroPhotos[heroIndex].src}
+        src={heroPhotos[heroIndex].src}
+        alt={heroPhotos[heroIndex].title}
         fill
-        priority
+        priority={heroIndex === 0}
+        sizes="(max-width: 768px) 100vw, 1200px"
         className="object-cover"
       />
-      <Image
-        src={nextPhoto.src}
-        alt=""
-        fill
-        className="object-cover absolute opacity-0"
-        priority={false}
-      />
-
-      <div className="arrows absolute text-white flex justify-between w-full font-bold top-[35%]">
-        <button
-          onClick={showPreviousImage}
-          aria-label="Previous slide"
-          className="p-1 pl-0 rounded-r-sm h-10 md:h-fit hover:bg-[#FFFFFF50] min-w-[44px] min-h-[44px] flex items-center justify-center"
-        >
-          <RiArrowLeftWideFill className="h-full text-2xl md:text-[48px]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#111827cc] via-[#11182730] to-transparent" />
+      <h1 className="absolute inset-x-4 bottom-12 text-left text-[22px] font-bold text-white drop-shadow md:inset-x-6 md:bottom-12 md:text-[28px] lg:inset-x-8 lg:bottom-10">
+        {heroPhotos[heroIndex].title}
+      </h1>
+      <div className="pointer-events-none absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:px-3">
+        <button type="button" onClick={showPreviousImage} aria-label="अघिल्लो दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow hover:bg-white md:size-10">
+          <RiArrowLeftWideFill className="text-2xl" />
         </button>
-        <button
-          onClick={showNextImage}
-          aria-label="Next slide"
-          className="p-1 pr-0 rounded-l-sm h-10 md:h-fit hover:bg-[#FFFFFF50] min-w-[44px] min-h-[44px] flex items-center justify-center"
-        >
-          <RiArrowRightWideFill className="h-full text-2xl md:text-[48px]" />
+        <button type="button" onClick={showNextImage} aria-label="अर्को दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow hover:bg-white md:size-10">
+          <RiArrowRightWideFill className="text-2xl" />
         </button>
       </div>
-
-      <div className="gradient h-30 md:h-40 pt-10 bg-linear-to-t from-[#00000090] to-[#00000000]  absolute bottom-0 w-full text-center text-white">
-        <div className="text text-3xl  md:text-5xl font-bold ">
-          {photo.title}
-        </div>
-
-        <div className="flex justify-center gap-2 mt-2">
-          {heroPhotos.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setHeroIndex(index)}
-              aria-label={`Go to slide ${index + 1}: ${heroPhotos[index].title}`}
-              className={`w-3 h-3 rounded-full transition-all ${
-                index === heroIndex ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/75'
-              }`}
-            />
-          ))}
-        </div>
+      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 flex items-center gap-1 md:bottom-4 md:right-6 md:gap-2">
+        {heroPhotos.map((photo, index) => (
+          <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => setHeroIndex(index)} className={`h-2 rounded-full transition-colors ${index === heroIndex ? 'w-5 bg-[#F97316] md:w-6' : 'w-2 bg-white/70 hover:bg-white'}`} />
+        ))}
       </div>
-    </div>
+    </section>
   );
-};
-
-export default HeroImage;
+}

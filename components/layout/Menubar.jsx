@@ -1,51 +1,33 @@
 'use client';
+
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { MdAccountBalance, MdCall, MdCampaign, MdHome, MdInfo, MdLandscape, MdMenuBook, MdSchool, MdTempleHindu } from 'react-icons/md';
 
-const Menubar = ({ closeMenu }) => {
+const links = [
+  { href: '/', label: 'गृहपृष्ठ', Icon: MdHome },
+  { href: '/places', label: 'पर्यटकीय स्थलहरू', Icon: MdLandscape },
+  { href: '/cultures', label: 'सांस्कृतिक पहिचान', Icon: MdTempleHindu },
+  { href: '/schools', label: 'विद्यालयहरू', Icon: MdSchool },
+  { href: '/literature', label: 'लेखहरू', Icon: MdMenuBook },
+  { href: '/suchanaharu', label: 'सूचनाहरू', Icon: MdCampaign },
+  { href: '/municipality', label: 'पालिका विवरण', Icon: MdAccountBalance },
+  { href: '/about', label: 'हाम्रो बारेमा', Icon: MdInfo },
+  { href: '/contact', label: 'सम्पर्क', Icon: MdCall },
+];
+
+export default function Menubar({ closeMenu }) {
   const pathname = usePathname();
-  const router = useRouter();
-
-  const links = [
-    { href: '/', label: 'गृहपृष्ठ' },
-    { href: '/places', label: 'पर्यटकिय स्थलहरु' },
-    { href: '/cultures', label: 'सांस्कृितिक पहिचान' },
-    { href: '/schools', label: 'विद्यालयहरु' },
-    { href: '/literature', label: 'साहित्य' },
-    { href: '/municipality', label: 'पालिका विवरण' },
-    { href: '/about', label: 'हाम्रो बारेमा' },
-    { href: '/contact', label: 'सम्पर्क' },
-  ];
-
-  const [activeLink, setActiveLink] = useState(pathname);
-
-  useEffect(() => {
-    setActiveLink(pathname);
-  }, [pathname]);
-
   return (
-    <nav className="border border-[#00000000] box-border min-w-fit text-xl shadow-xl bg-white lg:bg-[#cacaca] rounded-b-xl lg:rounded-none lg:w-fit xl:w-full lg:static lg:h-full">
-      <ul className="flex flex-col">
-        {links.map((link) => {
-          const isActive = activeLink === link.href;
-
+    <nav className="box-border min-w-fit rounded-b-xl bg-white text-base shadow-xl lg:h-[calc(100vh-4rem)] lg:rounded-none lg:bg-[#E5E7EB] lg:shadow-none">
+      <ul className="flex flex-col gap-1 px-2 py-3 lg:px-0 lg:py-4">
+        {links.map(({ href, label, Icon }) => {
+          const isActive = pathname === href;
           return (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={
-                  'whitespace-nowrap inline-block w-full hover:bg-[#dadada] flex-1 px-3 my-2 py-1 ' +
-                  (isActive
-                    ? 'bg-[#eaeaea] md:bg-[#b3b3b3] font-bold box-border border-l-5 pl-2 border-[#FF3B00]'
-                    : '')
-                }
-                onClick={() => {
-                  setActiveLink(link.href);
-                  if (closeMenu) closeMenu();
-                }}
-              >
-                {link.label}
+            <li key={href}>
+              <Link href={href} onClick={closeMenu} aria-current={isActive ? 'page' : undefined} className={`flex w-full items-center gap-3 border-l-4 px-4 py-3 text-[#111827] transition-colors hover:bg-white/70 hover:text-[#00796B] ${isActive ? 'border-[#F97316] bg-white/70 font-bold text-[#00796B]' : 'border-transparent'}`}>
+                <Icon aria-hidden="true" className="shrink-0 text-xl text-[#4B5563]" />
+                <span>{label}</span>
               </Link>
             </li>
           );
@@ -53,6 +35,4 @@ const Menubar = ({ closeMenu }) => {
       </ul>
     </nav>
   );
-};
-
-export default Menubar;
+}
