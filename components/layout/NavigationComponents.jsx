@@ -45,7 +45,7 @@ const NavigationComponents = ({ children }) => {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-100">
+      <header className="sticky top-0 z-30">
         <Navbar
           isMenuOpen={isMenuOpen}
           toggleMenu={toggleMenu}
@@ -59,7 +59,7 @@ const NavigationComponents = ({ children }) => {
           <>
             <div
               className={
-                `fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 lg:hidden ${
+                `fixed inset-0 z-20 bg-[#111827]/40 transition-opacity duration-300 lg:hidden ${
                   isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                 }`
               }
@@ -68,9 +68,10 @@ const NavigationComponents = ({ children }) => {
             />
             <aside
               ref={menuRef}
+              id="sidebar-nav"
               className={
-                `fixed top-16 right-0 z-50 h-[calc(100vh-4rem)] w-72 bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
-                  isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+                `fixed bottom-0 left-0 top-16 z-20 w-64 overflow-y-auto border-r border-[#D1D5DB] bg-[#E5E7EB] pb-24 shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
+                  isMenuOpen ? 'translate-x-0' : '-translate-x-full'
                 }`
               }
               role="dialog"
@@ -83,7 +84,7 @@ const NavigationComponents = ({ children }) => {
         )}
 
         {menuNeeded && (
-          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 bg-[#E5E7EB] lg:block">
+          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-[#D1D5DB] bg-[#E5E7EB] pb-24 lg:block">
             <Menubar />
           </aside>
         )}
