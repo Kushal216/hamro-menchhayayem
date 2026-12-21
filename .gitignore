@@ -51,3 +51,6 @@ lib/scripts/
 
 #issues file
 issues/
+
+#temporary directories or files for dev
+temp*/ 
