@@ -1,22 +1,20 @@
 'use client';
-import { CgClose } from 'react-icons/cg';
-import { HiMenu } from 'react-icons/hi';
 
-const MobileMenuButton = ({ isOpen, toggleMenu }) => {
+import { MdClose, MdMenu } from 'react-icons/md';
+
+export default function MobileMenuButton({ isOpen, toggleMenu }) {
+  const Icon = isOpen ? MdClose : MdMenu;
+
   return (
     <button
+      type="button"
       onClick={toggleMenu}
-      className="lg:hidden p-3 -mr-3 min-w-[44px] min-h-[44px] flex items-center justify-center"
-      aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+      className="inline-flex size-9 shrink-0 items-center justify-center rounded bg-[#00796B] text-white transition-colors hover:bg-[#005047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] lg:hidden"
+      aria-label={isOpen ? 'मेनु बन्द गर्नुहोस्' : 'मेनु खोल्नुहोस्'}
       aria-expanded={isOpen}
+      aria-controls="sidebar-nav"
     >
-      {!isOpen ? (
-        <HiMenu color="white" size={24} />
-      ) : (
-        <CgClose color="white" size={24} />
-      )}
+      <Icon aria-hidden="true" className="text-xl" />
     </button>
   );
-};
-
-export default MobileMenuButton;
+}

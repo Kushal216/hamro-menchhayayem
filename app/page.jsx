@@ -1,13 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import HeroImage from '@/components/homepage/HeroImage';
+import Container from '@/components/layout/Container';
 import ToastTrigger from '@/components/ToastTrigger';
 import { MdChevronRight, MdLocationOn, MdMenuBook, MdTempleHindu } from 'react-icons/md';
 
 const features = [
   {
     title: 'संस्कृती',
-    description: 'मेन्च्यायेमको मौलिक परम्परा, चाडपर्व, भेषभूषा र सांस्कृतिक सम्पदाहरूको जीवन्त परिचय।',
+    description: 'मेन्छयायेमको मौलिक परम्परा, चाडपर्व, भेषभूषा र सांस्कृतिक सम्पदाहरूको जीवन्त परिचय।',
     href: '/cultures',
     icon: MdTempleHindu,
     image: '/images/home-culture.png',
@@ -33,7 +34,7 @@ const notices = [
   {
     title: 'गाउँसभाको हिउँदे अधिवेशन तथा सार्वजनिक सुनुवाइ सम्बन्धी सूचना',
     date: 'पौष ०५, २०८३ • १०:३० बजे',
-    description: 'मेन्च्यायेम गाउँपालिकाको आगामी हिउँदे अधिवेशन तथा आर्थिक वर्षको अर्धवार्षिक समीक्षा सार्वजनिक सुनुवाइ कार्यक्रम वडा नं. ५ स्थित सभाहलमा सञ्चालन हुने व्यहोरा सम्बन्धित सबैमा जानकारी गराइन्छ।',
+    description: 'मेन्छयायेम गाउँपालिकाको आगामी हिउँदे अधिवेशन तथा आर्थिक वर्षको अर्धवार्षिक समीक्षा सार्वजनिक सुनुवाइ कार्यक्रम वडा नं. ५ स्थित सभाहलमा सञ्चालन हुने व्यहोरा सम्बन्धित सबैमा जानकारी गराइन्छ।',
   },
   {
     title: 'सामाजिक सुरक्षा भत्ता नवीकरण तथा बैंकिङ प्रणाली सम्बन्धी सूचना',
@@ -48,8 +49,8 @@ function HomeSectionTitle({ children }) {
 
 export default async function HomePage() {
   return (
-    <div className="min-h-full bg-[#F3F4F6] px-4 py-4 md:px-6 md:py-6">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 md:gap-8">
+    <div className="min-h-full bg-[#F3F4F6]">
+      <Container className="flex flex-col gap-6 lg:gap-8">
         <HeroImage />
 
         <section aria-labelledby="home-features-heading" className="flex flex-col gap-3 md:gap-6">
@@ -99,19 +100,19 @@ export default async function HomePage() {
           </div>
         </section>
         <ToastTrigger message="Welcome to Hamro Menchhayayem" type="success" sessionKey="welcome-toast" />
-      </div>
+      </Container>
     </div>
   );
 }
 
 export async function generateMetadata() {
   return {
-    title: 'हाम्रो मेन्च्यायेम',
+    title: 'हाम्रो मेन्छयायेम',
     openGraph: {
-      title: 'हाम्रो मेन्च्यायेम',
+      title: 'हाम्रो मेन्छयायेम',
       type: 'article',
       url: process.env.NEXT_PUBLIC_SITE_URL || 'https://hamromenchhayayem.vercel.app',
-      images: [{ url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://hamromenchhayayem.vercel.app'}/images/og-image.webp`, width: 1200, height: 630, alt: 'हाम्रो मेन्च्यायेम' }],
+      images: [{ url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://hamromenchhayayem.vercel.app'}/images/og-image.webp`, width: 1200, height: 630, alt: 'हाम्रो मेन्छयायेम' }],
     },
   };
 }

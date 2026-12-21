@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Container from '@/components/layout/Container';
 import RouteTitle from '@/components/layout/RouteTitle';
 import { MdChevronRight } from 'react-icons/md';
 
@@ -6,7 +7,7 @@ const notices = [
   {
     title: 'गाउँसभाको हिउँदे अधिवेशन तथा सार्वजनिक सुनुवाइ सम्बन्धी सूचना',
     date: 'पौष ०५, २०८३ • १०:३० बजे',
-    description: 'मेन्च्यायेम गाउँपालिकाको आगामी हिउँदे अधिवेशन तथा आर्थिक वर्षको अर्धवार्षिक समीक्षा सार्वजनिक सुनुवाइ कार्यक्रम वडा नं. ५ स्थित सभाहलमा सञ्चालन हुने व्यहोरा सम्बन्धित सबैमा जानकारी गराइन्छ।',
+    description: 'मेन्छयायेम गाउँपालिकाको आगामी हिउँदे अधिवेशन तथा आर्थिक वर्षको अर्धवार्षिक समीक्षा सार्वजनिक सुनुवाइ कार्यक्रम वडा नं. ५ स्थित सभाहलमा सञ्चालन हुने व्यहोरा सम्बन्धित सबैमा जानकारी गराइन्छ।',
   },
   {
     title: 'सामाजिक सुरक्षा भत्ता नवीकरण तथा बैंकिङ प्रणाली सम्बन्धी सूचना',
@@ -17,8 +18,8 @@ const notices = [
 
 export default function SuchanaharuPage() {
   return (
-    <div className="min-h-full bg-[#F3F4F6] px-4 py-4 md:px-6 md:py-6">
-      <div className="mx-auto w-full max-w-6xl">
+    <div className="min-h-full bg-[#F3F4F6]">
+      <Container>
         <RouteTitle title="सूचनाहरू" />
         <div className="grid gap-4 md:grid-cols-2">
           {notices.map((notice, index) => (
@@ -41,7 +42,7 @@ export default function SuchanaharuPage() {
             </article>
           ))}
         </div>
-      </div>
+      </Container>
     </div>
   );
 }
