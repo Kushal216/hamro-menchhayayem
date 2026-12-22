@@ -41,51 +41,50 @@ export default async function NoticesPage() {
         सूचनाहरू
       </h1>
       <div className="flex flex-col gap-4">
-          <section className="rounded-md bg-surface p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-2 text-brand-teal">
-              <MdFacebook aria-hidden="true" className="text-2xl" />
-              <h2 className="text-lg font-bold leading-7 text-text-primary">आधिकारिक सूचनाहरू</h2>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-text-secondary">
-              मेन्छ्यायेम गाउँपालिकाका ताजा सूचना र जानकारीहरू हाम्रो आधिकारिक फेसबुक पेजमा समेत प्रकाशित गरिन्छ। सबैभन्दा नवीनतम अपडेटका लागि पेज हेर्नुहोस्।
-            </p>
-            <a
-              href={FACEBOOK_PAGE_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-md bg-brand-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
-            >
-              फेसबुक पेजमा हेर्नुहोस्
-              <MdOpenInNew aria-hidden="true" />
-            </a>
-          </section>
-          {notices.length > 0 && (
-            <div className="flex flex-col gap-3 md:gap-4">
-              {notices.map((notice) => (
-                <Link
-                  key={notice._id}
-                  href={`/notices/${notice._id}`}
-                  className="group flex flex-col gap-2 rounded-md bg-surface p-4 text-text-primary shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:gap-3 md:p-6"
-                >
-                  <div className="flex items-start justify-between gap-2 md:gap-3">
-                    <h3 className="text-base font-bold leading-7 text-text-primary group-hover:text-brand-accent md:text-lg">{notice.title}</h3>
-                    <span className="shrink-0 whitespace-nowrap pt-1 text-[10px] tabular-nums text-text-secondary md:text-xs">{formatNoticeDate(notice.publishedAt || notice.createdAt)}</span>
+        <section className="flex items-center justify-between gap-3 rounded-md bg-surface px-4 py-3 shadow-sm">
+          <div className="flex min-w-0 items-center gap-2">
+            <MdFacebook aria-hidden="true" className="shrink-0 text-xl text-brand-teal" />
+            <h2 className="truncate text-sm font-bold leading-6 text-text-primary">
+              आधिकारिक सूचनाहरू
+            </h2>
+          </div>
+          <a
+            href={FACEBOOK_PAGE_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md bg-brand-teal px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
+          >
+            फेसबुक पेज
+            <MdOpenInNew aria-hidden="true" />
+          </a>
+        </section>
+        {notices.length > 0 && (
+          <div className="flex flex-col gap-3 md:gap-4">
+            {notices.map((notice) => (
+              <Link
+                key={notice._id}
+                href={`/notices/${notice._id}`}
+                className="group flex flex-col gap-2 rounded-md bg-surface p-4 text-text-primary shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:gap-3 md:p-6"
+              >
+                <div className="flex items-start justify-between gap-2 md:gap-3">
+                  <h3 className="text-base font-bold leading-7 text-text-primary group-hover:text-brand-accent md:text-lg">{notice.title}</h3>
+                  <span className="shrink-0 whitespace-nowrap pt-1 text-[10px] tabular-nums text-text-secondary md:text-xs">{formatNoticeDate(notice.publishedAt || notice.createdAt)}</span>
+                </div>
+                <p className="text-sm leading-6 text-text-secondary">{notice.description}</p>
+                {notice.gallery?.length > 0 && (
+                  <div className="flex items-center gap-1" aria-label="सम्बन्धित तस्वीरहरू">
+                    {notice.gallery.slice(0, 3).map((src) => (
+                      <span key={src} className="relative h-9 w-12 shrink-0 overflow-hidden rounded-sm bg-brand-teal-tint">
+                        <Image src={src} alt="" fill sizes="48px" className="object-cover" />
+                      </span>
+                    ))}
                   </div>
-                  <p className="text-sm leading-6 text-text-secondary">{notice.description}</p>
-                  {notice.gallery?.length > 0 && (
-                    <div className="flex items-center gap-1" aria-label="सम्बन्धित तस्वीरहरू">
-                      {notice.gallery.slice(0, 3).map((src) => (
-                        <span key={src} className="relative h-9 w-12 shrink-0 overflow-hidden rounded-sm bg-brand-teal-tint">
-                          <Image src={src} alt="" fill sizes="48px" className="object-cover" />
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <span className="flex justify-end pt-1 text-xl text-brand-accent" aria-hidden="true"><MdChevronRight /></span>
-                </Link>
-              ))}
-            </div>
-          )}
+                )}
+                <span className="flex justify-end pt-1 text-xl text-brand-accent" aria-hidden="true"><MdChevronRight /></span>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </Container>
   );
