@@ -1,53 +1,64 @@
-'use client';
-import BackButton from '@/components/layout/BackButton';
-import React from 'react';
+import Container from './Container';
 
-export default function LoadingSkeleton() {
-  const paragraphArray = Array(6).fill(0);
-
+function SkeletonBlock({ className }) {
   return (
-    <div className="px-2 mt-2">
-      <BackButton />
+    <div
+      aria-hidden="true"
+      className={`animate-pulse bg-[#E5E7EB] motion-reduce:animate-none ${className}`}
+    />
+  );
+}
 
-      <div className="md:flex md:flex-row-reverse">
-        <div className="aspect-32/15 w-full md:w-[55vw] md:float-right  relative mr-2 md:aspect-video  md:flex md:flex-col items-center md:ml-4 animate-pulse">
-          <div className="bg-gray-200 relative overflow-hidden rounded-lg md:float-right md:aspect-video md:w-[55vw]  items-center md:ml-4">
-            <div className="absolute inset-0 bg-linear-to-r from-gray-200 via-gray-300 to-gray-200 animate-[shimmer_1.5s_infinite]"></div>
-            <div className="aspect-32/15 w-full md:w-[55vw] relative"></div>
+export default function LoadingSkeleton({ showGallery = false, showLocation = false }) {
+  return (
+    <div
+      role="status"
+      aria-label="विवरण लोड हुँदैछ"
+      className="min-h-[60vh] bg-[#F3F4F6]"
+    >
+      <span className="sr-only">विवरण लोड हुँदैछ</span>
+      <Container>
+        <div className="flex flex-col gap-6">
+          <SkeletonBlock className="h-8 w-28 rounded-full" />
+          <SkeletonBlock className="h-9 w-2/3 rounded-md" />
+          <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="order-1 flex flex-col gap-3 md:order-2">
+              <SkeletonBlock className="aspect-video w-full rounded-md" />
+              {showLocation && (
+                <SkeletonBlock className="h-11 w-2/3 rounded-md" />
+              )}
+              {showGallery && (
+                <div className="space-y-3 rounded-md bg-white p-4 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <SkeletonBlock className="h-6 w-28 rounded" />
+                    <SkeletonBlock className="h-8 w-24 rounded" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {Array.from({ length: 6 }, (_, index) => (
+                      <SkeletonBlock
+                        key={index}
+                        className="aspect-square rounded-sm"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="order-2 space-y-4 rounded-md bg-white p-6 shadow-sm md:order-1 lg:p-8">
+              <SkeletonBlock className="h-4 w-full rounded" />
+              <SkeletonBlock className="h-4 w-11/12 rounded" />
+              <SkeletonBlock className="h-4 w-4/5 rounded" />
+              <SkeletonBlock className="h-6 w-2/3 rounded" />
+              <SkeletonBlock className="h-4 w-full rounded" />
+              <SkeletonBlock className="h-4 w-10/12 rounded" />
+              <SkeletonBlock className="h-4 w-3/4 rounded" />
+              <SkeletonBlock className="h-6 w-1/2 rounded" />
+              <SkeletonBlock className="h-4 w-full rounded" />
+              <SkeletonBlock className="h-4 w-9/12 rounded" />
+            </div>
           </div>
         </div>
-
-        <div className='md:w-full'>
-          <div className="font-bold text-xl lg:text-3xl text-black border-b-2 lg:border-b-4 border-red-500 w-fill inline-block px-2 mt-2 mb-2">
-            परिचय
-          </div>
-          <div className="space-y-2 md:flex-1">
-            {paragraphArray.map((_, i) => (
-              <div
-                key={i}
-                className={`h-4 bg-gray-200 rounded ${
-                  i % 3 === 0 ? 'w-5/6' : i % 3 === 1 ? 'w-3/4' : 'w-2/3'
-                } relative overflow-hidden`}
-              >
-                <div className="absolute inset-0 bg-linear-to-r from-gray-200 via-gray-300 to-gray-200 animate-[shimmer_1.5s_infinite]"></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <style jsx>{`
-        @keyframes shimmer {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(100%);
-          }
-        }
-        .animate-[shimmer_1.5s_infinite] {
-          animation: shimmer 1.5s infinite linear;
-        }
-      `}</style>
+      </Container>
     </div>
   );
 }

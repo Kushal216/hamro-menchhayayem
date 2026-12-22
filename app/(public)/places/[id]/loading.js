@@ -1,6 +1,5 @@
-'use client';
 import LoadingSkeleton from '@/components/layout/LoadingSkeleton';
 
 export default function Loading() {
-  return <LoadingSkeleton />;
+  return <LoadingSkeleton showGallery showLocation />;
 }
