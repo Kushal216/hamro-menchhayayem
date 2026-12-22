@@ -102,7 +102,11 @@ export default function CoverImage({
         {hasGalleryImages && (
           <section
             aria-label="तस्बिरहरू"
-            className="flex aspect-video flex-col gap-3 rounded-md bg-surface p-4 shadow-sm md:aspect-auto md:h-full"
+            className={`flex aspect-video flex-col gap-3 rounded-md bg-surface p-4 shadow-sm ${
+              isNotice
+                ? 'md:aspect-video md:self-start'
+                : 'md:aspect-auto md:h-full'
+            }`}
           >
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-lg font-semibold leading-6.5 text-text-primary">
