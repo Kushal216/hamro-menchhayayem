@@ -84,6 +84,7 @@ export default function ItemDetailsClient({ route, id, initialItem }) {
           coverImage={item.coverImage || '/images/fallback-image.jpg'}
           video={item.video}
           gallery={item.gallery}
+          isNotice={isNotice}
         />
         {(item.location || item.phoneNo) && (
           <section

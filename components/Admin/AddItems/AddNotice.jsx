@@ -33,7 +33,13 @@ export default function NoticeForm({ patch = false, item }) {
     if (patch && item) {
       setTitle(item.title || '');
       setDescription(item.description || '');
-      setGallery(Array.isArray(item.gallery) ? item.gallery : []);
+      const itemGallery = Array.isArray(item.gallery) ? item.gallery : [];
+      const coverImage = item.coverImage || itemGallery[0] || '';
+      setGallery(
+        coverImage
+          ? [coverImage, ...itemGallery.filter((image) => image !== coverImage)]
+          : itemGallery
+      );
       setSourceUrl(item.sourceUrl || '');
       setPublishedAt(toDateInputValue(item.publishedAt));
     }

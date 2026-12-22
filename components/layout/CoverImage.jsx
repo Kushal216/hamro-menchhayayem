@@ -11,13 +11,20 @@ export default function CoverImage({
   coverImage,
   video,
   gallery,
+  isNotice = false,
 }) {
   const [showVideo, setShowVideo] = useState(false);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+  const [noticeAspectRatio, setNoticeAspectRatio] = useState('3 / 4');
   const { id, start, end } = video || {};
   const galleryImages = Array.isArray(gallery)
     ? gallery
-        .filter((image) => typeof image === 'string' && image.trim())
+        .filter(
+          (image) =>
+            typeof image === 'string' &&
+            image.trim() &&
+            (!isNotice || image !== coverImage)
+        )
         .slice(0, 5)
     : [];
   const hasGalleryImages = galleryImages.length > 0;
@@ -36,9 +43,12 @@ export default function CoverImage({
         }`}
       >
         <div
-          className={`relative aspect-video w-full overflow-hidden rounded-md bg-brand-teal-tint ${
+          className={`relative ${
+            isNotice ? 'self-start' : 'aspect-video'
+          } w-full overflow-hidden rounded-md bg-brand-teal-tint ${
             hasGalleryImages ? '' : 'md:max-w-4xl'
           }`}
+          style={isNotice ? { aspectRatio: noticeAspectRatio } : undefined}
         >
           {showVideo && isCoverActive ? (
             <YoutubeIframe id={id} start={start} end={end} autoplay />
@@ -48,12 +58,20 @@ export default function CoverImage({
                 src={activeImage}
                 fill
                 sizes="(max-width: 768px) 100vw, 66vw"
+                onLoad={(event) => {
+                  if (isNotice) {
+                    const { naturalWidth, naturalHeight } = event.currentTarget;
+                    if (naturalWidth && naturalHeight) {
+                      setNoticeAspectRatio(`${naturalWidth} / ${naturalHeight}`);
+                    }
+                  }
+                }}
                 alt={
                   isCoverActive
                     ? title
                     : `${title} तस्बिर ${activeGalleryIndex}`
                 }
-                className="object-cover"
+                className={isNotice ? 'object-contain' : 'object-cover'}
               />
               {id && isCoverActive && (
                 <button

@@ -35,9 +35,15 @@ export async function PATCH(req, { params }) {
 
   try {
     const previousNotice = await Notice.findById(id).lean();
+    const update = { ...body };
+    if (Array.isArray(body.gallery)) {
+      const coverImage = body.coverImage || body.gallery[0] || '';
+      update.coverImage = coverImage;
+      update.gallery = body.gallery.filter((image) => image !== coverImage);
+    }
     const updated = await Notice.findByIdAndUpdate(
       id,
-      { $set: body },
+      { $set: update },
       { new: true, runValidators: true }
     );
 

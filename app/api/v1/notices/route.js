@@ -39,11 +39,13 @@ export async function POST(req) {
 
   try {
     const body = await req.json();
+    const gallery = Array.isArray(body.gallery) ? body.gallery : [];
+    const coverImage = body.coverImage || gallery[0] || '';
     const notice = await Notice.create({
       title: body.title,
       description: body.description || '',
-      coverImage: body.coverImage || body.gallery?.[0] || '',
-      gallery: Array.isArray(body.gallery) ? body.gallery : [],
+      coverImage,
+      gallery: gallery.filter((image) => image !== coverImage),
       sourceUrl: body.sourceUrl || '',
       facebookPostId: body.facebookPostId || undefined,
       publishedAt: body.publishedAt ? new Date(body.publishedAt) : undefined,
