@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { BsPlayBtnFill } from 'react-icons/bs';
 import { FaImages } from 'react-icons/fa';
+import { MdOpenInNew } from 'react-icons/md';
 import YoutubeIframe from './YoutubeIframe';
 
 export default function CoverImage({
@@ -68,6 +69,16 @@ export default function CoverImage({
               )}
             </>
           )}
+          <a
+            href={activeImage}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${title} को पूर्ण आकारको तस्बिर नयाँ ट्याबमा खोल्नुहोस्`}
+            title="पूर्ण आकारको तस्बिर नयाँ ट्याबमा खोल्नुहोस्"
+            className="absolute right-3 top-3 z-10 inline-flex size-10 items-center justify-center rounded-full bg-black/50 text-white shadow transition-colors hover:bg-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
+          >
+            <MdOpenInNew aria-hidden="true" className="text-xl" />
+          </a>
         </div>
 
         {hasGalleryImages && (
