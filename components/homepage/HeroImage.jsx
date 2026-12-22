@@ -6,45 +6,6 @@ import { RiArrowLeftWideFill, RiArrowRightWideFill } from 'react-icons/ri';
 
 const SLIDE_DURATION_MS = 5000;
 
-const heroPhotos = [
-  {
-    src: '/images/hero-images/hero0.webp',
-    title: 'हाम्रो मोराहाङ्ग बजार',
-    description: 'स्थानीय व्यापार, संस्कृति र जनजीवनले भरिपूर्ण हाम्रो सुन्दर मोराहाङ्ग बजार।',
-    link: null,
-  },
-  {
-    src: '/images/hero-images/hero1.webp',
-    title: 'पालिका कार्यालय',
-    description: 'स्थानीय विकास र जनतालाई सेवा प्रदान गर्ने गाउँपालिकाको कार्यालय।',
-    link: null,
-  },
-  {
-    src: '/images/hero-images/hero3.webp',
-    title: 'गौखुरीधाम',
-    description: 'प्राकृतिक सौन्दर्य र धार्मिक महत्व बोकेको एक आकर्षक पर्यटकीय स्थल।',
-    link: '/places/gaukhuri-dham',
-  },
-  {
-    src: '/images/hero-images/hero2.webp',
-    title: 'ऐतिहासिक गुम्बा',
-    description: 'स्थानीय संस्कृति, परम्परा र धार्मिक आस्थाको ऐतिहासिक पहिचान।',
-    link: null,
-  },
-  {
-    src: '/images/hero-images/hero4.webp',
-    title: 'पालिका सदस्यहरु',
-    description: 'स्थानीय विकास र समृद्धिका लागि जनताको प्रतिनिधित्व गर्दै।',
-    link: null,
-  },
-  {
-    src: '/images/hero-images/hero5.webp',
-    title: 'धान नाच',
-    description: 'लिम्बू समुदायको मौलिक संस्कृति र परम्परा झल्काउने लोकप्रिय नृत्य।',
-    link: null,
-  },
-];
-
 function getValidSlideLink(link) {
   if (typeof link !== 'string' || !link.trim()) return null;
 
@@ -63,7 +24,8 @@ function getValidSlideLink(link) {
   }
 }
 
-export default function HeroImage() {
+export default function HeroImage({ slides }) {
+  const heroPhotos = slides;
   const [heroIndex, setHeroIndex] = useState(0);
   const [pendingIndex, setPendingIndex] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -97,7 +59,7 @@ export default function HeroImage() {
     }
 
     setIsTransitioning(true);
-  }, [markImageLoaded]);
+  }, [heroPhotos, markImageLoaded]);
 
   const finishImageTransition = useCallback((event, index) => {
     if (event.propertyName !== 'opacity' || index !== pendingIndex) return;
@@ -109,11 +71,11 @@ export default function HeroImage() {
 
   const showNextImage = useCallback(
     () => selectImage((heroIndex + 1) % heroPhotos.length),
-    [heroIndex, selectImage]
+    [heroIndex, heroPhotos.length, selectImage]
   );
   const showPreviousImage = useCallback(
     () => selectImage((heroIndex - 1 + heroPhotos.length) % heroPhotos.length),
-    [heroIndex, selectImage]
+    [heroIndex, heroPhotos.length, selectImage]
   );
   const preloadIndex = (heroIndex + 1) % heroPhotos.length;
   const activeLink = getValidSlideLink(heroPhotos[heroIndex].link);
