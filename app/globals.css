@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-devanagari), sans-serif;
+  --font-headline: var(--font-devanagari), sans-serif;
+  --font-title: var(--font-devanagari), sans-serif;
+  --font-body: var(--font-devanagari), sans-serif;
+  --font-label: var(--font-devanagari), sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
