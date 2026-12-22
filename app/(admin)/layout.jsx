@@ -1,15 +1,7 @@
-import AdminBackButton from '@/components/Admin/AdminBackButton';
 import ToasterContainer from '@/components/ToasterContainer';
-import { Noto_Sans_Devanagari } from 'next/font/google';
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ['devanagari', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-devanagari',
-});
 
 export const metadata = {
-  title: 'Admin - हाम्रो मेन्छ्यायेम',
+  title: 'Admin - Hamro Menchhayayem',
   description: 'This is the Admin of Hamro Menchhayayem Website.',
   icons: {
     icon: '/images/logo.webp',
@@ -18,8 +10,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <div className="md:w-[50%] mx-auto">
-      <AdminBackButton />
+    <div className="min-h-screen bg-app-bg text-text-primary">
       {children}
       <ToasterContainer />
     </div>

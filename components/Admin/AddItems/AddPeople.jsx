@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import Input from '../Input';
+import AdminSelect from '../AdminSelect';
 import ImageInput from '@/components/ImageInput';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
@@ -30,8 +31,13 @@ export default function PeopleForm({ patch = false, item }) {
       setName(item.name);
       setPhoto(item.photo);
       setId(item._id);
-      setPhone(item.phone);
+      setPhone(item.phone || '');
       setPosition(item.position);
+      setWebsite(item.contact?.website || '');
+      setFacebook(item.contact?.social?.facebook || '');
+      setInstagram(item.contact?.social?.instagram || '');
+      setLinkedin(item.contact?.social?.linkedin || '');
+      setEmail(item.contact?.email || '');
     }
   }, [patch, item]);
 
@@ -82,8 +88,8 @@ export default function PeopleForm({ patch = false, item }) {
 
       toast.success(result.message);
       await invalidateItemQueries(queryClient, 'people');
-      if (patch) createLog('update','person', data._id);
-      else createLog('create','person', data._id);
+      if (patch) await createLog('update', 'person', item._id);
+      else await createLog('create', 'person', result.person?._id);
       setName('');
       setPhoto('');
       setId('');
@@ -103,87 +109,93 @@ export default function PeopleForm({ patch = false, item }) {
   };
 
   return (
-    <>
-      <div className="text-3xl font-bold text-blue-600 justify-center flex">
-        ADD People
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4 p-4">
-        <Input
-          label={'Name'}
-          placeholder="John Doe"
-          value={name}
-          setValue={setName}
-        />
-        <label>
-          Profile Picture:
+      <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
+        <div className="grid gap-5 md:grid-cols-2">
+          <Input
+            label="Name"
+            placeholder="Representative name"
+            value={name}
+            setValue={setName}
+          />
+          <Input
+            label="Position"
+            placeholder="e.g. Chairperson"
+            value={position}
+            setValue={setPosition}
+          />
+        </div>
+
+        <div className="grid gap-2 text-sm font-medium text-text-primary">
+          <p>Profile image</p>
           <ImageInput
+            label="Profile image"
             value={photo}
             setValue={setPhoto}
             setUploading={setUploading}
           />
-        </label>
+        </div>
         <Input
-          label={'Phone'}
+          label="Phone number"
           placeholder="98XXXXXXXX"
           value={phone}
           setValue={setPhone}
         />
 
         <Input
-          label={'Website'}
+          label="Website"
           placeholder="https://example.com"
+          value={website}
           disabled={patch}
           setValue={setWebsite}
         />
 
-        <div>
-          <label>Social Links:</label>
-          <div className="space-y-2">
+        <fieldset className="grid gap-4 rounded-xl border border-border-subtle bg-app-bg/50 p-4">
+          <legend className="px-1 text-sm font-semibold text-text-primary">
+            Social media (optional)
+          </legend>
+          <div className="grid gap-4 md:grid-cols-2">
             <Input
+              label="Facebook"
               placeholder="Facebook URL"
               value={facebook}
               disabled={patch}
               setValue={setFacebook}
             />
             <Input
+              label="Instagram"
               placeholder="Instagram URL"
               value={instagram}
               disabled={patch}
               setValue={setInstagram}
             />
             <Input
+              label="LinkedIn"
               placeholder="LinkedIn URL"
               value={linkedin}
               disabled={patch}
               setValue={setLinkedin}
             />
           </div>
-        </div>
+        </fieldset>
 
         <Input
           type="email"
-          label={'Email'}
+          label="Email"
           placeholder="user@example.com"
           value={email}
           disabled={patch}
           setValue={setEmail}
         />
 
-        <Input
-          label={'Position'}
-          placeholder="e.g. Ward Chairperson"
-          value={position}
-          setValue={setPosition}
-        />
-
-        <button
-          type="submit"
-          disabled={uploading}
-          className="cursor-pointer font-bold bg-blue-600 mt-4 text-white px-5 py-2 rounded-xl"
-        >
-          {uploading ? 'Uploading...' : `${patch ? 'Update' : 'Add'} Item`}
-        </button>
+        <div className="flex justify-end border-t border-border-subtle pt-5">
+          <button
+            type="submit"
+            disabled={uploading}
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {uploading ? 'Uploading…' : patch ? 'Save changes' : 'Add representative'}
+          </button>
+        </div>
       </form>
-    </>
   );
 }

@@ -1,9 +1,9 @@
 import NavigationComponents from './NavigationComponents';
 
-const RootLayoutBody = ({ children }) => {
+const RootLayoutBody = ({ children, footer }) => {
   return (
     <div className="min-h-screen flex-1">
-      <NavigationComponents>{children}</NavigationComponents>
+      <NavigationComponents footer={footer}>{children}</NavigationComponents>
     </div>
   );
 };

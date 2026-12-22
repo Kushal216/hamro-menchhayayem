@@ -1,93 +1,118 @@
-import LogoutButton from '@/components/Admin/LogoutButton';
+import AdminPageHeader from '@/components/Admin/AdminPageHeader';
 import validateJWT from '@/lib/middlewares/validateJWT';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import {
+  MdCelebration,
+  MdArrowForward,
+  MdGroups,
+  MdMenuBook,
+  MdPlace,
+  MdSchool,
+} from 'react-icons/md';
+
+const sections = [
+  {
+    title: 'Tourist Sites',
+    description: 'Destinations, photos, and location details',
+    route: 'places',
+    icon: MdPlace,
+    tone: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  },
+  {
+    title: 'Culture',
+    description: 'Traditions, customs, and heritage',
+    route: 'cultures',
+    icon: MdCelebration,
+    tone: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+  },
+  {
+    title: 'Schools',
+    description: 'Schools and contact details',
+    route: 'schools',
+    icon: MdSchool,
+    tone: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  },
+  {
+    title: 'Representatives',
+    description: 'Profiles and public contact details',
+    route: 'people',
+    icon: MdGroups,
+    tone: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  },
+  {
+    title: 'Literature',
+    description: 'Stories, poems, and articles',
+    route: 'literature',
+    icon: MdMenuBook,
+    tone: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  },
+];
 
 export default async function AdminPage() {
-  const cookie = await cookies();
-  const token = cookie.get('token')?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get('token')?.value;
+  const tokenPayload = token ? validateJWT(token) : null;
 
-  const sections = [
-    {
-      title: 'Manage Places',
-      addLabel: 'Add Place',
-      route: 'places',
-    },
-    {
-      title: 'Manage Cultures',
-      addLabel: 'Add Culture',
-      route: 'cultures',
-    },
-    {
-      title: 'Manage Schools',
-      addLabel: 'Add School',
-      route: 'schools',
-    },
-    {
-      title: 'Manage People',
-      addLabel: 'Add Person',
-      route: 'people',
-    },
-    {
-      title: 'Manage Literature',
-      addLabel: 'Add Literature',
-      route: 'literature',
-    },
-  ];
-
-  if (token) {
-    const tokenPayload = validateJWT(token);
-
-    if (tokenPayload.role == 'admin')
-      sections.push(
-        {
-          title: 'Manage Users',
-          addLabel: 'Add users',
-          route: 'users',
-        },
-        {
-          title: 'View Logs',
-          addLabel: 'View Admin Logs',
-          route: 'logs',
-        }
-      );
-
-    return (
-      <div className="">
-        {tokenPayload && (
-          <div className="mt-4">
-            {/* <Adminpage username={tokenPayload.name}  role={tokenPayload.role} /> */}
-
-            <div className="flex flex-col gap-2">
-              {sections.map((item, index) => (
-                <Link
-                  href={`admin/${item.route}`}
-                  key={index}
-                  className={`cursor-pointer p-6 rounded-xl shadow transition bg-surface hover:shadow-lg`}
-                >
-                  <h2 className="text-xl font-semibold">{item.title}</h2>
-                  <p className="text-text-meta">Manage {item.title}</p>
-                </Link>
-              ))}
-            </div>
-            <LogoutButton />
-          </div>
-        )}
-      </div>
-    );
-  } else {
-    return (
-      <div className="h-[60vh] text-center pt-60 text-5xl">
-        you need to{' '}
-        <Link
-          href={'/login'}
-          className="border rounded-xl p-2 font-bold bg-black text-white inline-block "
-        >
-          Login
-        </Link>{' '}
-        first
-      </div>
-    );
+  if (!tokenPayload || tokenPayload.role !== 'admin') {
+    redirect('/login');
   }
+
+  return (
+    <div>
+      <AdminPageHeader
+        eyebrow="ADMINISTRATOR WORKSPACE"
+        title={`Welcome, ${tokenPayload.name || 'Administrator'}`}
+        description="Manage Hamro Menchhayayem website content from here."
+      />
+
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">
+            CONTENT
+          </p>
+          <h2 className="mt-1 text-xl font-bold text-text-primary">
+            Management areas
+          </h2>
+        </div>
+        <span className="hidden text-sm text-text-meta sm:block">
+          {sections.length} areas
+        </span>
+      </div>
+
+      <section
+        aria-label="Content management areas"
+        className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 2xl:grid-cols-3"
+      >
+        {sections.map(({ title, description, route, icon: Icon, tone }) => (
+          <Link
+            href={`/admin/${route}`}
+            key={route}
+            className="group flex h-fit items-start gap-4 rounded-xl border border-border-subtle bg-surface p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
+          >
+            <span
+              className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${tone}`}
+            >
+              <Icon aria-hidden="true" className="text-2xl" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center justify-between gap-3">
+                <span className="font-semibold text-text-primary">{title}</span>
+                <MdArrowForward
+                  aria-hidden="true"
+                  className="shrink-0 text-xl text-text-meta transition-transform group-hover:translate-x-1 group-hover:text-brand-accent"
+                />
+              </span>
+              <span className="mt-1 block text-sm leading-5 text-text-secondary">
+                {description}
+              </span>
+            </span>
+          </Link>
+        ))}
+      </section>
+
+    </div>
+  );
 }
 export const dynamic = 'force-dynamic';

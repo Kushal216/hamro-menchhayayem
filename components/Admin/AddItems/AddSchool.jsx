@@ -5,6 +5,7 @@ import 'simplemde/dist/simplemde.min.css';
 import MarkDownEditor from './MarkDownEditor';
 import toast from 'react-hot-toast';
 import Input from '../Input';
+import AdminSelect from '../AdminSelect';
 import ImageInput from '@/components/ImageInput';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
@@ -65,6 +66,9 @@ export default function SchoolForm({ patch = false, item }) {
       coverImage,
       likesCount: 0,
     };
+    const requestData = { ...data };
+    if (patch) delete requestData._id;
+
     try {
       setUploading(true);
       let res = null;
@@ -78,7 +82,7 @@ export default function SchoolForm({ patch = false, item }) {
         res = await fetch(`/api/v1/schools/${item._id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify(requestData),
         });
       }
 
@@ -94,8 +98,8 @@ export default function SchoolForm({ patch = false, item }) {
       toast.success(result.message);
       await invalidateItemQueries(queryClient, 'schools');
 
-      if (patch) createLog('update','school', data._id);
-      else createLog('create','school', data._id);
+      if (patch) await createLog('update', 'school', data._id);
+      else await createLog('create', 'school', data._id);
 
       setTitle('');
       setDescription('');
@@ -119,112 +123,115 @@ export default function SchoolForm({ patch = false, item }) {
   };
 
   return (
-    <>
-      <div className="text-3xl font-bold text-blue-600 justify-center flex">
-        ADD School
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4 p-4">
+      <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
+        <div className="grid gap-5 md:grid-cols-2">
         <Input
-          label={'Title'}
-          placeholder="Enter title"
+          label="School name"
+          placeholder="Full school name"
           value={title}
           setValue={setTitle}
         />
         <Input
-          label={'custom route'}
-          placeholder="route"
+          label="Public URL"
+          placeholder="e.g. shree-jung-secondary"
           value={_id}
           disabled={patch}
           setValue={setId}
           required
         />
-
-        <div>
-          <label>Description:</label>
-          <MarkDownEditor
-            description={description}
-            setDescription={setDescription}
-          />
         </div>
 
-        <label>
-          Cover Image:
-          <ImageInput
-            value={coverImage}
-            setValue={setCoverImage}
-            setUploading={setUploading}
-          />
+        <label className="grid gap-2 text-sm font-medium text-text-primary">
+          <span>School description</span>
+          <div className="admin-markdown-editor overflow-hidden rounded-lg border border-border-subtle bg-surface">
+            <MarkDownEditor description={description} setDescription={setDescription} />
+          </div>
         </label>
 
-        <label>
-          Gallery:
-          <ImageInput
-            multiple
-            value={gallery}
-            setValue={setGallery}
-            setUploading={setUploading}
-          />
-        </label>
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid content-start gap-2 text-sm font-medium text-text-primary">
+            <p>Cover image</p>
+            <ImageInput
+              label="Cover image"
+              value={coverImage}
+              setValue={setCoverImage}
+              setUploading={setUploading}
+            />
+          </div>
+          <div className="grid content-start gap-2 text-sm font-medium text-text-primary">
+            <p>Gallery images</p>
+            <ImageInput
+              multiple
+              label="Gallery images"
+              value={gallery}
+              setValue={setGallery}
+              setUploading={setUploading}
+            />
+          </div>
+        </div>
 
         <Input
-          label={'Location'}
+          label="Map location URL"
           placeholder="https://maps.app.goo.gl/..."
           value={location}
           setValue={setLocation}
         />
 
-        <div>
-          <label>Video URL:</label>
-
-          <div className="flex gap-2">
+        <fieldset className="grid gap-4 rounded-xl border border-border-subtle bg-app-bg/50 p-4">
+          <legend className="px-1 text-sm font-semibold text-text-primary">
+            Video details (optional)
+          </legend>
+          <div className="grid gap-4 sm:grid-cols-3">
             <Input
-              placeholder="Video ID"
+              label="Video ID"
+              placeholder="YouTube ID"
               value={videoId}
               setValue={setVideoId}
             />
             <Input
+              label="Start time"
               placeholder="0:00 (start time)"
               value={videoStart}
               setValue={setVideoStart}
             />
             <Input
+              label="End time"
               placeholder="1:00 (end time)"
               value={videoEnd}
               setValue={setVideoEnd}
             />
           </div>
-        </div>
+        </fieldset>
 
-        <label>
-          Category:
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="bg-blue-500/10 w-full p-2 rounded"
-          >
-            <option value="school">School</option>
-            <option value="primary">Primary</option>
-            <option value="secondary">Secondary</option>
-            <option value="higher-secondary">Higher Secondary</option>
-          </select>
-        </label>
+        <AdminSelect
+          label="School level"
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
+        >
+          <option value="Uncategorized">Select a level</option>
+          <option value="school">School</option>
+          <option value="primary">Primary</option>
+          <option value="secondary">Secondary</option>
+          <option value="higher-secondary">Higher secondary</option>
+        </AdminSelect>
 
         <Input
           type="number"
-          label={'Phone Number'}
-          placeholder="+977-9xxxxxxxxx"
+          label="Phone number"
+          placeholder="98XXXXXXXX"
           value={phoneNo}
           setValue={setPhoneNo}
         />
 
-        <button
-          type="submit"
-          disabled={uploading}
-          className="cursor-pointer font-bold bg-blue-600 mt-4 text-white px-5 py-2 rounded-xl"
-        >
-          {uploading ? 'Uploading...' : `${patch ? 'Update' : 'Add'} Item`}
-        </button>
+        <div className="flex justify-end border-t border-border-subtle pt-5">
+          <button
+            type="submit"
+            disabled={uploading}
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {uploading ? 'Uploading…' : patch ? 'Save changes' : 'Add school'}
+          </button>
+        </div>
       </form>
-    </>
   );
 }

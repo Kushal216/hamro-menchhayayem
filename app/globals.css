@@ -104,3 +104,32 @@ body {
 .prose td {
   @apply border border-border-subtle px-3 py-2;
 }
+
+.admin-markdown-editor .editor-toolbar {
+  border-color: var(--border-subtle);
+  background-color: var(--surface);
+}
+
+.admin-markdown-editor .editor-toolbar button {
+  color: var(--text-secondary);
+}
+
+.admin-markdown-editor .CodeMirror {
+  min-height: 220px;
+  border-color: var(--border-subtle);
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.admin-markdown-editor .CodeMirror-gutters {
+  border-color: var(--border-subtle);
+  background-color: var(--app-bg);
+}
+
+.admin-markdown-editor .CodeMirror-cursor {
+  border-left-color: var(--text-primary);
+}
+
+.admin-markdown-editor .editor-statusbar {
+  color: var(--text-meta);
+}

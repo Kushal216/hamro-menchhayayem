@@ -25,11 +25,16 @@ export default function RootLayout({ children }) {
         className={`${notoDevanagari.variable} font-sans antialiased flex flex-col min-h-screen`}
       >
         <Providers>
-          <RootLayoutBody>{children}</RootLayoutBody>
+          <RootLayoutBody
+            footer={
+              <footer className="w-full mt-auto">
+                <Footer />
+              </footer>
+            }
+          >
+            {children}
+          </RootLayoutBody>
           <Analytics />
-          <footer className="w-full mt-auto">
-            <Footer />
-          </footer>
         </Providers>
       </body>
     </html>
