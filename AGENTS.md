@@ -34,3 +34,4 @@ The site is currently ongoing UI Updates, while doing so keep in mind these:
 - The UI components are needed to be almost exactly like the designs specified in that directory
 - The updated UI components are needed to support the existing data flow i.e. backend or static assets that are used by old ui components
 - When updating UI, first read how the old component is wired, and then update that component with the new one
+- If u incur any ambiguity between the refined design and the existing infra for data then ask me don't assume things
