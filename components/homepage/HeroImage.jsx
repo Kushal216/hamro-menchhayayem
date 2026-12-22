@@ -11,33 +11,57 @@ const heroPhotos = [
     src: '/images/hero-images/hero0.webp',
     title: 'हाम्रो मोराहाङ्ग बजार',
     description: 'स्थानीय व्यापार, संस्कृति र जनजीवनले भरिपूर्ण हाम्रो सुन्दर मोराहाङ्ग बजार।',
+    link: null,
   },
   {
     src: '/images/hero-images/hero1.webp',
     title: 'पालिका कार्यालय',
     description: 'स्थानीय विकास र जनतालाई सेवा प्रदान गर्ने गाउँपालिकाको कार्यालय।',
+    link: null,
   },
   {
     src: '/images/hero-images/hero3.webp',
     title: 'गौखुरीधाम',
     description: 'प्राकृतिक सौन्दर्य र धार्मिक महत्व बोकेको एक आकर्षक पर्यटकीय स्थल।',
+    link: '/places/gaukhuri-dham',
   },
   {
     src: '/images/hero-images/hero2.webp',
     title: 'ऐतिहासिक गुम्बा',
     description: 'स्थानीय संस्कृति, परम्परा र धार्मिक आस्थाको ऐतिहासिक पहिचान।',
+    link: null,
   },
   {
     src: '/images/hero-images/hero4.webp',
     title: 'पालिका सदस्यहरु',
     description: 'स्थानीय विकास र समृद्धिका लागि जनताको प्रतिनिधित्व गर्दै।',
+    link: null,
   },
   {
     src: '/images/hero-images/hero5.webp',
     title: 'धान नाच',
     description: 'लिम्बू समुदायको मौलिक संस्कृति र परम्परा झल्काउने लोकप्रिय नृत्य।',
+    link: null,
   },
 ];
+
+function getValidSlideLink(link) {
+  if (typeof link !== 'string' || !link.trim()) return null;
+
+  const value = link.trim();
+
+  try {
+    const baseUrl = new URL('https://hamro-menchhayayem.invalid');
+    const url = new URL(value, baseUrl);
+    const isAbsoluteHttpUrl = /^https?:\/\//i.test(value);
+    return (url.protocol === 'http:' || url.protocol === 'https:') &&
+      (isAbsoluteHttpUrl || url.origin === baseUrl.origin)
+      ? value
+      : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function HeroImage() {
   const [heroIndex, setHeroIndex] = useState(0);
@@ -92,6 +116,7 @@ export default function HeroImage() {
     [heroIndex, selectImage]
   );
   const preloadIndex = (heroIndex + 1) % heroPhotos.length;
+  const activeLink = getValidSlideLink(heroPhotos[heroIndex].link);
 
   useEffect(() => {
     if (timedHeroIndex.current !== heroIndex) {
@@ -170,13 +195,20 @@ export default function HeroImage() {
           onTransitionEnd={(event) =>
             finishImageTransition(event, pendingIndex)
           }
-          className={`object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.01 ${
+          className={`object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.01] ${
             isTransitioning ? 'opacity-100' : 'opacity-0'
           }`}
         />
       )}
       <div className="absolute inset-0 bg-linear-to-t from-[#111827cc] via-[#11182730] to-transparent" />
-      <div className="absolute inset-x-4 bottom-12 text-left md:inset-x-6 md:bottom-12 lg:inset-x-8 lg:bottom-10">
+      {activeLink && (
+        <a
+          href={activeLink}
+          aria-label={`सम्बन्धित पृष्ठ खोल्नुहोस्: ${heroPhotos[heroIndex].title}`}
+          className="absolute inset-0 z-10 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-alert-orange"
+        />
+      )}
+      <div className="pointer-events-none absolute inset-x-4 bottom-12 text-left md:inset-x-6 md:bottom-12 lg:inset-x-8 lg:bottom-10">
         <h1 className="text-[22px] font-bold text-white drop-shadow md:text-[28px]">
           {heroPhotos[heroIndex].title}
         </h1>
@@ -185,7 +217,7 @@ export default function HeroImage() {
           {heroPhotos[heroIndex].description}
         </p>
       </div>
-      <div className="pointer-events-none absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:px-3">
+      <div className="pointer-events-none absolute inset-x-3 top-1/2 z-20 flex -translate-y-1/2 justify-between md:px-3">
         <button type="button" onClick={showPreviousImage} aria-label="अघिल्लो दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-[#111827] shadow hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:size-10">
           <RiArrowLeftWideFill className="text-2xl" />
         </button>
@@ -193,7 +225,7 @@ export default function HeroImage() {
           <RiArrowRightWideFill className="text-2xl" />
         </button>
       </div>
-      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 flex items-center gap-1 md:bottom-4 md:right-6">
+      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 z-20 flex items-center gap-1 md:bottom-4 md:right-6">
         {heroPhotos.map((photo, index) => (
           <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => selectImage(index)} className={`h-2 rounded-full border border-black/40 shadow-sm transition-[width,background-color] duration-300 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${index === heroIndex ? 'w-5 bg-alert-orange md:w-6' : 'w-2 bg-white/90 hover:bg-white'}`} />
         ))}
