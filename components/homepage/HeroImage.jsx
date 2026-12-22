@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { RiArrowLeftWideFill, RiArrowRightWideFill } from 'react-icons/ri';
 
+const SLIDE_DURATION_MS = 5000;
+
 const heroPhotos = [
   {
     src: '/images/hero-images/hero0.webp',
@@ -90,7 +92,7 @@ export default function HeroImage() {
 
   useEffect(() => {
     if (isPaused) return undefined;
-    const interval = setInterval(showNextImage, 5000);
+    const interval = setInterval(showNextImage, SLIDE_DURATION_MS);
     return () => clearInterval(interval);
   }, [isPaused, showNextImage]);
 
@@ -171,6 +173,22 @@ export default function HeroImage() {
         {heroPhotos.map((photo, index) => (
           <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => selectImage(index)} className={`h-2 rounded-full border border-black/40 shadow-sm transition-[width,background-color] duration-300 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${index === heroIndex ? 'w-5 bg-alert-orange md:w-6' : 'w-2 bg-white/90 hover:bg-white'}`} />
         ))}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1 overflow-hidden bg-white/20"
+      >
+        <div
+          key={`${heroIndex}-${isPaused}`}
+          className="h-full origin-left bg-alert-orange/80"
+          style={{
+            animationName: 'hero-slider-progress',
+            animationDuration: `${SLIDE_DURATION_MS}ms`,
+            animationTimingFunction: 'linear',
+            animationFillMode: 'forwards',
+            animationPlayState: isPaused ? 'paused' : 'running',
+          }}
+        />
       </div>
     </section>
   );
