@@ -1,68 +1,55 @@
-'use client';
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { FaMapMarkerAlt } from "react-icons/fa";
-import Like from "@/components/sections/Like";
-import ShortText from "../sections/ShortText";
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaMapMarkerAlt } from 'react-icons/fa';
+import ShortText from '../sections/ShortText';
 
 export default function TourismCard({
   image,
   title,
   description,
   id,
-  likes,
   location,
 }) {
-  const router = useRouter();
-
-  function handleCardClick(e) {
-    if (e.target.closest('a') || e.target.closest('button')) return;
-    router.push(`/places/${id}`);
-  }
-
   return (
-    <div className="w-full mx-auto p-4" onClick={handleCardClick} role="link" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') router.push(`/places/${id}`); }}>
-      <div className="bg-white rounded-2xl shadow-[0_4px_6px_-2px_rgba(0,0,0,0.3)] overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer">
-        <div className="flex flex-col md:flex-row gap-4 p-4">
-          <div className="w-full md:w-2/5 h-fit relative aspect-6/3">
-            <Image
-              src={image}
-              alt={title}
-              fill
-              className="rounded-xl object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          </div>
+    <article className="group relative h-full overflow-hidden rounded-md bg-white text-gray-900 shadow-sm transition-shadow duration-150 ease-out hover:shadow-md">
+      <Link
+        href={`/places/${id}`}
+        aria-label={`${title} को विवरण हेर्नुहोस्`}
+        className="absolute inset-0 z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+      />
+      <div className="pointer-events-none relative">
+        <div className="relative aspect-video w-full overflow-hidden bg-[#E7F3EF]">
+          <Image
+            src={image}
+            alt={title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </div>
 
-          <div className="w-full md:w-2/3 flex flex-col">
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold border-l-8 border-[#010BB2] pl-3">
+        <div className="flex flex-col gap-1 p-4 md:gap-2 md:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold leading-[26px] text-gray-900 transition-colors duration-150 group-hover:text-[#00796B]">
               {title}
             </h2>
-
-            <p className="mt-2 text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed">
-              <ShortText text={description} limit={300} />
-            </p>
-
-            <div className="mt-auto pt-3 flex items-center justify-between font-bold">
-              <span className="px-4 py-2 rounded-xl bg-black text-white text-sm sm:text-base">
-                थप पढ्नुहोस्
-              </span>
-
-              <div className="flex items-center gap-5">
-                {location && (
-                  <a href={location} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-                    <FaMapMarkerAlt
-                      size={33}
-                      className="text-black text-lg cursor-pointer hover:scale-110 transition"
-                    />
-                  </a>
-                )}
-                <Like totalLikes={likes} />
-              </div>
-            </div>
+            {location && (
+              <a
+                href={location}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title} को नक्सा खोल्नुहोस्`}
+                className="pointer-events-auto relative z-20 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-[#00796B] transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+              >
+                <FaMapMarkerAlt size={18} aria-hidden="true" />
+              </a>
+            )}
           </div>
+          <p className="line-clamp-3 text-sm leading-5 text-gray-600 md:text-base md:leading-[26px]">
+            <ShortText text={description} limit={300} />
+          </p>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,45 +1,61 @@
 import TourismCard from '@/components/ui/TourismCard';
-import RouteTitle from '@/components/layout/RouteTitle';
+import Container from '@/components/layout/Container';
 import fetchData from '@/lib/fetchItem';
+import Link from 'next/link';
+import { IoArrowBackSharp } from 'react-icons/io5';
+
+const pageTitle = 'पर्यटकीय स्थलहरू';
+const pageDescription =
+  'मेन्छयायेम गाउँपालिकाका प्रमुख प्राकृतिक, धार्मिक तथा रमणीय गन्तव्यहरूको परिचय।';
 
 async function TourismPage() {
-  const res = await fetchData("places");
-  if (!res) {
-    return (
-      <>
-        <RouteTitle title={'हाम्रा पर्यटकिय स्थलहरु'} />
-        <div className="text-center py-10">Failed to load places.</div>
-      </>
-    );
-  }
-  const { data } = res;
-
-  if (!data || data.length === 0) {
-    return (
-      <>
-        <RouteTitle title={'हाम्रा पर्यटकिय स्थलहरु'} />
-        <div className="text-center py-10 text-gray-500">अहिले कुनै पर्यटकिय स्थल छैन।</div>
-      </>
-    );
-  }
+  const res = await fetchData('places');
+  const data = res?.data;
 
   return (
-    <>
-      <RouteTitle title={'हाम्रा पर्यटकिय स्थलहरु'} />
-      <div className="flex flex-wrap gap-2">
-        {data.map((item, index) => (
-          <TourismCard
-            key={index}
-            image={item.coverImage || '/images/fallback-image.jpg'}
-            id={item._id}
-            title={item.title}
-            location={item.location}
-            description={item.description}
-            likes={item.likesCount}
-          />
-        ))}
-      </div>
-    </>
+    <Container as="main" className="flex flex-col gap-6 md:gap-8">
+      <header className="flex flex-col gap-1">
+        <div className="flex items-center gap-2">
+          <Link
+            href="/"
+            aria-label="पछाडि जानुहोस्"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-900 shadow-sm transition-colors hover:text-[#00796B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] md:hidden"
+          >
+            <IoArrowBackSharp aria-hidden="true" />
+          </Link>
+          <h1 className="text-[28px] font-bold leading-[38px] text-gray-900">
+            {pageTitle}
+          </h1>
+        </div>
+        <p className="max-w-prose text-sm leading-5 text-gray-600 md:text-base md:leading-[26px]">
+          {pageDescription}
+        </p>
+      </header>
+
+      {!res ? (
+        <p className="py-10 text-center">Failed to load places.</p>
+      ) : !data || data.length === 0 ? (
+        <p className="py-10 text-center text-gray-500">
+          अहिले कुनै पर्यटकिय स्थल छैन।
+        </p>
+      ) : (
+        <section
+          aria-label="पर्यटकीय स्थलहरूको सूची"
+          className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
+        >
+          {data.map((item) => (
+            <TourismCard
+              key={item._id}
+              image={item.coverImage || '/images/fallback-image.jpg'}
+              id={item._id}
+              title={item.title}
+              location={item.location}
+              description={item.description}
+            />
+          ))}
+        </section>
+      )}
+    </Container>
   );
 }
 export default TourismPage;
