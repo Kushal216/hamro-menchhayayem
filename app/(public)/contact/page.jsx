@@ -1,4 +1,4 @@
-import React from 'react';
+import Container from '@/components/layout/Container';
 
 export default function ContactsPage() {
   const hospital = [
@@ -226,39 +226,48 @@ export default function ContactsPage() {
   ];
 
   const renderTable = (title, data) => (
-    <div className="mb-8 ">
-      <h2 className="text-xl font-bold mb-3">{title}</h2>
+    <section className="overflow-hidden rounded-md bg-white shadow-sm">
+      <h2 className="bg-[#00796B] px-4 py-3 text-center text-lg font-semibold leading-[26px] text-white sm:px-6">
+        {title}
+      </h2>
       <div className="overflow-x-auto">
-        <table className="min-w-full bg-white shadow-sm rounded-lg overflow-hidden">
-          <thead className="bg-gray-100">
+        <table className="min-w-full border-collapse text-left text-sm sm:text-base">
+          <thead className="bg-[#E7F3EF] text-[#111827]">
             <tr>
-              <th className="px-4 py-3 text-left">नाम</th>
-              <th className="px-4 py-3 text-left">सम्पर्क व्यक्ति</th>
-              <th className="px-4 py-3 text-left">सम्पर्क नम्बर</th>
+              <th scope="col" className="whitespace-nowrap px-4 py-3 font-semibold sm:px-6">
+                नाम
+              </th>
+              <th scope="col" className="whitespace-nowrap px-4 py-3 font-semibold sm:px-6">
+                सम्पर्क व्यक्ति
+              </th>
+              <th scope="col" className="whitespace-nowrap px-4 py-3 font-semibold sm:px-6">
+                सम्पर्क नम्बर
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-[#D1D5DB]">
             {data.map((item, index) => (
               <tr
                 key={index}
-                className="bg-white hover:bg-gray-100 transition-colors"
+                className="transition-colors hover:bg-[#F3F4F6]"
               >
-                <td className="px-4 py-3 border-b border-gray-200">
+                <td className="px-4 py-3 leading-[26px] text-[#4B5563] sm:px-6">
                   {item.institute}
                 </td>
-                <td className="px-4 py-3 border-b border-gray-200">
+                <td className="px-4 py-3 leading-[26px] text-[#4B5563] sm:px-6">
                   {item.contact_person}
                 </td>
-                <td className="px-4 py-3 border-b border-gray-200">
+                <td className="whitespace-nowrap px-4 py-3 leading-[26px] sm:px-6">
                   {item.contact_no ? (
                     <a
                       href={`tel:+977${item.contact_no.replace(/-/g, '').replace(/^0/, '')}`}
-                      className="text-purple-600 hover:underline"
+                      aria-label={`${item.contact_no} मा फोन गर्नुहोस्`}
+                      className="font-medium text-[#00796B] underline-offset-2 hover:underline hover:text-[#005047]"
                     >
                       {item.contact_no}
                     </a>
                   ) : (
-                    <span className="text-gray-400">उपलब्ध छैन</span>
+                    <span className="text-[#9CA3AF]">उपलब्ध छैन</span>
                   )}
                 </td>
               </tr>
@@ -266,15 +275,22 @@ export default function ContactsPage() {
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 
   return (
-    <div className="p-4 max-w-4xl mx-auto">
-      {renderTable('अस्पताल', hospital)}
-      {renderTable('पालिका', palika)}
-      {renderTable('विद्यालय', schools)}
-    </div>
+    <Container>
+      <div className="space-y-8">
+        <h1 className="text-[28px] font-bold leading-[38px] text-[#111827]">
+          सम्पर्क विवरण
+        </h1>
+        <div className="space-y-8">
+          {renderTable('अस्पताल', hospital)}
+          {renderTable('पालिका', palika)}
+          {renderTable('विद्यालय', schools)}
+        </div>
+      </div>
+    </Container>
   );
 }
 
