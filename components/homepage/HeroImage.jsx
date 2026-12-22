@@ -39,13 +39,45 @@ const heroPhotos = [
 
 export default function HeroImage() {
   const [heroIndex, setHeroIndex] = useState(0);
+  const [pendingIndex, setPendingIndex] = useState(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [loadedImages, setLoadedImages] = useState(() => new Set());
+
+  const markImageLoaded = useCallback((src) => {
+    setLoadedImages((current) => {
+      if (current.has(src)) return current;
+      const updated = new Set(current);
+      updated.add(src);
+      return updated;
+    });
+  }, []);
+
   const selectImage = useCallback((index) => {
-    if (index === heroIndex) return;
-    setIsImageLoaded(false);
+    if (index === heroIndex || pendingIndex !== null) return;
+    setPendingIndex(index);
+  }, [heroIndex, pendingIndex]);
+
+  const handlePendingImageLoad = useCallback((index) => {
+    markImageLoaded(heroPhotos[index].src);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setHeroIndex(index);
+      setPendingIndex(null);
+      return;
+    }
+
+    setIsTransitioning(true);
+  }, [markImageLoaded]);
+
+  const finishImageTransition = useCallback((event, index) => {
+    if (event.propertyName !== 'opacity' || index !== pendingIndex) return;
+
     setHeroIndex(index);
-  }, [heroIndex]);
+    setPendingIndex(null);
+    setIsTransitioning(false);
+  }, [pendingIndex]);
+
   const showNextImage = useCallback(
     () => selectImage((heroIndex + 1) % heroPhotos.length),
     [heroIndex, selectImage]
@@ -54,6 +86,7 @@ export default function HeroImage() {
     () => selectImage((heroIndex - 1 + heroPhotos.length) % heroPhotos.length),
     [heroIndex, selectImage]
   );
+  const preloadIndex = (heroIndex + 1) % heroPhotos.length;
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -76,11 +109,46 @@ export default function HeroImage() {
         fill
         priority={heroIndex === 0}
         sizes="(max-width: 768px) 100vw, 1200px"
-        onLoad={() => setIsImageLoaded(true)}
+        onLoad={() => markImageLoaded(heroPhotos[heroIndex].src)}
         className={`object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-          isImageLoaded ? 'opacity-100' : 'opacity-0'
+          isTransitioning ? 'opacity-0' : 'opacity-100'
         }`}
       />
+      {!loadedImages.has(heroPhotos[preloadIndex].src) && (
+        <Image
+          key={`preload-${heroPhotos[preloadIndex].src}`}
+          src={heroPhotos[preloadIndex].src}
+          alt=""
+          aria-hidden="true"
+          fill
+          loading="eager"
+          sizes="(max-width: 768px) 100vw, 1200px"
+          onLoad={() => {
+            markImageLoaded(heroPhotos[preloadIndex].src);
+            if (pendingIndex === preloadIndex) {
+              handlePendingImageLoad(preloadIndex);
+            }
+          }}
+          className="pointer-events-none object-cover opacity-0"
+        />
+      )}
+      {pendingIndex !== null && (
+        <Image
+          key={heroPhotos[pendingIndex].src}
+          src={heroPhotos[pendingIndex].src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="(max-width: 768px) 100vw, 1200px"
+          onLoad={() => handlePendingImageLoad(pendingIndex)}
+          onTransitionEnd={(event) =>
+            finishImageTransition(event, pendingIndex)
+          }
+          className={`object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+            isTransitioning ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
       <div className="absolute inset-0 bg-linear-to-t from-[#111827cc] via-[#11182730] to-transparent" />
       <div className="absolute inset-x-4 bottom-12 text-left md:inset-x-6 md:bottom-12 lg:inset-x-8 lg:bottom-10">
         <h1 className="text-[22px] font-bold text-white drop-shadow md:text-[28px]">
