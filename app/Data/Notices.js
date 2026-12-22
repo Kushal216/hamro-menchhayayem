@@ -2,12 +2,19 @@ const notices =
   process.env.NODE_ENV === 'development'
     ? [
         {
+          id: 'winter-session-public-hearing',
           title: 'गाउँसभाको हिउँदे अधिवेशन तथा सार्वजनिक सुनुवाइ सम्बन्धी सूचना',
           date: 'पौष ०५, २०८३ • १०:३० बजे',
           description:
             'मेन्छयायेम गाउँपालिकाको आगामी हिउँदे अधिवेशन तथा आर्थिक वर्षको अर्धवार्षिक समीक्षा सार्वजनिक सुनुवाइ कार्यक्रम वडा नं. ५ स्थित सभाहलमा सञ्चालन हुने व्यहोरा सम्बन्धित सबैमा जानकारी गराइन्छ।',
+          gallery: [
+            '/images/home-notice-1.png',
+            '/images/home-notice-2.png',
+            '/images/home-culture.png',
+          ],
         },
         {
+          id: 'social-security-renewal',
           title: 'सामाजिक सुरक्षा भत्ता नवीकरण तथा बैंकिङ प्रणाली सम्बन्धी सूचना',
           date: 'पौष ०२, २०८३ • १४:१५ बजे',
           description:
