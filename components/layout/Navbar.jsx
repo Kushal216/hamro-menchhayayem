@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { MdCalendarToday, MdDarkMode, MdNotifications } from 'react-icons/md';
+import { MdCalendarToday, MdDarkMode } from 'react-icons/md';
 import logo from '@/public/images/logo.webp';
 import MobileMenuButton from './MobileMenuButton';
 import getMiti from '@/utils/nepaliDate.js';
@@ -36,14 +36,6 @@ export default function Navbar({ isMenuOpen, toggleMenu }) {
           <MdCalendarToday aria-hidden="true" className="shrink-0 text-base" />
           <span className="whitespace-nowrap">{today.getString()} - {today.baar}</span>
         </div>
-        <Link
-          href="/notices"
-          aria-label="सूचनाहरू"
-          className="relative inline-flex size-8 items-center justify-center rounded-full text-white transition-colors hover:bg-[#005047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] sm:size-10"
-        >
-          <MdNotifications aria-hidden="true" className="text-xl sm:text-2xl" />
-          <span aria-hidden="true" className="absolute right-1.5 top-1.5 size-2 rounded-full bg-[#F97316] sm:right-2 sm:top-2" />
-        </Link>
         <button
           type="button"
           aria-label="डार्क मोड"
