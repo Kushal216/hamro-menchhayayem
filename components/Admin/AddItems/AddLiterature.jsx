@@ -32,9 +32,9 @@ export default function LiteratureForm({ patch = false, item }) {
       setId(item._id);
       setDescription(item.description);
       setCoverImage(item.coverImage);
-      setVideoId(item.video.id);
-      setVideoStart(item.video.start);
-      setVideoEnd(item.video.end);
+      setVideoId(item.video?.id ?? '');
+      setVideoStart(item.video?.start ?? '');
+      setVideoEnd(item.video?.end ?? '');
       setCategory(item.category);
       setAuthor(item.author);
     }

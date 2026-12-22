@@ -33,9 +33,9 @@ export default function CultureForm({ patch = false, item }) {
       setCoverImage(item.coverImage);
       setGallery(item.gallery);
       setCaste(item.caste);
-      setVideoId(item.video.id);
-      setVideoStart(item.video.start);
-      setVideoEnd(item.video.end);
+      setVideoId(item.video?.id ?? '');
+      setVideoStart(item.video?.start ?? '');
+      setVideoEnd(item.video?.end ?? '');
     }
   }, [patch, item]);
 

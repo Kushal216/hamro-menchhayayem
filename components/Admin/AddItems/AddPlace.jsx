@@ -34,9 +34,9 @@ export default function PlaceForm({ patch = false, item }) {
       setDescription(item.description);
       setCoverImage(item.coverImage);
       setGallery(item.gallery);
-      setVideoId(item.video.id);
-      setVideoStart(item.video.start);
-      setVideoEnd(item.video.end);
+      setVideoId(item.video?.id ?? '');
+      setVideoStart(item.video?.start ?? '');
+      setVideoEnd(item.video?.end ?? '');
       setLocation(item.location);
       setRegion(item.region);
       setCategory(item.category);
