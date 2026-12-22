@@ -1,24 +1,18 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { BsPlayBtnFill } from 'react-icons/bs';
 import { FaImages } from 'react-icons/fa';
-import { HiArrowRight } from 'react-icons/hi';
 import YoutubeIframe from './YoutubeIframe';
 
 export default function CoverImage({
   title,
   coverImage,
-  route,
   video,
   gallery,
-  showGalleryLink = true,
 }) {
   const [showVideo, setShowVideo] = useState(false);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
-  const path = usePathname().replace(/\/$/, '').split('/')[1];
   const { id, start, end } = video || {};
   const galleryImages = Array.isArray(gallery)
     ? gallery
@@ -30,8 +24,6 @@ export default function CoverImage({
   const activeImage = isCoverActive
     ? coverImage
     : galleryImages[activeGalleryIndex - 1];
-  const hasGalleryRoute =
-    showGalleryLink && path !== 'literature' && path !== 'articles';
 
   return (
     <section className="flex flex-col gap-3">
@@ -88,15 +80,6 @@ export default function CoverImage({
               <FaImages aria-hidden="true" className="text-[#00796B]" />
               तस्बिरहरू
             </h2>
-            {hasGalleryRoute && (
-              <Link
-                href={`${route}/gallery`}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md px-2 text-sm font-medium text-[#00796B] transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
-              >
-                सबै हेर्नुहोस्
-                <HiArrowRight aria-hidden="true" />
-              </Link>
-            )}
           </div>
           <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-2">
             {[coverImage, ...galleryImages].map((image, index) => (

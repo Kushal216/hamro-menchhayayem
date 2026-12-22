@@ -27,10 +27,8 @@ export default async function ItemDetails({ route, id, initialItem }) {
         <CoverImage
           title={item.title}
           coverImage={item.coverImage || '/images/fallback-image.jpg'}
-          route={`/${route}/${id}`}
           video={item.video}
           gallery={item.gallery}
-          showGalleryLink={route !== 'notices'}
         />
         {(item.location || item.phoneNo) && (
           <section

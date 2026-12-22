@@ -263,21 +263,6 @@ export function NoticesPageSkeleton() {
   );
 }
 
-export function GalleryPageSkeleton() {
-  return (
-    <PageLoadingShell>
-      <div className="flex flex-col gap-6">
-        <SkeletonBar className="h-8 w-28 rounded-full" />
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {Array.from({ length: 10 }, (_, index) => (
-            <SkeletonBar key={index} className="aspect-square rounded-md" />
-          ))}
-        </div>
-      </div>
-    </PageLoadingShell>
-  );
-}
-
 export function PublicPageSkeleton() {
   return <DirectoryPageSkeleton />;
 }
