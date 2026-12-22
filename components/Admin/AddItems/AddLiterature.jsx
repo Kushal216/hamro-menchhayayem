@@ -91,7 +91,9 @@ export default function LiteratureForm({ patch = false, item }) {
         toast.error(message);
         throw new Error(message);
       }
+      const result = await res.json();
       toast.success(`${title} added successfully.`);
+      if (result.cleanupWarning) toast.error(result.cleanupWarning);
       if (patch) await createLog('update', 'literature', data._id);
       else await createLog('create', 'literature', data._id);
       await invalidateItemQueries(queryClient, 'literature');

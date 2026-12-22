@@ -4,6 +4,27 @@ import toast from 'react-hot-toast';
 import { MdClose, MdImage } from 'react-icons/md';
 const MAX_SIZE_MB = 2;
 
+export async function requestCloudinaryImageCleanup(url) {
+  try {
+    if (new URL(url).hostname !== 'res.cloudinary.com') return null;
+  } catch {
+    return null;
+  }
+
+  const response = await fetch('/api/v1/upload', {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url }),
+  });
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(result.error || 'Could not clean up the unused image.');
+  }
+
+  return result.data;
+}
+
 const ImageInput = ({
   value,
   setValue,
@@ -36,6 +57,15 @@ const ImageInput = ({
       const { url, message } = await res.json();
       setValue(url);
       toast.success(message || 'Image uploaded successfully.');
+      if (value && value !== url) {
+        try {
+          await requestCloudinaryImageCleanup(value);
+        } catch (error) {
+          toast.error(
+            `Image uploaded, but the previous image could not be cleaned up: ${error.message}`
+          );
+        }
+      }
     } catch (error) {
       toast.error(error.message || 'Image upload failed.');
     } finally {
@@ -86,6 +116,31 @@ const ImageInput = ({
     }
   };
 
+  const removeSingleImage = async () => {
+    const removedImage = value;
+    setValue('');
+    try {
+      await requestCloudinaryImageCleanup(removedImage);
+    } catch (error) {
+      toast.error(error.message || 'Could not clean up the removed image.');
+    }
+  };
+
+  const removeGalleryImage = async (photo, index) => {
+    const nextValue = (value || []).filter(
+      (_, photoIndex) => photoIndex !== index
+    );
+    setValue(nextValue);
+
+    if (!nextValue.includes(photo)) {
+      try {
+        await requestCloudinaryImageCleanup(photo);
+      } catch (error) {
+        toast.error(error.message || 'Could not clean up the removed image.');
+      }
+    }
+  };
+
   return (
     <div className="space-y-3">
       {multiple ? (
@@ -118,7 +173,7 @@ const ImageInput = ({
           <button
             type="button"
             aria-label="Remove image"
-            onClick={() => setValue('')}
+            onClick={removeSingleImage}
             className="absolute right-2 top-2 inline-flex size-8 items-center justify-center rounded-full bg-text-primary/75 text-white transition-colors hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
           >
             <MdClose aria-hidden="true" />
@@ -142,11 +197,7 @@ const ImageInput = ({
               <button
                 type="button"
                 aria-label={`Remove image ${index + 1}`}
-                onClick={() =>
-                  setValue((previous) =>
-                    (previous || []).filter((_, photoIndex) => photoIndex !== index)
-                  )
-                }
+                onClick={() => removeGalleryImage(photo, index)}
                 className="absolute right-1 top-1 inline-flex size-7 items-center justify-center rounded-full bg-text-primary/75 text-white transition-colors hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
               >
                 <MdClose aria-hidden="true" />

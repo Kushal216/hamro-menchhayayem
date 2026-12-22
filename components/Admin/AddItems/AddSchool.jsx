@@ -96,6 +96,7 @@ export default function SchoolForm({ patch = false, item }) {
       const result = await res.json();
       // console.log('Saved successfully:', result);
       toast.success(result.message);
+      if (result.cleanupWarning) toast.error(result.cleanupWarning);
       await invalidateItemQueries(queryClient, 'schools');
 
       if (patch) await createLog('update', 'school', data._id);

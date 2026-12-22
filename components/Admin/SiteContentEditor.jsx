@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
-import ImageInput from '@/components/ImageInput';
+import ImageInput, {
+  requestCloudinaryImageCleanup,
+} from '@/components/ImageInput';
 import Input from '@/components/Admin/Input';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
@@ -284,6 +286,17 @@ function AddButton({ children, onClick }) {
   );
 }
 
+function collectStringValues(value, values = []) {
+  if (typeof value === 'string') {
+    values.push(value);
+  } else if (Array.isArray(value)) {
+    value.forEach((entry) => collectStringValues(entry, values));
+  } else if (value && typeof value === 'object') {
+    Object.values(value).forEach((entry) => collectStringValues(entry, values));
+  }
+  return values;
+}
+
 export default function SiteContentEditor({ contentKey, initialContent }) {
   const [content, setContent] = useState(initialContent);
   const [saving, setSaving] = useState(false);
@@ -304,6 +317,27 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
   };
 
   const removeArrayItem = (field, index) => {
+    const remainingItems = content[field].filter(
+      (_, itemIndex) => itemIndex !== index
+    );
+    const nextContent = { ...content, [field]: remainingItems };
+    const retainedValues = new Set(collectStringValues(nextContent));
+    const removedValues = [
+      ...new Set(collectStringValues(content[field][index])),
+    ].filter(
+      (value) =>
+        value.startsWith('https://res.cloudinary.com/') &&
+        !retainedValues.has(value)
+    );
+
+    Promise.allSettled(
+      removedValues.map((value) => requestCloudinaryImageCleanup(value))
+    ).then((results) => {
+      if (results.some((result) => result.status === 'rejected')) {
+        toast.error('Some removed images could not be cleaned up.');
+      }
+    });
+
     setContent((current) => ({
       ...current,
       [field]: current[field]
@@ -379,6 +413,7 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
 
       setContent(result.data);
       toast.success('Site content saved.');
+      if (result.cleanupWarning) toast.error(result.cleanupWarning);
       router.refresh();
     } catch (error) {
       toast.error(error.message || 'Could not save site content.');

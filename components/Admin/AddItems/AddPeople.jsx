@@ -87,6 +87,7 @@ export default function PeopleForm({ patch = false, item }) {
       // console.log('Saved successfully:', result);
 
       toast.success(result.message);
+      if (result.cleanupWarning) toast.error(result.cleanupWarning);
       await invalidateItemQueries(queryClient, 'people');
       if (patch) await createLog('update', 'person', item._id);
       else await createLog('create', 'person', result.person?._id);

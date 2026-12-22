@@ -84,6 +84,7 @@ export default function CultureForm({ patch = false, item }) {
         toast.error(message);
         throw new Error(message);
       }
+      const result = await res.json();
       if (patch) await createLog('update', 'culture', data._id);
       else await createLog('create', 'culture', data._id);
       // reset form
@@ -99,6 +100,7 @@ export default function CultureForm({ patch = false, item }) {
       setVideoEnd('');
 
       toast.success(`${title} added successfully`);
+      if (result.cleanupWarning) toast.error(result.cleanupWarning);
       await invalidateItemQueries(queryClient, 'cultures');
     } catch (err) {
       toast.error(err.message);

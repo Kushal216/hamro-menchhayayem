@@ -92,6 +92,7 @@ export default function PlaceForm({ patch = false, item }) {
       const result = await res.json();
       console.log('Saved successfully:', result);
       toast.success(result.message);
+      if (result.cleanupWarning) toast.error(result.cleanupWarning);
       if (patch) await createLog('update', 'place', data._id);
       else await createLog('create', 'place', data._id);
       await invalidateItemQueries(queryClient, 'places');
