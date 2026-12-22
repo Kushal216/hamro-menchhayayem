@@ -6,6 +6,7 @@ import UserForm from './AddItems/AddUser';
 import SchoolForm from './AddItems/AddSchool';
 import PlaceForm from './AddItems/AddPlace';
 import PeopleForm from './AddItems/AddPeople';
+import NoticeForm from './AddItems/AddNotice';
 
 const forms = {
   cultures: CultureForm,
@@ -13,6 +14,7 @@ const forms = {
   places: PlaceForm,
   schools: SchoolForm,
   people: PeopleForm,
+  notices: NoticeForm,
   users: UserForm,
 };
 

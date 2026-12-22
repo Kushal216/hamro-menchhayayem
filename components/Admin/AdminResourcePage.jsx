@@ -2,6 +2,7 @@ import Link from 'next/link';
 import AdminPageHeader from './AdminPageHeader';
 import ManageData from './ManageData';
 import ToggleForm from './ToggleForm';
+import SyncNoticesButton from './SyncNoticesButton';
 
 const resourcePages = {
   places: {
@@ -39,6 +40,13 @@ const resourcePages = {
     addLabel: 'Add a literary work',
     singular: 'Literary work',
   },
+  notices: {
+    title: 'Notices',
+    description:
+      'Manage public notices. Facebook sync adds only new posts and does not overwrite existing notices.',
+    addLabel: 'Add a notice',
+    singular: 'Notice',
+  },
   users: {
     title: 'Users',
     description:
@@ -68,6 +76,8 @@ export default function AdminResourcePage({ route }) {
         title={config.title}
         description={config.description}
       />
+
+      {route === 'notices' && <SyncNoticesButton />}
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="min-w-0 space-y-6">

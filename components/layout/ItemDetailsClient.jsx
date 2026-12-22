@@ -8,6 +8,16 @@ import CoverImage from './CoverImage';
 import MarkdownViewer from './MarkdownViewer';
 import { itemQueryOptions } from '@/lib/queries';
 
+function formatNoticeDate(value) {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('ne-NP', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(date);
+}
+
 export default function ItemDetailsClient({ route, id, initialItem }) {
   const query = useQuery({
     ...itemQueryOptions(route, id),
@@ -16,6 +26,7 @@ export default function ItemDetailsClient({ route, id, initialItem }) {
   });
   const item = initialItem ?? query.data?.data;
   const isNotice = route === 'notices';
+  const displayDate = item?.date || formatNoticeDate(item?.publishedAt || item?.createdAt);
 
   if (!item && query.isPending) {
     return (
@@ -60,8 +71,8 @@ export default function ItemDetailsClient({ route, id, initialItem }) {
         <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
           {item.title}
         </h1>
-        {item.date && (
-          <p className="-mt-4 text-sm leading-6 text-text-secondary">{item.date}</p>
+        {displayDate && (
+          <p className="-mt-4 text-sm leading-6 text-text-secondary">{displayDate}</p>
         )}
         {isNotice && (
           <section className="rounded-md bg-surface p-6 shadow-sm lg:p-8">

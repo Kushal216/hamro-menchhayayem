@@ -3,7 +3,8 @@ import Link from 'next/link';
 import HeroImage from '@/components/homepage/HeroImage';
 import Container from '@/components/layout/Container';
 import ToastTrigger from '@/components/ToastTrigger';
-import notices from '@/app/Data/Notices';
+import Notice from '@/models/notice.js';
+import { connectMongoDB } from '@/lib/db.js';
 import fetchData from '@/lib/fetchItem';
 import { createPageMetadata, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
 import { MdChevronRight, MdLocationOn, MdMenuBook, MdTempleHindu } from 'react-icons/md';
@@ -18,10 +19,26 @@ function HomeSectionTitle({ children }) {
   return <h2 className="text-[22px] font-semibold leading-7.5 text-text-primary">{children}</h2>;
 }
 
+function formatNoticeDate(value) {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('ne-NP', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(date);
+}
+
 export default async function HomePage() {
-  const { data: homeContent } = await fetchData('site-content/home', {
-    revalidate: false,
-  });
+  const [{ data: homeContent }] = await Promise.all([
+    fetchData('site-content/home', { revalidate: false }),
+  ]);
+  await connectMongoDB();
+  const notices = await Notice.find({})
+    .select('title description gallery publishedAt createdAt')
+    .sort({ publishedAt: -1, createdAt: -1 })
+    .limit(5)
+    .lean();
 
   return (
     <div className="min-h-full bg-app-bg">
@@ -55,14 +72,14 @@ export default async function HomePage() {
           {notices.length > 0 ? (
             <div className="flex flex-col gap-3 md:gap-4">
               {notices.slice(0, 4).map((notice) => (
-                <Link key={notice.id} href={`/notices/${notice.id}`} className="group flex flex-col gap-2 rounded-md bg-surface p-4 text-text-primary shadow-sm transition-shadow hover:shadow-md md:gap-3 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange">
+                <Link key={notice._id} href={`/notices/${notice._id}`} className="group flex flex-col gap-2 rounded-md bg-surface p-4 text-text-primary shadow-sm transition-shadow hover:shadow-md md:gap-3 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange">
                   <div className="flex items-start justify-between gap-2 md:gap-3">
                     <h3 className="text-base font-bold leading-7 group-hover:text-brand-accent md:text-lg">{notice.title}</h3>
-                    <span className="shrink-0 whitespace-nowrap pt-1 text-[10px] tabular-nums text-text-secondary md:text-xs">{notice.date}</span>
+                    <span className="shrink-0 whitespace-nowrap pt-1 text-[10px] tabular-nums text-text-secondary md:text-xs">{formatNoticeDate(notice.publishedAt || notice.createdAt)}</span>
                   </div>
                   <p className="line-clamp-2 text-sm leading-6 text-text-secondary">{notice.description}</p>
                   {notice.gallery?.length > 0 && (
-                    <div className="flex items-center gap-1" aria-label="संलग्न तस्बिरहरू">
+                    <div className="flex items-center gap-1" aria-label="सम्बन्धित तस्वीरहरू">
                       {notice.gallery.slice(0, 3).map((src) => (
                         <span key={src} className="relative h-9 w-12 shrink-0 overflow-hidden rounded-sm bg-brand-teal-tint">
                           <Image src={src} alt="" fill sizes="48px" className="object-cover" />

@@ -6,6 +6,7 @@ import {
   MdEdit,
   MdGroups,
   MdMenuBook,
+  MdNotifications,
   MdPersonOutline,
   MdPlace,
   MdSchool,
@@ -24,7 +25,11 @@ const ManageDataListItem = ({ route, item }) => {
       ? item.email
       : route === 'people'
         ? item.position
-        : item.author || item.category;
+        : route === 'notices'
+          ? item.publishedAt
+            ? new Date(item.publishedAt).toLocaleDateString('ne-NP')
+            : item.sourceUrl
+          : item.author || item.category;
   const Icon =
     route === 'places'
       ? MdPlace
@@ -34,6 +39,8 @@ const ManageDataListItem = ({ route, item }) => {
           ? MdSchool
           : route === 'literature'
             ? MdMenuBook
+            : route === 'notices'
+              ? MdNotifications
             : route === 'people'
               ? MdGroups
               : MdPersonOutline;

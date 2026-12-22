@@ -1,5 +1,6 @@
-import notices from '@/app/Data/Notices';
 import fetchData from '@/lib/fetchItem';
+import { connectMongoDB } from '@/lib/db.js';
+import Notice from '@/models/notice.js';
 import { getAbsoluteUrl } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -36,11 +37,13 @@ function contentEntries(route, items) {
 }
 
 export default async function sitemap() {
-  const [places, cultures, schools, literature] = await Promise.all([
+  await connectMongoDB();
+  const [places, cultures, schools, literature, notices] = await Promise.all([
     fetchData('places'),
     fetchData('cultures'),
     fetchData('schools'),
     fetchData('literature'),
+    Notice.find({}).select('_id updatedAt publishedAt').lean(),
   ]);
 
   const staticEntries = publicPages.map((path) => ({
@@ -48,8 +51,9 @@ export default async function sitemap() {
     changeFrequency: path === '/' ? 'weekly' : 'monthly',
     priority: path === '/' ? 1 : 0.7,
   }));
-  const noticeEntries = notices.map((notice) => ({
-    url: getAbsoluteUrl(`/notices/${encodeURIComponent(notice.id)}`),
+  const noticeEntries = (notices || []).map((notice) => ({
+    url: getAbsoluteUrl(`/notices/${encodeURIComponent(String(notice._id))}`),
+    ...(notice.updatedAt ? { lastModified: new Date(notice.updatedAt) } : {}),
     changeFrequency: 'monthly',
     priority: 0.6,
   }));

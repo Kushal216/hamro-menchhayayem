@@ -8,6 +8,7 @@ import {
   MdArrowForward,
   MdGroups,
   MdMenuBook,
+  MdNotifications,
   MdPlace,
   MdSchool,
   MdSettings,
@@ -48,6 +49,13 @@ const sections = [
     route: 'literature',
     icon: MdMenuBook,
     tone: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  },
+  {
+    title: 'Notices',
+    description: 'Public notices synced from Facebook or added manually',
+    route: 'notices',
+    icon: MdNotifications,
+    tone: 'bg-orange-500/10 text-orange-700 dark:text-orange-300',
   },
   {
     title: 'Site content',
