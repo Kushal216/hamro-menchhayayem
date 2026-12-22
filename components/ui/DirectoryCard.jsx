@@ -31,7 +31,7 @@ export default function DirectoryCard({
             src={image}
             alt={title}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.01]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
