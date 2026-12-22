@@ -16,7 +16,7 @@ const BackButton = () => {
   return (
     <Link
       href={`/${paths[1]}`}
-      className="inline-flex min-h-8 w-fit items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-medium leading-5 text-[#00796B] shadow-sm transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+      className="inline-flex min-h-8 w-fit items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-medium leading-5 text-brand-accent shadow-sm transition-colors hover:bg-brand-teal-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
     >
       <IoArrowBackSharp aria-hidden="true" className="text-base" />
       {Routes[paths[1]]}

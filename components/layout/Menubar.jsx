@@ -19,14 +19,14 @@ const links = [
 export default function Menubar({ closeMenu }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="मुख्य मेनु" className="box-border min-w-fit bg-[#E5E7EB] text-[15px] text-[#111827]">
+    <nav aria-label="मुख्य मेनु" className="box-border min-w-fit bg-sidebar-bg text-[15px] text-text-primary">
       <ul className="flex flex-col gap-1 py-4">
         {links.map(({ href, label, Icon }) => {
           const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
           return (
             <li key={href}>
-              <Link href={href} onClick={closeMenu} aria-current={isActive ? 'page' : undefined} className={`flex w-full items-center gap-3 border-l-4 px-6 py-3 font-medium transition-colors hover:bg-white/70 hover:text-[#00796B] ${isActive ? 'border-[#F97316] bg-white font-semibold text-[#00796B]' : 'border-transparent'}`}>
-                <Icon aria-hidden="true" className={`shrink-0 text-lg ${isActive ? 'text-[#00796B]' : 'text-[#6B7280]'}`} />
+              <Link href={href} onClick={closeMenu} aria-current={isActive ? 'page' : undefined} className={`flex w-full items-center gap-3 border-l-4 px-6 py-3 font-medium transition-colors hover:bg-surface/70 hover:text-brand-accent ${isActive ? 'border-alert-orange bg-surface font-semibold text-brand-accent' : 'border-transparent'}`}>
+                <Icon aria-hidden="true" className={`shrink-0 text-lg ${isActive ? 'text-brand-accent' : 'text-text-meta'}`} />
                 <span>{label}</span>
               </Link>
             </li>

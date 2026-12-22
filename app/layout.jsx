@@ -1,6 +1,7 @@
 import "./globals.css";
 import RootLayoutBody from "@/components/layout/RootLayoutBody";
 import Footer from "@/components/layout/Footer";
+import Providers from "./providers";
 import { Noto_Sans_Devanagari } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 const notoDevanagari = Noto_Sans_Devanagari({
@@ -19,15 +20,17 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ne" className="scrollbar-hidden">
+    <html lang="ne" className="scrollbar-hidden" suppressHydrationWarning>
       <body
         className={`${notoDevanagari.variable} font-sans antialiased flex flex-col min-h-screen`}
       >
-        <RootLayoutBody>{children}</RootLayoutBody>
-        <Analytics />
-        <footer className="w-full mt-auto">
-          <Footer />
-        </footer>
+        <Providers>
+          <RootLayoutBody>{children}</RootLayoutBody>
+          <Analytics />
+          <footer className="w-full mt-auto">
+            <Footer />
+          </footer>
+        </Providers>
       </body>
     </html>
   );

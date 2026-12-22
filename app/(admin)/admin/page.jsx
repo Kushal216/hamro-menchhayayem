@@ -63,10 +63,10 @@ export default async function AdminPage() {
                 <Link
                   href={`admin/${item.route}`}
                   key={index}
-                  className={`cursor-pointer p-6 rounded-xl shadow transition bg-white hover:shadow-lg`}
+                  className={`cursor-pointer p-6 rounded-xl shadow transition bg-surface hover:shadow-lg`}
                 >
                   <h2 className="text-xl font-semibold">{item.title}</h2>
-                  <p className="text-gray-500">Manage {item.title}</p>
+                  <p className="text-text-meta">Manage {item.title}</p>
                 </Link>
               ))}
             </div>

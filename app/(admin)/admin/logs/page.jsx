@@ -22,8 +22,8 @@ const page = async () => {
   const logs = res.data;
 
   return (
-    <div className="p-6 bg-gray-100 min-h-screen">
-      <h1 className="text-3xl font-bold mb-6 text-gray-800">Logs Monitoring</h1>
+    <div className="p-6 bg-app-bg min-h-screen">
+      <h1 className="text-3xl font-bold mb-6 text-text-primary">Logs Monitoring</h1>
 
       <div className="space-y-4">
         {[...logs].reverse().map((log) => (
@@ -34,31 +34,31 @@ const page = async () => {
             {/* <LogsDeleteButton /> */}
             {/* Top row: user name + activity */}
             <div className="">
-              <span className="font-bold text-black text-xl">
+              <span className="font-bold text-text-primary text-xl">
                 {log.user.name}
               </span>{' '}
               {/* Timestamp */}
-              <span className="text-gray-700 float-right">
+              <span className="text-text-secondary float-right">
                 {new Date(log.createdAt).toLocaleString()}
               </span>
             </div>
 
             <div>
-              <span className="text-gray-700 font-bold ">
+              <span className="text-text-secondary font-bold ">
                 {verbs[log.activity]}{' '}
               </span>
 
               {/* Item info */}
               {log.item && (
-                <span className="text-gray-800 font-medium ">
+                <span className="text-text-primary font-medium ">
                   {log.item.type ? <>{log.item.type} </> : 'Item '} -{' '}
-                  <span className='bg-white/60 p-1 rounded'>{log.item.id}</span>
+                  <span className='bg-surface/60 p-1 rounded'>{log.item.id}</span>
                 </span>
               )}
             </div>
 
             {/* Email
-            <div className="text-gray-800 text-sm">{log.user.email}</div> */}
+            <div className="text-text-primary text-sm">{log.user.email}</div> */}
           </div>
         ))}
       </div>

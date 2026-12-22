@@ -19,15 +19,15 @@ export default async function CulturesPage() {
           <Link
             href="/"
             aria-label="पछाडि जानुहोस्"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-900 shadow-sm transition-colors hover:text-[#00796B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] md:hidden"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface text-text-primary shadow-sm transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:hidden"
           >
             <IoArrowBackSharp aria-hidden="true" />
           </Link>
-          <h1 className="text-[28px] font-bold leading-[38px] text-gray-900">
+          <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
             {pageTitle}
           </h1>
         </div>
-        <p className="max-w-prose text-sm leading-5 text-gray-600 md:text-base md:leading-[26px]">
+        <p className="max-w-prose text-sm leading-5 text-text-secondary md:text-base md:leading-[26px]">
           {pageDescription}
         </p>
       </header>
@@ -35,7 +35,7 @@ export default async function CulturesPage() {
       {!res ? (
         <p className="py-10 text-center">Failed to load cultures.</p>
       ) : !data || data.length === 0 ? (
-        <p className="py-10 text-center text-gray-500">
+        <p className="py-10 text-center text-text-meta">
           अहिले कुनै संस्कृति डेटा छैन।
         </p>
       ) : (

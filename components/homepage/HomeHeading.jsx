@@ -6,12 +6,12 @@ const HomeHeading = ({ color, title, fixed, back }) => {
     <div
       className={
         `font-bold box-border lg:text-lg xl:text-3xl  m-2 my-4 flex items-center ${
-          color === 'white' ? 'text-white' : 'text-black'
+          color === 'white' ? 'text-white' : 'text-text-primary'
         }` +
         (fixed === true
           ? ' bg-[#00000090] backdrop-blur-[1px] rounded-r mt-2 p-1 pr-2 ml-0 text-md md:rounded-r-lg md:text-xl'
           : ' text-lg md:text-2xl') +
-        (back ? ' ' : ' border-l-8 pl-2 border-[#FF3B00]')
+        (back ? ' ' : ' border-l-8 pl-2 border-alert-orange')
       }
     >
       {back && <IoArrowBackSharp className="text-red-500 text-2xl mr-3" />}{' '}

@@ -19,14 +19,14 @@ export default function DirectoryCard({
     : null;
 
   return (
-    <article className="group relative h-full overflow-hidden rounded-md bg-white text-gray-900 shadow-sm transition-shadow duration-150 ease-out hover:shadow-md">
+    <article className="group relative h-full overflow-hidden rounded-md bg-surface text-text-primary shadow-sm transition-shadow duration-150 ease-out hover:shadow-md">
       <Link
         href={href}
         aria-label={`${title} को विवरण हेर्नुहोस्`}
-        className="absolute inset-0 z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+        className="absolute inset-0 z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
       />
       <div className="pointer-events-none relative">
-        <div className={`relative ${imageAspectClass} w-full overflow-hidden bg-[#E7F3EF]`}>
+        <div className={`relative ${imageAspectClass} w-full overflow-hidden bg-brand-teal-tint`}>
           <Image
             src={image}
             alt={title}
@@ -39,11 +39,11 @@ export default function DirectoryCard({
         <div className="flex flex-col gap-1 p-4 md:gap-2 md:p-6">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold leading-[26px] text-gray-900 transition-colors duration-150 group-hover:text-[#00796B]">
+              <h2 className="text-lg font-semibold leading-[26px] text-text-primary transition-colors duration-150 group-hover:text-brand-accent">
                 {title}
               </h2>
               {subtitle && (
-                <p className="text-sm leading-5 text-[#00796B]">{subtitle}</p>
+                <p className="text-sm leading-5 text-brand-accent">{subtitle}</p>
               )}
             </div>
             {(locationUrl || phoneHref) && (
@@ -54,7 +54,7 @@ export default function DirectoryCard({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${title} को नक्सा खोल्नुहोस्`}
-                    className="pointer-events-auto relative z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full text-[#00796B] transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                    className="pointer-events-auto relative z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full text-brand-accent transition-colors hover:bg-brand-teal-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
                   >
                     <FaMapMarkerAlt size={18} aria-hidden="true" />
                   </a>
@@ -63,7 +63,7 @@ export default function DirectoryCard({
                   <a
                     href={phoneHref}
                     aria-label={`${title} मा फोन सम्पर्क गर्नुहोस्`}
-                    className="pointer-events-auto relative z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full text-[#00796B] transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                    className="pointer-events-auto relative z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full text-brand-accent transition-colors hover:bg-brand-teal-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
                   >
                     <IoCall size={18} aria-hidden="true" />
                   </a>
@@ -71,7 +71,7 @@ export default function DirectoryCard({
               </div>
             )}
           </div>
-          <p className="line-clamp-3 text-sm leading-5 text-gray-600 md:text-base md:leading-[26px]">
+          <p className="line-clamp-3 text-sm leading-5 text-text-secondary md:text-base md:leading-[26px]">
             <ShortText text={description} limit={300} />
           </p>
         </div>

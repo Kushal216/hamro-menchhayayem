@@ -27,14 +27,14 @@ function OurCard({
   const isCreator = variant === 'creator';
   const isStyledProfile = isProfile || isCreator;
   const creatorSocialLinkClass =
-    'inline-flex size-9 items-center justify-center rounded-full bg-[#F3F4F6] text-[#4B5563] transition-colors hover:bg-[#E7F3EF] hover:text-[#00796B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]';
+    'inline-flex size-9 items-center justify-center rounded-full bg-app-bg text-text-secondary transition-colors hover:bg-brand-teal-tint hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange';
 
   return (
     <div className={`flex justify-center ${isStyledProfile ? 'h-full' : ''}`}>
       <div
         className={
           isStyledProfile
-            ? `flex h-full w-full flex-col items-center rounded-md bg-white p-6 text-center shadow-sm ${
+            ? `flex h-full w-full flex-col items-center rounded-md bg-surface p-6 text-center shadow-sm ${
                 isCreator ? 'gap-6' : 'gap-3'
               }`
             : 'mt-3 rounded-2xl p-3 shadow-lg'
@@ -43,7 +43,7 @@ function OurCard({
         <div
           className={`relative flex justify-center ${
             isStyledProfile
-              ? 'overflow-hidden rounded-full border-2 border-[#E7F3EF]'
+              ? 'overflow-hidden rounded-full border-2 border-brand-teal-tint'
               : ''
           }`}
           style={{ height: imgHeight, width: imgWidth }}
@@ -61,9 +61,9 @@ function OurCard({
         <div
           className={
             isCreator
-              ? 'flex flex-wrap items-center justify-center gap-1 text-lg font-medium text-[#111827]'
+              ? 'flex flex-wrap items-center justify-center gap-1 text-lg font-medium text-text-primary'
               : isProfile
-                ? 'flex flex-wrap items-center justify-center gap-1 text-lg font-semibold text-[#111827]'
+                ? 'flex flex-wrap items-center justify-center gap-1 text-lg font-semibold text-text-primary'
                 : 'mt-2 flex items-center justify-center text-2xl font-bold'
           }
         >
@@ -74,7 +74,7 @@ function OurCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${name} को वेबसाइट खोल्नुहोस्`}
-              className={isCreator ? 'text-[#00796B]' : ''}
+              className={isCreator ? 'text-brand-accent' : ''}
             >
               <FaLink
                 size={isCreator ? 16 : 26}
@@ -87,7 +87,7 @@ function OurCard({
         {position && (
           <div
             className={`flex justify-center ${
-              isStyledProfile ? 'text-sm text-[#00796B]' : 'text-[#303030]'
+              isStyledProfile ? 'text-sm text-brand-accent' : 'text-text-primary'
             }`}
           >
             {position}
@@ -97,7 +97,7 @@ function OurCard({
         <div
           className={
             isCreator
-              ? 'flex w-full items-center justify-center gap-3 border-t border-[#D1D5DB] pt-3'
+              ? 'flex w-full items-center justify-center gap-3 border-t border-border-subtle pt-3'
               : `flex justify-center gap-4 ${isProfile ? 'mt-auto pt-1' : 'mt-3'}`
           }
         >
@@ -109,7 +109,7 @@ function OurCard({
             >
               <FaPhoneAlt
                 size={isCreator ? 16 : 20}
-                className={isCreator ? '' : 'text-[#018378]'}
+                className={isCreator ? '' : 'text-brand-accent'}
               />
             </a>
           )}
@@ -121,7 +121,7 @@ function OurCard({
             >
               <FaEnvelope
                 size={isCreator ? 16 : 20}
-                className={isCreator ? '' : 'text-[#018378]'}
+                className={isCreator ? '' : 'text-brand-accent'}
               />
             </a>
           )}
@@ -135,7 +135,7 @@ function OurCard({
             >
               <FaLinkedinIn
                 size={isCreator ? 16 : 20}
-                className={isCreator ? '' : 'text-[#018378]'}
+                className={isCreator ? '' : 'text-brand-accent'}
               />
             </a>
           )}
@@ -149,7 +149,7 @@ function OurCard({
             >
               <FaInstagram
                 size={isCreator ? 16 : 20}
-                className={isCreator ? '' : 'text-[#018378]'}
+                className={isCreator ? '' : 'text-brand-accent'}
               />
             </a>
           )}
@@ -163,7 +163,7 @@ function OurCard({
             >
               <FaFacebook
                 size={isCreator ? 16 : 20}
-                className={isCreator ? '' : 'text-[#018378]'}
+                className={isCreator ? '' : 'text-brand-accent'}
               />
             </a>
           )}
