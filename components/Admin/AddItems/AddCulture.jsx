@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import 'simplemde/dist/simplemde.min.css';
 import MarkDownEditor from './MarkDownEditor';
 import ImageInput from '@/components/ImageInput';
@@ -7,9 +8,11 @@ import Input from '../Input';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
+import { invalidateItemQueries } from '@/lib/queries';
 
 export default function CultureForm({ patch = false, item }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [title, setTitle] = useState('');
   const [_id, setId] = useState('');
   const [description, setDescription] = useState('');
@@ -93,6 +96,7 @@ export default function CultureForm({ patch = false, item }) {
       setVideoEnd('');
 
       toast.success(`${title} added successfully`);
+      await invalidateItemQueries(queryClient, 'cultures');
     } catch (err) {
       toast.error(err.message);
     }

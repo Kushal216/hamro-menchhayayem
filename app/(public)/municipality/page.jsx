@@ -1,8 +1,9 @@
 import Container from '@/components/layout/Container';
 import Audio from '@/components/ui/Audio';
-import OurCard from '@/components/ui/OurCard';
 import MarkdownViewer from '@/components/layout/MarkdownViewer';
-import fetchData from '@/lib/fetchItem';
+import MunicipalityRepresentatives from '@/components/layout/MunicipalityRepresentatives';
+import PrefetchedQuery from '@/components/layout/PrefetchedQuery';
+import { itemsQueryOptions } from '@/lib/queries';
 import Link from 'next/link';
 import { IoArrowBackSharp } from 'react-icons/io5';
 import {
@@ -67,14 +68,7 @@ function SectionHeading({ id, icon: Icon, children }) {
   );
 }
 
-export default async function MunicipalityPage() {
-  const res = await fetchData('people');
-  const people = res?.data || [];
-  const representatives = [
-    ...people.filter((item) => item.position === 'अध्यक्ष'),
-    ...people.filter((item) => item.position !== 'अध्यक्ष'),
-  ];
-
+export default function MunicipalityPage() {
   return (
     <div className="min-h-full bg-app-bg">
       <Container as="main" className="flex flex-col gap-8 md:gap-10">
@@ -138,24 +132,9 @@ export default async function MunicipalityPage() {
           >
             जनप्रतिनिधी
           </SectionHeading>
-          {representatives.length > 0 && (
-            <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {representatives.map((item, index) => (
-                <OurCard
-                  key={item._id || index}
-                  image={item.photo}
-                  name={item.name}
-                  position={item.position}
-                  email={item.email}
-                  phone={item.phone}
-                  facebook={item.facebook}
-                  imgHeight={96}
-                  imgWidth={96}
-                  variant="profile"
-                />
-              ))}
-            </div>
-          )}
+          <PrefetchedQuery queryOptions={itemsQueryOptions('people')}>
+            <MunicipalityRepresentatives />
+          </PrefetchedQuery>
         </section>
       </Container>
     </div>

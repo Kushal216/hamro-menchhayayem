@@ -7,11 +7,14 @@ import MarkDownEditor from './MarkDownEditor';
 import ImageInput from '@/components/ImageInput';
 import Input from '../Input';
 import toast from 'react-hot-toast';
+import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
+import { invalidateItemQueries } from '@/lib/queries';
 
 export default function LiteratureForm({ patch = false, item }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [_id, setId] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -87,6 +90,7 @@ export default function LiteratureForm({ patch = false, item }) {
         throw new Error(message);
       }
       toast.success(`${title} added successfully.`);
+      await invalidateItemQueries(queryClient, 'literature');
       if (patch) createLog('update','literature', data._id);
       else createLog('create','literature', data._id);
       setId('');
