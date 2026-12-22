@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import 'simplemde/dist/simplemde.min.css';
 import MarkDownEditor from './MarkDownEditor';
 import toast from 'react-hot-toast';
@@ -7,9 +8,11 @@ import Input from '../Input';
 import ImageInput from '@/components/ImageInput';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
+import { invalidateItemQueries } from '@/lib/queries';
 
 export default function PlaceForm({ patch = false, item }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [_id, setId] = useState('');
@@ -88,6 +91,7 @@ export default function PlaceForm({ patch = false, item }) {
       const result = await res.json();
       console.log('Saved successfully:', result);
       toast.success(result.message);
+      await invalidateItemQueries(queryClient, 'places');
 
       setTitle('');
       setDescription('');

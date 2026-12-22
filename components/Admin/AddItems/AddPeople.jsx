@@ -1,15 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import Input from '../Input';
 import ImageInput from '@/components/ImageInput';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
+import { invalidateItemQueries } from '@/lib/queries';
 
 export default function PeopleForm({ patch = false, item }) {
   const [name, setName] = useState('');
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const [photo, setPhoto] = useState('');
   const [_id, setId] = useState('');
@@ -78,6 +81,7 @@ export default function PeopleForm({ patch = false, item }) {
       // console.log('Saved successfully:', result);
 
       toast.success(result.message);
+      await invalidateItemQueries(queryClient, 'people');
       if (patch) createLog('update','person', data._id);
       else createLog('create','person', data._id);
       setName('');
