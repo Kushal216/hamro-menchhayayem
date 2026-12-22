@@ -25,18 +25,18 @@ export default function MarkdownViewer({
             Children.count(children) === 0 ? (
               <hr className="my-6 h-px border-0 bg-[#D1D5DB]" />
             ) : (
-              <h1 className="text-[28px] font-bold leading-[38px] text-[#111827]">
+              <h1 className="text-[28px] font-bold leading-[38px] text-[#00796B]">
                 {children}
               </h1>
             )
           ),
           h2: ({ children }) => (
-            <h2 className="text-[22px] font-semibold leading-[30px] text-[#111827]">
+            <h2 className="text-[22px] font-semibold leading-[30px] text-[#00796B]">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-lg font-semibold leading-[26px] text-[#111827]">
+            <h3 className="text-lg font-semibold leading-[26px] text-[#00796B]">
               {children}
             </h3>
           ),
