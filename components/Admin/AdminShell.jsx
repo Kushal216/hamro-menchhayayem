@@ -10,6 +10,7 @@ import {
   MdDashboard,
   MdGroups,
   MdHistory,
+  MdHome,
   MdMenu,
   MdMenuBook,
   MdPlace,
@@ -28,6 +29,7 @@ const navigationGroups = [
   {
     label: 'Content management',
     links: [
+      { label: 'Homepage content', href: '/admin/site-content/home', icon: MdHome },
       { label: 'Tourist sites', href: '/admin/places', icon: MdPlace },
       { label: 'Culture', href: '/admin/cultures', icon: MdCelebration },
       { label: 'Schools', href: '/admin/schools', icon: MdSchool },

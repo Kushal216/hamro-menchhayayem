@@ -39,12 +39,32 @@ function TextareaField({
   );
 }
 
-function SectionCard({ title, children }) {
+function SectionCard({
+  title,
+  children,
+  showSaveButton = false,
+  saving = false,
+  uploading = false,
+}) {
   return (
     <section className="space-y-3 rounded-xl border border-border-subtle bg-surface p-4 shadow-sm sm:p-5">
-      <h2 className="border-b border-border-subtle pb-3 text-lg font-semibold text-text-primary">
-        {title}
-      </h2>
+      <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-3">
+        <h2 className="text-lg font-semibold text-text-primary">{title}</h2>
+        {showSaveButton && (
+          <button
+            type="submit"
+            disabled={saving || uploading}
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-teal px-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <MdSave aria-hidden="true" />
+            {saving
+              ? 'Saving…'
+              : uploading
+                ? 'Uploading…'
+                : 'Save changes'}
+          </button>
+        )}
+      </div>
       {children}
     </section>
   );
@@ -60,6 +80,7 @@ function CollapsibleItem({
   onMoveDown,
   canMoveUp,
   canMoveDown,
+  onRemove,
   children,
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -173,26 +194,39 @@ function CollapsibleItem({
                 </button>
               </header>
               <div className="overflow-y-auto p-4 sm:p-6">{children}</div>
-              <footer className="flex shrink-0 justify-end gap-3 border-t border-border-subtle px-4 py-4 sm:px-6">
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-subtle px-4 text-sm font-medium text-text-secondary transition-colors hover:bg-sidebar-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
-                >
-                  Close
-                </button>
-                <button
-                  type="submit"
-                  disabled={saving || uploading}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <MdSave aria-hidden="true" />
-                  {saving
-                    ? 'Saving…'
-                    : uploading
-                      ? 'Uploading image…'
-                      : 'Save changes'}
-                </button>
+              <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-4 sm:px-6">
+                {onRemove && (
+                  <button
+                    type="button"
+                    onClick={onRemove}
+                    aria-label={`Delete ${title}`}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-red-200 px-3 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
+                  >
+                    <MdDeleteOutline aria-hidden="true" />
+                    Delete
+                  </button>
+                )}
+                <div className="ml-auto flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-subtle px-4 text-sm font-medium text-text-secondary transition-colors hover:bg-sidebar-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={saving || uploading}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <MdSave aria-hidden="true" />
+                    {saving
+                      ? 'Saving…'
+                      : uploading
+                        ? 'Uploading image…'
+                        : 'Save changes'}
+                  </button>
+                </div>
               </footer>
             </section>
           </div>
@@ -235,21 +269,6 @@ function preview(value) {
   const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
   if (!text) return 'No content';
   return text.length > 90 ? `${text.slice(0, 87)}…` : text;
-}
-
-function ItemActions({ onRemove }) {
-  return (
-    <div className="flex shrink-0 items-center gap-1">
-      <button
-        type="button"
-        onClick={onRemove}
-        aria-label="Remove item"
-        className="inline-flex size-9 items-center justify-center rounded-lg border border-red-200 text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
-      >
-        <MdDeleteOutline aria-hidden="true" />
-      </button>
-    </div>
-  );
 }
 
 function AddButton({ children, onClick }) {
@@ -372,7 +391,12 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {contentKey === 'home' && (
         <>
-          <SectionCard title="Hero slides">
+          <SectionCard
+            title="Hero slides"
+            showSaveButton
+            saving={saving}
+            uploading={uploading}
+          >
             <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3 xl:grid-cols-4">
               {content.heroSlides.map((slide, index) => (
               <CollapsibleItem
@@ -386,8 +410,8 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
                 onMoveDown={() => moveArrayItem('heroSlides', index, 1)}
                 canMoveUp={index > 0}
                 canMoveDown={index < content.heroSlides.length - 1}
+                onRemove={() => removeArrayItem('heroSlides', index)}
               >
-                <ItemActions onRemove={() => removeArrayItem('heroSlides', index)} />
                 <ImageInput
                   label="Upload slide image"
                   value={slide.src}
@@ -445,7 +469,12 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
             </AddButton>
           </SectionCard>
 
-          <SectionCard title="Homepage feature cards">
+          <SectionCard
+            title="Homepage feature cards"
+            showSaveButton
+            saving={saving}
+            uploading={uploading}
+          >
             <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3 xl:grid-cols-4">
               {content.features.map((feature, index) => (
               <CollapsibleItem
@@ -455,10 +484,8 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
                 galleryImage={feature.image}
                 saving={saving}
                 uploading={uploading}
+                onRemove={() => removeArrayItem('features', index)}
               >
-                <ItemActions
-                  onRemove={() => removeArrayItem('features', index)}
-                />
                 <div className="grid gap-5 md:grid-cols-2">
                   <Input
                     label="Title"
@@ -604,10 +631,8 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
                 galleryImage={creator.image}
                 saving={saving}
                 uploading={uploading}
+                onRemove={() => removeArrayItem('creators', index)}
               >
-                <ItemActions
-                  onRemove={() => removeArrayItem('creators', index)}
-                />
                 <ImageInput
                   label="Upload profile image"
                   value={creator.image}
