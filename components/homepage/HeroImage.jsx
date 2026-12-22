@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { RiArrowLeftWideFill, RiArrowRightWideFill } from 'react-icons/ri';
 
@@ -45,6 +45,9 @@ export default function HeroImage() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [loadedImages, setLoadedImages] = useState(() => new Set());
+  const remainingDelay = useRef(SLIDE_DURATION_MS);
+  const timerStartedAt = useRef(null);
+  const timedHeroIndex = useRef(heroIndex);
 
   const markImageLoaded = useCallback((src) => {
     setLoadedImages((current) => {
@@ -91,16 +94,37 @@ export default function HeroImage() {
   const preloadIndex = (heroIndex + 1) % heroPhotos.length;
 
   useEffect(() => {
+    if (timedHeroIndex.current !== heroIndex) {
+      timedHeroIndex.current = heroIndex;
+      remainingDelay.current = SLIDE_DURATION_MS;
+    }
+
     if (isPaused) return undefined;
-    const interval = setInterval(showNextImage, SLIDE_DURATION_MS);
-    return () => clearInterval(interval);
-  }, [isPaused, showNextImage]);
+
+    timerStartedAt.current = Date.now();
+    const timeout = setTimeout(() => {
+      timerStartedAt.current = null;
+      remainingDelay.current = SLIDE_DURATION_MS;
+      showNextImage();
+    }, remainingDelay.current);
+
+    return () => {
+      clearTimeout(timeout);
+      if (timerStartedAt.current !== null) {
+        remainingDelay.current = Math.max(
+          0,
+          remainingDelay.current - (Date.now() - timerStartedAt.current)
+        );
+        timerStartedAt.current = null;
+      }
+    };
+  }, [heroIndex, isPaused, showNextImage]);
 
   return (
     <section
       aria-label="प्रमुख दृश्यहरू"
       aria-roledescription="carousel"
-      className="relative aspect-4/3 min-h-60 w-full overflow-hidden rounded-lg bg-brand-teal shadow-sm lg:aspect-16/7 lg:min-h-80"
+      className="group relative aspect-4/3 min-h-60 w-full overflow-hidden rounded-lg bg-brand-teal shadow-sm lg:aspect-16/7 lg:min-h-80"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -112,7 +136,7 @@ export default function HeroImage() {
         priority={heroIndex === 0}
         sizes="(max-width: 768px) 100vw, 1200px"
         onLoad={() => markImageLoaded(heroPhotos[heroIndex].src)}
-        className={`object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+        className={`object-cover transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none group-hover:scale-[1.01] ${
           isTransitioning ? 'opacity-0' : 'opacity-100'
         }`}
       />
@@ -146,7 +170,7 @@ export default function HeroImage() {
           onTransitionEnd={(event) =>
             finishImageTransition(event, pendingIndex)
           }
-          className={`object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+          className={`object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.01 ${
             isTransitioning ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -179,7 +203,7 @@ export default function HeroImage() {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1 overflow-hidden bg-white/20"
       >
         <div
-          key={`${heroIndex}-${isPaused}`}
+          key={heroIndex}
           className="h-full origin-left bg-alert-orange/80"
           style={{
             animationName: 'hero-slider-progress',
