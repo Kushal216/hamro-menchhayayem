@@ -1,8 +1,7 @@
 "use client";
-import React, { useState } from "react";
+import { FaMusic } from "react-icons/fa";
 
 function Audio() {
-  const [anthem, setAnthem] = useState(false);
   const song = `श्रीझुङ, पौठाक, मोराहाङ धर्ती गौरवशाली
 गाउँपालिका मेन्छयायेमबासी हामी हौं नेपाली
 बहुजाती, भाषा, धर्म संस्कृती हाम्रो पहिचान
@@ -10,47 +9,39 @@ function Audio() {
 मेन्छयायेम डाँडा, मुराहाङ ओडार ऐतिहासिक
 ताङमाया, खोरुङ्गा, सपुवा खोला बगेका सलल
 गुराँस फुल्ने सुन्दर लेक प्रकृतिको यो अमुल्य देन
-युगौं युग अटलभूमी जय जय जय मेन्छयायेम
-                    - विव्णु कुमार खापुङ्ग`;
-
-  function handleClick() {
-    setAnthem((prev) => !prev);
-  }
+युगौं युग अटलभूमी जय जय जय मेन्छयायेम`;
+  const writer = "- विष्णु कुमार खापुङ्ग";
 
   return (
-    <div>
-      <div className="flex justify-center ">
-        <div className="w-full text-center  border-black/30 border rounded-2xl shadow-lg p-3 m-3 md:w-110 ">
-          <div className="text-[#010BB2]  text-2xl pb-2 font-bold underline">
-            मेन्छयायेम गान
-          </div>
-          {!anthem ? (
-            <>
-              <div
-                onClick={handleClick}
-                className="cursor-pointer flex   rounded  justify-center "
-              >
-                <pre className="whitespace-pre-wrap lg:text-lg text-center leading-relaxed py-1 pl-2 pb-3 md:text-xl inline-block ">
-                  {song}
-                </pre>
-              </div>
-            </>
-          ) : (
-            <>
-              <button onClick={handleClick} 
-              className="hover:underline hover:text-blue-500"
-                              >मेन्छयायेम गान पढ्नुहोस</button>
-            </>
-          )}
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+      <section className="flex flex-col gap-4 rounded-md bg-white p-4 shadow-sm md:p-6 lg:col-span-7">
+        <h3 className="text-lg font-semibold leading-[26px] text-[#00796B]">
+          गानका शब्दहरू
+        </h3>
+        <p className="whitespace-pre-line text-base leading-[26px] text-[#4B5563]">
+          {song}
+        </p>
+        <p className="text-right font-semibold text-[#00796B]">{writer}</p>
+      </section>
 
-          <div className="flex justify-center mt-2">
-            <audio controls>
-              <source src="/audio/menchhayayem.mp3" type="audio/mpeg" />
-              Your browser does not support the audio element.
-            </audio>
-          </div>
+      <section className="flex flex-col gap-4 rounded-md bg-white p-4 shadow-sm md:p-6 lg:col-span-5">
+        <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-md bg-[#00796B] p-4 text-center text-white">
+          <span className="flex size-14 items-center justify-center rounded-full bg-white/20">
+            <FaMusic aria-hidden="true" className="text-2xl" />
+          </span>
+          <h3 className="text-lg font-semibold leading-[26px]">
+            मेन्छयायेम गाउँपालिका गान
+          </h3>
         </div>
-      </div>
+        <audio
+          controls
+          aria-label="मेन्छयायेम गाउँपालिका गान"
+          className="w-full"
+        >
+          <source src="/audio/menchhayayem.mp3" type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+      </section>
     </div>
   );
 }
