@@ -232,11 +232,11 @@ export default function HeroImage() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1 overflow-hidden bg-white/20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1 overflow-hidden bg-white/20 dark:bg-white/10"
       >
         <div
           key={heroIndex}
-          className="h-full origin-left bg-alert-orange/80"
+          className="h-full origin-left bg-alert-orange/80 dark:bg-alert-orange/40"
           style={{
             animationName: 'hero-slider-progress',
             animationDuration: `${SLIDE_DURATION_MS}ms`,
