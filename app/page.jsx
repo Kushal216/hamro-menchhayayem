@@ -67,7 +67,7 @@ export default async function HomePage() {
           <HomeSectionTitle><span id="suchanaharu-heading">सूचनाहरू</span></HomeSectionTitle>
           {notices.length > 0 ? (
             <div className="flex flex-col gap-3 md:gap-4">
-              {notices.map((notice) => (
+              {notices.slice(0, 4).map((notice) => (
                 <Link key={notice.id} href={`/notices/${notice.id}`} className="group flex flex-col gap-2 rounded-md bg-white p-4 text-[#111827] shadow-sm transition-shadow hover:shadow-md md:gap-3 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]">
                   <div className="flex items-start justify-between gap-2 md:gap-3">
                     <h3 className="text-base font-bold leading-7 group-hover:text-[#00796B] md:text-lg">{notice.title}</h3>
@@ -86,6 +86,15 @@ export default async function HomePage() {
                   <span className="flex justify-end pt-1 text-xl text-[#00796B] transition-transform group-hover:translate-x-1" aria-hidden="true"><MdChevronRight /></span>
                 </Link>
               ))}
+              {notices.length > 4 && (
+                <Link
+                  href="/notices"
+                  className="inline-flex min-h-11 self-center items-center gap-1 rounded-md bg-white px-4 py-2 text-sm font-medium text-[#00796B] shadow-sm transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                >
+                  सबै पढ्नुहोस्
+                  <MdChevronRight aria-hidden="true" />
+                </Link>
+              )}
             </div>
           ) : (
             <p className="rounded-md bg-white p-4 text-sm leading-6 text-[#4B5563] shadow-sm md:p-6">
