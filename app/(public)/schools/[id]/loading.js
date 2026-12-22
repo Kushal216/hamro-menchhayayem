@@ -1,5 +1,5 @@
 import LoadingSkeleton from '@/components/layout/LoadingSkeleton';
 
 export default function Loading() {
-  return <LoadingSkeleton showGallery showLocation />;
+  return <LoadingSkeleton showGallery showLocation showPhone />;
 }
