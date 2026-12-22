@@ -47,7 +47,7 @@ export default function CoverImage({ title, coverImage, route, video }) {
           <YoutubeIframe id={id} start={start} end={end} autoplay />
         )}
       </div>
-      {path != 'literature' && (
+      {path !== 'literature' && path !== 'articles' && (
         <div
           className="text-blue-800 hover:underline active:text-red-500 text-right text-sm lg:text-lg xl:text-xl  md:w-full md:mr-4 pl-2 block pt-1"
         >

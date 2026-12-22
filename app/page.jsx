@@ -24,7 +24,7 @@ const features = [
   {
     title: 'लेखहरू',
     description: 'स्थानीय स्रष्टाहरूका साहित्यिक रचना, कविता, निबन्ध र सामुदायिक लेखहरूको संग्रह।',
-    href: '/literature',
+    href: '/articles',
     icon: MdMenuBook,
     image: '/images/home-literature.png',
   },

@@ -8,6 +8,7 @@ export default function DirectoryCard({
   href,
   image,
   title,
+  subtitle,
   description,
   locationUrl,
   contactNo,
@@ -37,9 +38,14 @@ export default function DirectoryCard({
 
         <div className="flex flex-col gap-1 p-4 md:gap-2 md:p-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-semibold leading-[26px] text-gray-900 transition-colors duration-150 group-hover:text-[#00796B]">
-              {title}
-            </h2>
+            <div className="min-w-0">
+              <h2 className="text-lg font-semibold leading-[26px] text-gray-900 transition-colors duration-150 group-hover:text-[#00796B]">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="text-sm leading-5 text-[#00796B]">{subtitle}</p>
+              )}
+            </div>
             {(locationUrl || phoneHref) && (
               <div className="flex shrink-0 items-center gap-1">
                 {locationUrl && (

@@ -9,7 +9,7 @@ const links = [
   { href: '/places', label: 'पर्यटकीय स्थलहरू', Icon: MdLandscape },
   { href: '/cultures', label: 'सांस्कृतिक पहिचान', Icon: MdTempleHindu },
   { href: '/schools', label: 'विद्यालयहरू', Icon: MdSchool },
-  { href: '/literature', label: 'लेखहरू', Icon: MdMenuBook },
+  { href: '/articles', label: 'लेखहरू', Icon: MdMenuBook },
   { href: '/municipality', label: 'पालिका विवरण', Icon: MdAccountBalance },
   { href: '/about', label: 'हाम्रो बारेमा', Icon: MdInfo },
   { href: '/contact', label: 'सम्पर्क', Icon: MdCall },
