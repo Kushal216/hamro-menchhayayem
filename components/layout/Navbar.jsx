@@ -37,7 +37,7 @@ export default function Navbar({ isMenuOpen, toggleMenu }) {
           <span className="whitespace-nowrap">{today.getString()} - {today.baar}</span>
         </div>
         <Link
-          href="/suchanaharu"
+          href="/notices"
           aria-label="सूचनाहरू"
           className="relative inline-flex size-8 items-center justify-center rounded-full text-white transition-colors hover:bg-[#005047] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] sm:size-10"
         >

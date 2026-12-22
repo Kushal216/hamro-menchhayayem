@@ -9,12 +9,12 @@ function SkeletonBar({ className = '' }) {
   );
 }
 
-function PageLoadingShell({ children }) {
+function PageLoadingShell({ children, className = '' }) {
   return (
     <div
       role="status"
       aria-label="पृष्ठ लोड हुँदैछ"
-      className="min-h-[60vh] bg-[#F3F4F6]"
+      className={`min-h-[60vh] ${className}`}
     >
       <span className="sr-only">पृष्ठ लोड हुँदैछ</span>
       <Container>{children}</Container>
@@ -75,7 +75,7 @@ export function DirectoryPageSkeleton({
 
 export function HomePageSkeleton() {
   return (
-    <PageLoadingShell>
+    <PageLoadingShell className="bg-[#F3F4F6]">
       <div className="flex flex-col gap-8">
         <SkeletonBar className="aspect-[2.4/1] w-full rounded-md" />
         <section className="flex flex-col gap-4">
@@ -244,7 +244,7 @@ export function NoticesPageSkeleton() {
     <PageLoadingShell>
       <div className="flex flex-col gap-6">
         <LoadingTitle />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="flex flex-col gap-3 md:gap-4">
           {Array.from({ length: 2 }, (_, index) => (
             <article key={index} className="space-y-3 rounded-md bg-white p-4 shadow-sm md:p-6">
               <SkeletonBar className="h-6 w-4/5 rounded" />
