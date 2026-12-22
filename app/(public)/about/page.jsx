@@ -19,10 +19,10 @@ export default function AboutPage() {
     <Container>
       <div className="mx-auto flex flex-col gap-12">
         <header className="flex flex-col gap-1">
-          <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
+          <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
             हाम्रो बारेमा
           </h1>
-          <p className="text-base leading-[26px] text-text-secondary">
+          <p className="text-base leading-6.5 text-text-secondary">
             हाम्रो मेन्छयायेम डिजिटल पोर्टलको उद्देश्य, दृष्टिकोण र सिर्जनात्मक
             टिमको परिचय।
           </p>
@@ -39,7 +39,7 @@ export default function AboutPage() {
             />
             <h2
               id="about-intro-heading"
-              className="text-[22px] font-semibold leading-[30px] text-text-primary"
+              className="text-[22px] font-semibold leading-7.5 text-text-primary"
             >
               परिचय
             </h2>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             />
             <h2
               id="creators-heading"
-              className="text-[22px] font-semibold leading-[30px] text-text-primary"
+              className="text-[22px] font-semibold leading-7.5 text-text-primary"
             >
               निर्माता
             </h2>

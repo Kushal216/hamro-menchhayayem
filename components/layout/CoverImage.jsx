@@ -87,7 +87,7 @@ export default function CoverImage({
             className="flex aspect-video flex-col gap-3 rounded-md bg-surface p-4 shadow-sm md:aspect-auto md:h-full"
           >
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-lg font-semibold leading-[26px] text-text-primary">
+            <h2 className="flex items-center gap-2 text-lg font-semibold leading-6.5 text-text-primary">
               <FaImages aria-hidden="true" className="text-brand-accent" />
               तस्बिरहरू
             </h2>

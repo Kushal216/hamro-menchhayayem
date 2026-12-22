@@ -65,7 +65,7 @@ export default function HeroImage() {
     <section
       aria-label="प्रमुख दृश्यहरू"
       aria-roledescription="carousel"
-      className="relative aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-lg bg-brand-teal shadow-sm lg:aspect-[16/7] lg:min-h-[320px]"
+      className="relative aspect-4/3 min-h-60 w-full overflow-hidden rounded-lg bg-brand-teal shadow-sm lg:aspect-16/7 lg:min-h-80"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -81,7 +81,7 @@ export default function HeroImage() {
           isImageLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#111827cc] via-[#11182730] to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-[#111827cc] via-[#11182730] to-transparent" />
       <div className="absolute inset-x-4 bottom-12 text-left md:inset-x-6 md:bottom-12 lg:inset-x-8 lg:bottom-10">
         <h1 className="text-[22px] font-bold text-white drop-shadow md:text-[28px]">
           {heroPhotos[heroIndex].title}

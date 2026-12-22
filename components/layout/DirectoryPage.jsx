@@ -64,11 +64,11 @@ export default function DirectoryPage({ page }) {
           >
             <IoArrowBackSharp aria-hidden="true" />
           </Link>
-          <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
+          <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
             {config.title}
           </h1>
         </div>
-        <p className="max-w-prose text-sm leading-5 text-text-secondary md:text-base md:leading-[26px]">
+        <p className="max-w-prose text-sm leading-5 text-text-secondary md:text-base md:leading-6.5">
           {config.description}
         </p>
       </header>

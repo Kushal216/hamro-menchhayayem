@@ -16,7 +16,7 @@ export default function MarkdownViewer({
 
   return (
     <div
-      className={`space-y-4 text-base leading-[26px] text-text-secondary ${cardListStyles} ${className}`}
+      className={`space-y-4 text-base leading-6.5 text-text-secondary ${cardListStyles} ${className}`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks]}
@@ -25,18 +25,18 @@ export default function MarkdownViewer({
             Children.count(children) === 0 ? (
               <hr className="my-6 h-px border-0 bg-[#D1D5DB]" />
             ) : (
-              <h1 className="text-[28px] font-bold leading-[38px] text-brand-accent">
+              <h1 className="text-[28px] font-bold leading-9.5 text-brand-accent">
                 {children}
               </h1>
             )
           ),
           h2: ({ children }) => (
-            <h2 className="text-[22px] font-semibold leading-[30px] text-brand-accent">
+            <h2 className="text-[22px] font-semibold leading-7.5 text-brand-accent">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-lg font-semibold leading-[26px] text-brand-accent">
+            <h3 className="text-lg font-semibold leading-6.5 text-brand-accent">
               {children}
             </h3>
           ),
@@ -50,7 +50,7 @@ export default function MarkdownViewer({
             <li className="pl-1 marker:text-brand-accent">{children}</li>
           ),
           p: ({ children }) => (
-            <p className="m-0 whitespace-pre-line text-pretty leading-[26px]">
+            <p className="m-0 whitespace-pre-line text-pretty leading-6.5">
               {children}
             </p>
           ),

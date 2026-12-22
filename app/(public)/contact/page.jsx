@@ -227,7 +227,7 @@ export default function ContactsPage() {
 
   const renderTable = (title, data) => (
     <section className="overflow-hidden rounded-md bg-surface shadow-sm">
-      <h2 className="bg-brand-teal px-4 py-3 text-center text-lg font-semibold leading-[26px] text-white sm:px-6">
+      <h2 className="bg-brand-teal px-4 py-3 text-center text-lg font-semibold leading-6.5 text-white sm:px-6">
         {title}
       </h2>
       <div className="overflow-x-auto">
@@ -251,13 +251,13 @@ export default function ContactsPage() {
                 key={index}
                 className="transition-colors hover:bg-app-bg"
               >
-                <td className="px-4 py-3 leading-[26px] text-text-secondary sm:px-6">
+                <td className="px-4 py-3 leading-6.5 text-text-secondary sm:px-6">
                   {item.institute}
                 </td>
-                <td className="px-4 py-3 leading-[26px] text-text-secondary sm:px-6">
+                <td className="px-4 py-3 leading-6.5 text-text-secondary sm:px-6">
                   {item.contact_person}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 leading-[26px] sm:px-6">
+                <td className="whitespace-nowrap px-4 py-3 leading-6.5 sm:px-6">
                   {item.contact_no ? (
                     <a
                       href={`tel:+977${item.contact_no.replace(/-/g, '').replace(/^0/, '')}`}
@@ -281,7 +281,7 @@ export default function ContactsPage() {
   return (
     <Container>
       <div className="space-y-8">
-        <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
+        <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
           सम्पर्क विवरण
         </h1>
         <div className="space-y-8">

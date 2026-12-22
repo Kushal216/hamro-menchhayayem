@@ -61,7 +61,7 @@ function SectionHeading({ id, icon: Icon, children }) {
   return (
     <div className="flex items-center gap-2">
       <Icon aria-hidden="true" className="shrink-0 text-2xl text-brand-accent" />
-      <h2 id={id} className="text-[22px] font-semibold leading-[30px] text-text-primary">
+      <h2 id={id} className="text-[22px] font-semibold leading-7.5 text-text-primary">
         {children}
       </h2>
     </div>
@@ -81,11 +81,11 @@ export default function MunicipalityPage() {
             >
               <IoArrowBackSharp aria-hidden="true" />
             </Link>
-            <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
+            <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
               पालिका विवरण
             </h1>
           </div>
-          <p className="max-w-prose text-sm leading-5 text-text-secondary md:text-base md:leading-[26px]">
+          <p className="max-w-prose text-sm leading-5 text-text-secondary md:text-base md:leading-6.5">
             {pageDescription}
           </p>
         </header>

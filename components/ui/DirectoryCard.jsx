@@ -39,7 +39,7 @@ export default function DirectoryCard({
         <div className="flex flex-col gap-1 p-4 md:gap-2 md:p-6">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold leading-[26px] text-text-primary transition-colors duration-150 group-hover:text-brand-accent">
+              <h2 className="text-lg font-semibold leading-6.5 text-text-primary transition-colors duration-150 group-hover:text-brand-accent">
                 {title}
               </h2>
               {subtitle && (
@@ -71,7 +71,7 @@ export default function DirectoryCard({
               </div>
             )}
           </div>
-          <p className="line-clamp-3 text-sm leading-5 text-text-secondary md:text-base md:leading-[26px]">
+          <p className="line-clamp-3 text-sm leading-5 text-text-secondary md:text-base md:leading-6.5">
             <ShortText text={description} limit={300} />
           </p>
         </div>

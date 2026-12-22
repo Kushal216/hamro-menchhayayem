@@ -57,7 +57,7 @@ export default function ItemDetailsClient({ route, id, initialItem }) {
     <Container>
       <div className="flex flex-col gap-6">
         <BackButton />
-        <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
+        <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
           {item.title}
         </h1>
         {item.date && (
@@ -81,7 +81,7 @@ export default function ItemDetailsClient({ route, id, initialItem }) {
           >
             <h2
               id="item-location-contact-heading"
-              className="text-lg font-semibold leading-[26px] text-text-primary"
+              className="text-lg font-semibold leading-6.5 text-text-primary"
             >
               स्थान तथा सम्पर्क
             </h2>

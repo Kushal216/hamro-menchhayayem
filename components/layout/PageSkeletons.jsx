@@ -150,7 +150,7 @@ function ContactTableSkeleton() {
     <section className="overflow-hidden rounded-md bg-surface shadow-sm">
       <SkeletonBar className="h-12 w-full" />
       <div className="overflow-x-auto">
-        <div className="min-w-[36rem]">
+        <div className="min-w-xl">
           <div className="grid grid-cols-3 gap-4 bg-brand-teal-tint px-4 py-3 sm:px-6">
             {Array.from({ length: 3 }, (_, index) => (
               <SkeletonBar key={index} className="h-5 w-3/4 rounded" />

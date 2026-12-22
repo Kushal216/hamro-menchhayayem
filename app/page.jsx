@@ -33,7 +33,7 @@ const features = [
 ];
 
 function HomeSectionTitle({ children }) {
-  return <h2 className="text-[22px] font-semibold leading-[30px] text-text-primary">{children}</h2>;
+  return <h2 className="text-[22px] font-semibold leading-7.5 text-text-primary">{children}</h2>;
 }
 
 export default async function HomePage() {
@@ -48,9 +48,9 @@ export default async function HomePage() {
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <Link key={feature.href} href={feature.href} className="group relative flex min-h-[112px] flex-col items-center justify-center overflow-hidden rounded-md p-2 text-center shadow-sm transition-shadow hover:shadow-md md:min-h-[220px] md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange">
+                <Link key={feature.href} href={feature.href} className="group relative flex min-h-28 flex-col items-center justify-center overflow-hidden rounded-md p-2 text-center shadow-sm transition-shadow hover:shadow-md md:min-h-55 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange">
                   <Image src={feature.image} alt="" fill sizes="(max-width: 768px) 33vw, 360px" className="scale-105 object-cover blur-[2px] transition-transform duration-150 group-hover:scale-110" />
-                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111827dd] via-[#111827a6] to-[#11182780]" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#111827dd] via-[#111827a6] to-[#11182780]" />
                   <span className="relative z-10 flex flex-col items-center gap-1 text-white md:gap-3">
                     <span className="flex size-9 items-center justify-center text-white drop-shadow md:size-14 md:rounded-full md:border md:border-white/30 md:bg-surface/20 md:backdrop-blur-md">
                       {feature.iconImage ? <Image src={feature.iconImage} alt="" width={28} height={28} className="size-7 object-contain md:size-7" /> : <Icon aria-hidden="true" className="text-3xl md:text-2xl" />}

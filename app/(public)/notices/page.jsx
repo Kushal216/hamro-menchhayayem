@@ -19,7 +19,7 @@ export const metadata = createPageMetadata({
 export default function NoticesPage() {
   return (
     <Container as="main" className="flex flex-col gap-6">
-      <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
+      <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
         सूचनाहरू
       </h1>
       {notices.length > 0 ? (

@@ -15,10 +15,10 @@ function Audio() {
   return (
     <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12">
       <section className="order-2 flex h-full flex-col gap-4 rounded-md bg-surface p-4 shadow-sm md:p-6 lg:order-1 lg:col-span-7">
-        <h3 className="text-lg font-semibold leading-[26px] text-brand-accent">
+        <h3 className="text-lg font-semibold leading-6.5 text-brand-accent">
           गानका शब्दहरू
         </h3>
-        <p className="whitespace-pre-line text-base leading-[26px] text-text-secondary">
+        <p className="whitespace-pre-line text-base leading-6.5 text-text-secondary">
           {song}
         </p>
         <p className="text-right font-semibold text-brand-accent">{writer}</p>
@@ -29,7 +29,7 @@ function Audio() {
           <span className="flex size-14 items-center justify-center rounded-full bg-surface/20">
             <FaMusic aria-hidden="true" className="text-2xl" />
           </span>
-          <h3 className="text-lg font-semibold leading-[26px]">
+          <h3 className="text-lg font-semibold leading-6.5">
             मेन्छयायेम गाउँपालिका गान
           </h3>
         </div>
