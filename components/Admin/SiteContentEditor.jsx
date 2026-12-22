@@ -6,8 +6,10 @@ import ImageInput, {
   requestCloudinaryImageCleanup,
 } from '@/components/ImageInput';
 import Input from '@/components/Admin/Input';
+import MarkDownEditor from '@/components/Admin/AddItems/MarkDownEditor';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
+import 'simplemde/dist/simplemde.min.css';
 import {
   MdAdd,
   MdArrowDownward,
@@ -38,6 +40,17 @@ function TextareaField({
         className="w-full rounded-lg border border-border-subtle bg-app-bg px-3 py-2.5 text-sm leading-6 text-text-primary shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
       />
     </label>
+  );
+}
+
+function MarkdownField({ label, value, onChange }) {
+  return (
+    <div className="grid gap-2 text-sm font-medium text-text-primary">
+      <span>{label}</span>
+      <div className="admin-markdown-editor overflow-hidden rounded-lg border border-border-subtle bg-surface">
+        <MarkDownEditor description={value || ''} setDescription={onChange} />
+      </div>
+    </div>
   );
 }
 
@@ -644,12 +657,10 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
               title="Introduction"
               subtitle={preview(content.introduction)}
             >
-              <TextareaField
+              <MarkdownField
                 label="Introduction (Markdown supported)"
                 value={content.introduction}
                 onChange={(value) => updateField('introduction', value)}
-                rows={16}
-                required
               />
             </CollapsibleItem>
           </SectionCard>
@@ -742,48 +753,40 @@ export default function SiteContentEditor({ contentKey, initialContent }) {
             title="Introduction"
             subtitle={preview(content.introduction)}
           >
-            <TextareaField
+            <MarkdownField
               label="Introduction (Markdown supported)"
               value={content.introduction}
               onChange={(value) => updateField('introduction', value)}
-              rows={10}
-              required
             />
           </CollapsibleItem>
           <CollapsibleItem
             title="Ward introduction"
             subtitle={preview(content.wardIntroduction)}
           >
-            <TextareaField
-              label="Ward introduction"
+            <MarkdownField
+              label="Ward introduction (Markdown supported)"
               value={content.wardIntroduction}
               onChange={(value) => updateField('wardIntroduction', value)}
-              rows={2}
-              required
             />
           </CollapsibleItem>
           <CollapsibleItem
             title="Ward details"
             subtitle={preview(content.wardDetails)}
           >
-            <TextareaField
+            <MarkdownField
               label="Ward details (Markdown supported)"
               value={content.wardDetails}
               onChange={(value) => updateField('wardDetails', value)}
-              rows={16}
-              required
             />
           </CollapsibleItem>
           <CollapsibleItem
             title="Municipality summary"
             subtitle={preview(content.municipalitySummary)}
           >
-            <TextareaField
+            <MarkdownField
               label="Municipality summary (Markdown supported)"
               value={content.municipalitySummary}
               onChange={(value) => updateField('municipalitySummary', value)}
-              rows={5}
-              required
             />
           </CollapsibleItem>
         </SectionCard>
