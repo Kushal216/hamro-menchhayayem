@@ -9,6 +9,7 @@ const Routes = {
   cultures: 'संस्कृतीहरु',
   places: 'स्थानहरु',
   literature: 'साहित्यहरु',
+  articles: 'लेखहरू',
 };
 
 const BackButton = ({ gallery }) => {

@@ -27,7 +27,7 @@ const places = [
     title: 'लेखहरु',
     subtitle: 'हाम्रो मेन्छ्यायेमका लेखकहरुले लेख्नु भएका लेखहरु पढ्नुहोस्।',
     imageUrl: '/section-icons/literature-bg.webp',
-    route: '/literature',
+    route: '/articles',
     iconUrl: '/section-icons/cultures.png',
   },
 ];
