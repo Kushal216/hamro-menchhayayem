@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ne" className="scrollbar-hidden">
       <body
-        className={`${notoDevanagari.variable} font-devanagari antialiased flex flex-col min-h-screen`}
+        className={`${notoDevanagari.variable} font-sans antialiased flex flex-col min-h-screen`}
       >
         <RootLayoutBody>{children}</RootLayoutBody>
         <Analytics />
