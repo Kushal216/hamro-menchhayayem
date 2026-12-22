@@ -50,7 +50,7 @@ function Box({ value, setValue, placeholder, type, required, disabled }) {
         disabled={disabled}
         placeholder={placeholder}
         className={`bg-blue-500/10 w-full p-2 rounded mb-2  ${disabled
-        ? "bg-gray-400 cursor-not-allowed text-gray-700"
+        ? "bg-text-muted cursor-not-allowed text-text-secondary"
         : " "}`}
       />
     </>

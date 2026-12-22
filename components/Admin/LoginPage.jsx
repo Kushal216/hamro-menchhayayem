@@ -39,7 +39,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-xl w-full max-w-sm"
+        className="bg-surface p-6 sm:p-8 md:p-10 rounded-xl shadow-xl w-full max-w-sm"
       >
         <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center">
           Admin Login

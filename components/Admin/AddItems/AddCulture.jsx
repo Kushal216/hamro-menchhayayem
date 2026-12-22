@@ -101,7 +101,7 @@ export default function CultureForm({ patch = false, item }) {
 
   return (
     <>
-      <h1 className="text-2xl font-bold text-black text-center mb-4">
+      <h1 className="text-2xl font-bold text-text-primary text-center mb-4">
         {patch ? 'Update' : 'Add'} Details
       </h1>
 

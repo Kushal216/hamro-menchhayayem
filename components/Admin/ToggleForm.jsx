@@ -67,7 +67,7 @@ const [showAdd, setShowAdd] = useState(Boolean(update));
         </button>}</>
       )}
 
-      <div className="bg-white rounded-lg shadow-xl py-2">
+      <div className="bg-surface rounded-lg shadow-xl py-2">
         {showAdd && form}
       </div>
 

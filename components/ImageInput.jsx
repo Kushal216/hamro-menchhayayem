@@ -67,14 +67,14 @@ const ImageInput = ({ value, setValue, setUploading, multiple }) => {
           multiple
           accept="image/*"
           onChange={(e) => handleImagesUpload(e.target.files)}
-          className=" bg-blue-500/10   rounded-md p-2 w-full text-gray-600 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition mb-2"
+          className=" bg-blue-500/10   rounded-md p-2 w-full text-text-secondary cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition mb-2"
         />
       ) : (
         <input
           type="file"
           accept="image/*"
           onChange={(e) => handleImageUpload(e.target.files[0])}
-          className="bg-blue-500/10 rounded-md p-2 w-full text-gray-600 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition  mb-2"
+          className="bg-blue-500/10 rounded-md p-2 w-full text-text-secondary cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition  mb-2"
         />
       )}
       {value && !multiple && (

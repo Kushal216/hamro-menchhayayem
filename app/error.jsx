@@ -13,7 +13,7 @@ export default function Error({ error, reset }) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center mt-10 bg-gray-50 p-4">
+    <div className="flex flex-col items-center justify-center mt-10 bg-app-bg p-4">
       <h1 className="text-4xl font-bold mb-6 text-red-600">
         Oops! Something went wrong
       </h1>
@@ -29,7 +29,7 @@ export default function Error({ error, reset }) {
         </button>
         <button
           onClick={handleCopy}
-          className="px-6 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400 w-50 transition"
+          className="px-6 py-2 bg-skeleton text-text-primary rounded-md hover:bg-text-muted w-50 transition"
         >
           {copied ? 'Copied!' : 'Copy Error'}
         </button>

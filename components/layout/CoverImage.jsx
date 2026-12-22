@@ -35,7 +35,7 @@ export default function CoverImage({
         }`}
       >
         <div
-          className={`relative aspect-video w-full overflow-hidden rounded-md bg-[#E7F3EF] ${
+          className={`relative aspect-video w-full overflow-hidden rounded-md bg-brand-teal-tint ${
             hasGalleryImages ? '' : 'md:max-w-4xl'
           }`}
         >
@@ -61,7 +61,7 @@ export default function CoverImage({
                   onClick={() => {
                     setShowVideo(true);
                   }}
-                  className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-[#00796B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                  className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange"
                 >
                   <BsPlayBtnFill aria-hidden="true" className="text-3xl" />
                 </button>
@@ -73,11 +73,11 @@ export default function CoverImage({
         {hasGalleryImages && (
           <section
             aria-label="तस्बिरहरू"
-            className="flex aspect-video flex-col gap-3 rounded-md bg-white p-4 shadow-sm md:aspect-auto md:h-full"
+            className="flex aspect-video flex-col gap-3 rounded-md bg-surface p-4 shadow-sm md:aspect-auto md:h-full"
           >
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-lg font-semibold leading-[26px] text-[#111827]">
-              <FaImages aria-hidden="true" className="text-[#00796B]" />
+            <h2 className="flex items-center gap-2 text-lg font-semibold leading-[26px] text-text-primary">
+              <FaImages aria-hidden="true" className="text-brand-accent" />
               तस्बिरहरू
             </h2>
           </div>
@@ -96,13 +96,13 @@ export default function CoverImage({
                   setActiveGalleryIndex(index);
                   setShowVideo(false);
                 }}
-                className={`relative min-h-0 overflow-hidden rounded-sm border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
+                className={`relative min-h-0 overflow-hidden rounded-sm border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${
                   activeGalleryIndex === index
-                    ? 'border-[#F97316]'
+                    ? 'border-alert-orange'
                     : 'border-transparent'
                 }`}
               >
-                <div className="relative h-full min-h-0 w-full overflow-hidden bg-[#E7F3EF]">
+                <div className="relative h-full min-h-0 w-full overflow-hidden bg-brand-teal-tint">
                   <Image
                     src={image}
                     fill

@@ -4,7 +4,7 @@ function SkeletonBar({ className = '' }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse bg-[#E5E7EB] motion-reduce:animate-none ${className}`}
+      className={`animate-pulse bg-sidebar-bg motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -57,7 +57,7 @@ export function DirectoryPageSkeleton({
           {Array.from({ length: 6 }, (_, index) => (
             <article
               key={index}
-              className="overflow-hidden rounded-md bg-white shadow-sm"
+              className="overflow-hidden rounded-md bg-surface shadow-sm"
             >
               <SkeletonBar className="aspect-video w-full" />
               <div className="flex flex-col gap-3 p-4 md:p-6">
@@ -75,7 +75,7 @@ export function DirectoryPageSkeleton({
 
 export function HomePageSkeleton() {
   return (
-    <PageLoadingShell className="bg-[#F3F4F6]">
+    <PageLoadingShell className="bg-app-bg">
       <div className="flex flex-col gap-8">
         <SkeletonBar className="aspect-[2.4/1] w-full rounded-md" />
         <section className="flex flex-col gap-4">
@@ -95,7 +95,7 @@ export function HomePageSkeleton() {
             {Array.from({ length: 2 }, (_, index) => (
               <div
                 key={index}
-                className="flex flex-col gap-3 rounded-md bg-white p-4 shadow-sm md:p-6"
+                className="flex flex-col gap-3 rounded-md bg-surface p-4 shadow-sm md:p-6"
               >
                 <SkeletonBar className="h-6 w-3/4 rounded" />
                 <TextLines count={2} />
@@ -113,7 +113,7 @@ export function AboutPageSkeleton() {
     <PageLoadingShell>
       <div className="mx-auto flex max-w-3xl flex-col gap-12">
         <LoadingTitle subtitle />
-        <section className="flex flex-col gap-4 rounded-md bg-white p-6 shadow-sm lg:p-8">
+        <section className="flex flex-col gap-4 rounded-md bg-surface p-6 shadow-sm lg:p-8">
           <SkeletonBar className="h-7 w-32 rounded" />
           <TextLines count={12} />
         </section>
@@ -123,12 +123,12 @@ export function AboutPageSkeleton() {
             {Array.from({ length: 2 }, (_, index) => (
               <div
                 key={index}
-                className="flex flex-col items-center gap-5 rounded-md bg-white p-6 shadow-sm"
+                className="flex flex-col items-center gap-5 rounded-md bg-surface p-6 shadow-sm"
               >
                 <SkeletonBar className="size-24 rounded-full" />
                 <SkeletonBar className="h-6 w-36 rounded" />
                 <SkeletonBar className="h-4 w-28 rounded" />
-                <div className="flex w-full justify-center gap-3 border-t border-[#D1D5DB] pt-3">
+                <div className="flex w-full justify-center gap-3 border-t border-border-subtle pt-3">
                   {Array.from({ length: 4 }, (_, iconIndex) => (
                     <SkeletonBar
                       key={iconIndex}
@@ -147,16 +147,16 @@ export function AboutPageSkeleton() {
 
 function ContactTableSkeleton() {
   return (
-    <section className="overflow-hidden rounded-md bg-white shadow-sm">
+    <section className="overflow-hidden rounded-md bg-surface shadow-sm">
       <SkeletonBar className="h-12 w-full" />
       <div className="overflow-x-auto">
         <div className="min-w-[36rem]">
-          <div className="grid grid-cols-3 gap-4 bg-[#E7F3EF] px-4 py-3 sm:px-6">
+          <div className="grid grid-cols-3 gap-4 bg-brand-teal-tint px-4 py-3 sm:px-6">
             {Array.from({ length: 3 }, (_, index) => (
               <SkeletonBar key={index} className="h-5 w-3/4 rounded" />
             ))}
           </div>
-          <div className="divide-y divide-[#D1D5DB]">
+          <div className="divide-y divide-border-subtle">
             {Array.from({ length: 4 }, (_, rowIndex) => (
               <div key={rowIndex} className="grid grid-cols-3 gap-4 px-4 py-4 sm:px-6">
                 {Array.from({ length: 3 }, (_, cellIndex) => (
@@ -196,7 +196,7 @@ export function MunicipalityPageSkeleton() {
     <PageLoadingShell>
       <div className="flex flex-col gap-12">
         <LoadingTitle subtitle />
-        <section className="flex flex-col gap-4 rounded-md bg-white p-6 shadow-sm lg:p-8">
+        <section className="flex flex-col gap-4 rounded-md bg-surface p-6 shadow-sm lg:p-8">
           <SkeletonBar className="h-7 w-40 rounded" />
           <TextLines count={6} />
         </section>
@@ -204,7 +204,7 @@ export function MunicipalityPageSkeleton() {
           <SkeletonBar className="h-7 w-36 rounded" />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }, (_, index) => (
-              <div key={index} className="space-y-3 rounded-md bg-white p-4 shadow-sm">
+              <div key={index} className="space-y-3 rounded-md bg-surface p-4 shadow-sm">
                 <SkeletonBar className="h-5 w-1/2 rounded" />
                 <SkeletonBar className="h-px w-full rounded" />
                 <SkeletonBar className="h-4 w-3/4 rounded" />
@@ -215,7 +215,7 @@ export function MunicipalityPageSkeleton() {
         <section className="flex flex-col gap-4">
           <SkeletonBar className="h-7 w-40 rounded" />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="space-y-3 rounded-md bg-white p-6 shadow-sm">
+            <div className="space-y-3 rounded-md bg-surface p-6 shadow-sm">
               <SkeletonBar className="h-6 w-1/2 rounded" />
               <TextLines count={6} />
             </div>
@@ -226,7 +226,7 @@ export function MunicipalityPageSkeleton() {
           <SkeletonBar className="h-7 w-36 rounded" />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }, (_, index) => (
-              <div key={index} className="flex flex-col items-center gap-3 rounded-md bg-white p-6 shadow-sm">
+              <div key={index} className="flex flex-col items-center gap-3 rounded-md bg-surface p-6 shadow-sm">
                 <SkeletonBar className="size-24 rounded-full" />
                 <SkeletonBar className="h-5 w-32 rounded" />
                 <SkeletonBar className="h-4 w-24 rounded" />
@@ -246,7 +246,7 @@ export function NoticesPageSkeleton() {
         <LoadingTitle />
         <div className="flex flex-col gap-3 md:gap-4">
           {Array.from({ length: 2 }, (_, index) => (
-            <article key={index} className="space-y-3 rounded-md bg-white p-4 shadow-sm md:p-6">
+            <article key={index} className="space-y-3 rounded-md bg-surface p-4 shadow-sm md:p-6">
               <SkeletonBar className="h-6 w-4/5 rounded" />
               <SkeletonBar className="h-4 w-1/3 rounded" />
               <TextLines count={4} />
@@ -276,7 +276,7 @@ export function AdminPageSkeleton() {
     >
       <span className="sr-only">प्रशासन पृष्ठ लोड हुँदैछ</span>
       <SkeletonBar className="h-8 w-48 rounded" />
-      <section className="space-y-5 rounded-md bg-white p-5 shadow-sm">
+      <section className="space-y-5 rounded-md bg-surface p-5 shadow-sm">
         <SkeletonBar className="h-7 w-1/2 rounded" />
         {Array.from({ length: 4 }, (_, index) => (
           <div key={index} className="space-y-2">
@@ -286,7 +286,7 @@ export function AdminPageSkeleton() {
         ))}
         <SkeletonBar className="h-11 w-36 rounded-md" />
       </section>
-      <section className="space-y-4 rounded-md bg-white p-5 shadow-sm">
+      <section className="space-y-4 rounded-md bg-surface p-5 shadow-sm">
         <SkeletonBar className="h-6 w-40 rounded" />
         <SkeletonBar className="h-10 w-full rounded-md" />
         <SkeletonBar className="h-10 w-full rounded-md" />
@@ -303,7 +303,7 @@ export function LoginPageSkeleton() {
       className="flex min-h-[60vh] w-full items-center justify-center p-4"
     >
       <span className="sr-only">लगइन पृष्ठ लोड हुँदैछ</span>
-      <section className="w-full space-y-5 rounded-md bg-white p-6 shadow-sm">
+      <section className="w-full space-y-5 rounded-md bg-surface p-6 shadow-sm">
         <SkeletonBar className="mx-auto h-8 w-40 rounded" />
         <SkeletonBar className="h-11 w-full rounded-md" />
         <SkeletonBar className="h-11 w-full rounded-md" />
@@ -316,7 +316,7 @@ export function LoginPageSkeleton() {
 export function DocsPageSkeleton() {
   return (
     <PageLoadingShell>
-      <article className="flex flex-col gap-6 rounded-md bg-white p-6 shadow-sm lg:p-8">
+      <article className="flex flex-col gap-6 rounded-md bg-surface p-6 shadow-sm lg:p-8">
         <LoadingTitle />
         <TextLines count={12} />
       </article>

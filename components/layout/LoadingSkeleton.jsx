@@ -4,7 +4,7 @@ function SkeletonBlock({ className }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse bg-[#E5E7EB] motion-reduce:animate-none ${className}`}
+      className={`animate-pulse bg-skeleton motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -36,7 +36,7 @@ export default function LoadingSkeleton({
               <SkeletonBlock className="aspect-video w-full rounded-md" />
             </div>
             {showGallery && (
-              <div className="flex aspect-video flex-col gap-3 rounded-md bg-white p-4 shadow-sm md:aspect-auto md:h-full">
+              <div className="flex aspect-video flex-col gap-3 rounded-md bg-surface p-4 shadow-sm md:aspect-auto md:h-full">
                 <div className="flex items-center justify-between gap-2">
                   <SkeletonBlock className="h-6 w-28 rounded" />
                   <SkeletonBlock className="h-8 w-24 rounded" />
@@ -53,7 +53,7 @@ export default function LoadingSkeleton({
             )}
           </div>
           {(showLocation || showPhone) && (
-            <section className="space-y-3 rounded-md bg-white p-4 shadow-sm">
+            <section className="space-y-3 rounded-md bg-surface p-4 shadow-sm">
               <SkeletonBlock className="h-6 w-40 rounded" />
               <div className="flex flex-wrap gap-3">
                 {showLocation && (
@@ -65,7 +65,7 @@ export default function LoadingSkeleton({
               </div>
             </section>
           )}
-          <div className="space-y-4 rounded-md bg-white p-6 shadow-sm lg:p-8">
+          <div className="space-y-4 rounded-md bg-surface p-6 shadow-sm lg:p-8">
             <SkeletonBlock className="h-4 w-full rounded" />
             <SkeletonBlock className="h-4 w-11/12 rounded" />
             <SkeletonBlock className="h-4 w-4/5 rounded" />

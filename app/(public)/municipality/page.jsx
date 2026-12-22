@@ -59,8 +59,8 @@ const municipalitySummary = `मेन्छयायेम गाउँपा�
 function SectionHeading({ id, icon: Icon, children }) {
   return (
     <div className="flex items-center gap-2">
-      <Icon aria-hidden="true" className="shrink-0 text-2xl text-[#00796B]" />
-      <h2 id={id} className="text-[22px] font-semibold leading-[30px] text-[#111827]">
+      <Icon aria-hidden="true" className="shrink-0 text-2xl text-brand-accent" />
+      <h2 id={id} className="text-[22px] font-semibold leading-[30px] text-text-primary">
         {children}
       </h2>
     </div>
@@ -76,29 +76,29 @@ export default async function MunicipalityPage() {
   ];
 
   return (
-    <div className="min-h-full bg-[#F3F4F6]">
+    <div className="min-h-full bg-app-bg">
       <Container as="main" className="flex flex-col gap-8 md:gap-10">
         <header className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <Link
               href="/"
               aria-label="पछाडि जानुहोस्"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-900 shadow-sm transition-colors hover:text-[#00796B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] md:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface text-text-primary shadow-sm transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:hidden"
             >
               <IoArrowBackSharp aria-hidden="true" />
             </Link>
-            <h1 className="text-[28px] font-bold leading-[38px] text-[#111827]">
+            <h1 className="text-[28px] font-bold leading-[38px] text-text-primary">
               पालिका विवरण
             </h1>
           </div>
-          <p className="max-w-prose text-sm leading-5 text-[#4B5563] md:text-base md:leading-[26px]">
+          <p className="max-w-prose text-sm leading-5 text-text-secondary md:text-base md:leading-[26px]">
             {pageDescription}
           </p>
         </header>
 
         <section
           aria-labelledby="municipality-intro-heading"
-          className="flex flex-col gap-4 rounded-md bg-white p-4 shadow-sm md:gap-6 md:p-8"
+          className="flex flex-col gap-4 rounded-md bg-surface p-4 shadow-sm md:gap-6 md:p-8"
         >
           <SectionHeading id="municipality-intro-heading" icon={MdLocationCity}>
             मेन्छयायेम परिचय

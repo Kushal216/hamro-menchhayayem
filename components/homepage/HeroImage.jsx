@@ -29,7 +29,7 @@ export default function HeroImage() {
     <section
       aria-label="प्रमुख दृश्यहरू"
       aria-roledescription="carousel"
-      className="relative aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-lg bg-[#00796B] shadow-sm lg:aspect-[16/7] lg:min-h-[320px]"
+      className="relative aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-lg bg-brand-teal shadow-sm lg:aspect-[16/7] lg:min-h-[320px]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -47,16 +47,16 @@ export default function HeroImage() {
         {heroPhotos[heroIndex].title}
       </h1>
       <div className="pointer-events-none absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:px-3">
-        <button type="button" onClick={showPreviousImage} aria-label="अघिल्लो दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow hover:bg-white md:size-10">
+        <button type="button" onClick={showPreviousImage} aria-label="अघिल्लो दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-[#111827] shadow hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:size-10">
           <RiArrowLeftWideFill className="text-2xl" />
         </button>
-        <button type="button" onClick={showNextImage} aria-label="अर्को दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow hover:bg-white md:size-10">
+        <button type="button" onClick={showNextImage} aria-label="अर्को दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-[#111827] shadow hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:size-10">
           <RiArrowRightWideFill className="text-2xl" />
         </button>
       </div>
       <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 flex items-center gap-1 md:bottom-4 md:right-6 md:gap-2">
         {heroPhotos.map((photo, index) => (
-          <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => setHeroIndex(index)} className={`h-2 rounded-full transition-colors ${index === heroIndex ? 'w-5 bg-[#F97316] md:w-6' : 'w-2 bg-white/70 hover:bg-white'}`} />
+          <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => setHeroIndex(index)} className={`h-2 rounded-full border border-black/40 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${index === heroIndex ? 'w-5 bg-alert-orange md:w-6' : 'w-2 bg-white/90 hover:bg-white'}`} />
         ))}
       </div>
     </section>

@@ -40,7 +40,7 @@ const NavigationComponents = ({ children }) => {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded focus:shadow-lg focus:text-black"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:px-4 focus:py-2 focus:rounded focus:shadow-lg focus:text-text-primary"
       >
         Skip to content
       </a>
@@ -70,7 +70,7 @@ const NavigationComponents = ({ children }) => {
               ref={menuRef}
               id="sidebar-nav"
               className={
-                `fixed bottom-0 left-0 top-16 z-20 w-64 overflow-y-auto border-r border-[#D1D5DB] bg-[#E5E7EB] pb-24 shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
+                `fixed bottom-0 left-0 top-16 z-20 w-64 overflow-y-auto border-r border-border-subtle bg-sidebar-bg pb-24 shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
                   isMenuOpen ? 'translate-x-0' : '-translate-x-full'
                 }`
               }
@@ -84,7 +84,7 @@ const NavigationComponents = ({ children }) => {
         )}
 
         {menuNeeded && (
-          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-[#D1D5DB] bg-[#E5E7EB] pb-24 lg:block">
+          <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-border-subtle bg-sidebar-bg pb-24 lg:block">
             <Menubar />
           </aside>
         )}
