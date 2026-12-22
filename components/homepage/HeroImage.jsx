@@ -16,8 +16,20 @@ const heroPhotos = [
 export default function HeroImage() {
   const [heroIndex, setHeroIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const showNextImage = useCallback(() => setHeroIndex((index) => (index + 1) % heroPhotos.length), []);
-  const showPreviousImage = useCallback(() => setHeroIndex((index) => (index - 1 + heroPhotos.length) % heroPhotos.length), []);
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const selectImage = useCallback((index) => {
+    if (index === heroIndex) return;
+    setIsImageLoaded(false);
+    setHeroIndex(index);
+  }, [heroIndex]);
+  const showNextImage = useCallback(
+    () => selectImage((heroIndex + 1) % heroPhotos.length),
+    [heroIndex, selectImage]
+  );
+  const showPreviousImage = useCallback(
+    () => selectImage((heroIndex - 1 + heroPhotos.length) % heroPhotos.length),
+    [heroIndex, selectImage]
+  );
 
   useEffect(() => {
     if (isPaused) return undefined;
@@ -40,7 +52,10 @@ export default function HeroImage() {
         fill
         priority={heroIndex === 0}
         sizes="(max-width: 768px) 100vw, 1200px"
-        className="object-cover"
+        onLoad={() => setIsImageLoaded(true)}
+        className={`object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+          isImageLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#111827cc] via-[#11182730] to-transparent" />
       <h1 className="absolute inset-x-4 bottom-12 text-left text-[22px] font-bold text-white drop-shadow md:inset-x-6 md:bottom-12 md:text-[28px] lg:inset-x-8 lg:bottom-10">
@@ -54,9 +69,9 @@ export default function HeroImage() {
           <RiArrowRightWideFill className="text-2xl" />
         </button>
       </div>
-      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 flex items-center gap-1 md:bottom-4 md:right-6 md:gap-2">
+      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 flex items-center gap-1 md:bottom-4 md:right-6">
         {heroPhotos.map((photo, index) => (
-          <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => setHeroIndex(index)} className={`h-2 rounded-full border border-black/40 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${index === heroIndex ? 'w-5 bg-alert-orange md:w-6' : 'w-2 bg-white/90 hover:bg-white'}`} />
+          <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => selectImage(index)} className={`h-2 rounded-full border border-black/40 shadow-sm transition-[width,background-color] duration-300 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${index === heroIndex ? 'w-5 bg-alert-orange md:w-6' : 'w-2 bg-white/90 hover:bg-white'}`} />
         ))}
       </div>
     </section>
