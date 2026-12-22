@@ -5,11 +5,12 @@ import Menubar from './Menubar';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-const NavigationComponents = ({ children }) => {
+const NavigationComponents = ({ children, footer }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const paths = usePathname().replace(/\/$/, '').split('/');
   const route = paths[1];
   const menuNeeded = !(route == 'admin' || route == 'login' || route == 'docs');
+  const publicChromeNeeded = route !== 'admin' && route !== 'login';
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -45,14 +46,16 @@ const NavigationComponents = ({ children }) => {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30">
-        <Navbar
-          isMenuOpen={isMenuOpen}
-          toggleMenu={toggleMenu}
-          showMenu={showMenu}
-          closeMenu={closeMenu}
-        />
-      </header>
+      {publicChromeNeeded && (
+        <header className="sticky top-0 z-30">
+          <Navbar
+            isMenuOpen={isMenuOpen}
+            toggleMenu={toggleMenu}
+            showMenu={showMenu}
+            closeMenu={closeMenu}
+          />
+        </header>
+      )}
 
       <div className="flex">
         {menuNeeded && (
@@ -89,13 +92,20 @@ const NavigationComponents = ({ children }) => {
           </aside>
         )}
 
-        <main
-          id="main-content"
-          className={`w-full min-h-screen overflow-auto scrollbar-hidden ${!menuNeeded ? '' : 'lg:flex-1'}`}
-        >
-          {children}
-        </main>
+        {route === 'admin' ? (
+          <div className="w-full min-h-screen">
+            {children}
+          </div>
+        ) : (
+          <main
+            id="main-content"
+            className={`w-full min-h-screen overflow-auto scrollbar-hidden ${!menuNeeded ? '' : 'lg:flex-1'}`}
+          >
+            {children}
+          </main>
+        )}
       </div>
+      {publicChromeNeeded && footer}
     </>
   );
 

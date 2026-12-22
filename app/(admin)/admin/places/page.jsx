@@ -1,17 +1,5 @@
-import ManageData from "@/components/Admin/ManageData";
-import ToggleForm from "@/components/Admin/ToggleForm";
-import React from "react";
+import AdminResourcePage from '@/components/Admin/AdminResourcePage';
 
-const page = () => {
-  return (
-    <>
-      <div className="flex justify-center"></div>
-      <div>
-        <ToggleForm title="Add a Place" route="places" />
-        <ManageData route="places" />
-      </div>
-    </>
-  );
-};
-
-export default page;
+export default function PlacesAdminPage() {
+  return <AdminResourcePage route="places" />;
+}

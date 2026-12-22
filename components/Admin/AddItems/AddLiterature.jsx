@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import 'simplemde/dist/simplemde.min.css';
-import { useMemo } from 'react';
 import MarkDownEditor from './MarkDownEditor';
 import ImageInput from '@/components/ImageInput';
 import Input from '../Input';
+import AdminSelect from '../AdminSelect';
 import toast from 'react-hot-toast';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
@@ -62,6 +62,8 @@ export default function LiteratureForm({ patch = false, item }) {
       author,
       likesCount: 0,
     };
+    const requestData = { ...data };
+    if (patch) delete requestData._id;
 
     try {
       setUploading(true);
@@ -78,7 +80,7 @@ export default function LiteratureForm({ patch = false, item }) {
         res = await fetch(`/api/v1/literature/${item._id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify(requestData),
         });
       }
 
@@ -90,9 +92,9 @@ export default function LiteratureForm({ patch = false, item }) {
         throw new Error(message);
       }
       toast.success(`${title} added successfully.`);
+      if (patch) await createLog('update', 'literature', data._id);
+      else await createLog('create', 'literature', data._id);
       await invalidateItemQueries(queryClient, 'literature');
-      if (patch) createLog('update','literature', data._id);
-      else createLog('create','literature', data._id);
       setId('');
       setTitle('');
       setDescription('');
@@ -110,93 +112,95 @@ export default function LiteratureForm({ patch = false, item }) {
   };
 
   return (
-    <>
-      <h1 className="text-3xl font-bold text-blue-600 text-center mb-4">
-        {patch ? 'Update' : 'Add'} Literature
-      </h1>
-
-      <form onSubmit={handleSubmit} className="space-y-5 p-4">
+      <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
+        <div className="grid gap-5 md:grid-cols-2">
         <Input
           required
-          label={'Title'}
-          placeholder="Enter title"
+          label="Title"
+          placeholder="Work title"
           value={title}
           setValue={setTitle}
         />
         <Input
-          label={'custom route'}
-          placeholder="route"
+          label="Public URL"
+          placeholder="e.g. hamro-gaun"
           value={_id}
           setValue={setId}
           disabled={patch}
           required
         />
         <Input
-          label={"Author's name"}
-          placeholder="Author's name"
+          label="Author"
+          placeholder="Author name"
           value={author}
           setValue={setAuthor}
           required
         />
+        </div>
 
-        <label>Description:</label>
-        <MarkDownEditor
-          description={description}
-          setDescription={setDescription}
-        />
+        <label className="grid gap-2 text-sm font-medium text-text-primary">
+          <span>Content</span>
+          <div className="admin-markdown-editor overflow-hidden rounded-lg border border-border-subtle bg-surface">
+            <MarkDownEditor description={description} setDescription={setDescription} />
+          </div>
+        </label>
 
-        <label>
-          Author Image:
+        <div className="grid gap-2 text-sm font-medium text-text-primary">
+          <p>Cover image</p>
           <ImageInput
+            label="Cover image"
             value={coverImage}
             setValue={setCoverImage}
             setUploading={setUploading}
           />
-        </label>
+        </div>
 
-        <div>
-          <label>Video URL:</label>
-
-          <div className="flex gap-2">
+        <fieldset className="grid gap-4 rounded-xl border border-border-subtle bg-app-bg/50 p-4">
+          <legend className="px-1 text-sm font-semibold text-text-primary">
+            Video details (optional)
+          </legend>
+          <div className="grid gap-4 sm:grid-cols-3">
             <Input
-              placeholder="Video ID"
+              label="Video ID"
+              placeholder="YouTube ID"
               value={videoId}
               setValue={setVideoId}
             />
             <Input
+              label="Start time"
               placeholder="0:00 (start time)"
               value={videoStart}
               setValue={setVideoStart}
             />
             <Input
+              label="End time"
               placeholder="1:00 (end time)"
               value={videoEnd}
               setValue={setVideoEnd}
             />
           </div>
-        </div>
+        </fieldset>
 
-        <label>
-          Category:
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="bg-blue-500/10 w-full p-2 rounded"
-          >
-            <option value="story">Story</option>
-            <option value="poem">Poem</option>
-            <option value="article">Article</option>
-          </select>
-        </label>
-
-        <button
-          type="submit"
-          disabled={uploading}
-          className="cursor-pointer font-bold bg-blue-600 mt-4 text-white px-5 py-2 rounded-xl"
+        <AdminSelect
+          label="Category"
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
         >
-          {uploading ? 'Uploading...' : `${patch ? 'Update' : 'Add'} Item`}
-        </button>
+          <option value="">Select a category</option>
+          <option value="story">Story</option>
+          <option value="poem">Poem</option>
+          <option value="article">Article</option>
+        </AdminSelect>
+
+        <div className="flex justify-end border-t border-border-subtle pt-5">
+          <button
+            type="submit"
+            disabled={uploading}
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {uploading ? 'Uploading…' : patch ? 'Save changes' : 'Add work'}
+          </button>
+        </div>
       </form>
-    </>
   );
 }

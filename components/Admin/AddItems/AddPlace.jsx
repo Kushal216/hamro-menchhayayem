@@ -5,6 +5,7 @@ import 'simplemde/dist/simplemde.min.css';
 import MarkDownEditor from './MarkDownEditor';
 import toast from 'react-hot-toast';
 import Input from '../Input';
+import AdminSelect from '../AdminSelect';
 import ImageInput from '@/components/ImageInput';
 import { useRouter } from 'next/navigation';
 import createLog from '@/lib/createLog';
@@ -60,6 +61,8 @@ export default function PlaceForm({ patch = false, item }) {
       region,
       likesCount: 0,
     };
+    const requestData = { ...data };
+    if (patch) delete requestData._id;
 
     try {
       setUploading(true);
@@ -75,7 +78,7 @@ export default function PlaceForm({ patch = false, item }) {
         res = await fetch(`/api/v1/places/${item._id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body: JSON.stringify(requestData),
         });
       }
 
@@ -86,11 +89,11 @@ export default function PlaceForm({ patch = false, item }) {
         toast.error(message);
         throw new Error(message);
       }
-      if (patch) createLog('update','place', data._id);
-      else createLog('create','place', data._id);
       const result = await res.json();
       console.log('Saved successfully:', result);
       toast.success(result.message);
+      if (patch) await createLog('update', 'place', data._id);
+      else await createLog('create', 'place', data._id);
       await invalidateItemQueries(queryClient, 'places');
 
       setTitle('');
@@ -113,115 +116,121 @@ export default function PlaceForm({ patch = false, item }) {
   };
 
   return (
-    <>
-      <div className="text-3xl font-bold text-blue-600 justify-center flex">
-        ADD Places{' '}
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4 p-4 ">
+      <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
+        <div className="grid gap-5 md:grid-cols-2">
         <Input
-          label={'Title'}
-          placeholder="Enter title"
+          label="Title"
+          placeholder="Site name"
           value={title}
           setValue={setTitle}
         />
         <Input
-          label={'custom route'}
-          placeholder="route"
+          label="Public URL"
+          placeholder="e.g. menchhayayem-danda"
           value={_id}
           disabled={patch}
           setValue={setId}
           required
         />
-        <label>Description:</label>
-        <MarkDownEditor
-          description={description}
-          setDescription={setDescription}
-        />
-        <label>
-          Cover Image:
-          <ImageInput
-            value={coverImage}
-            setValue={setCoverImage}
-            setUploading={setUploading}
-          />
+        </div>
+
+        <label className="grid gap-2 text-sm font-medium text-text-primary">
+          <span>Description</span>
+          <div className="admin-markdown-editor overflow-hidden rounded-lg border border-border-subtle bg-surface">
+            <MarkDownEditor description={description} setDescription={setDescription} />
+          </div>
         </label>
 
-        <label>
-          Gallery:
-          <ImageInput
-            multiple
-            value={gallery}
-            setValue={setGallery}
-            setUploading={setUploading}
-          />
-        </label>
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid content-start gap-2 text-sm font-medium text-text-primary">
+            <p>Cover image</p>
+            <ImageInput
+              label="Cover image"
+              value={coverImage}
+              setValue={setCoverImage}
+              setUploading={setUploading}
+            />
+          </div>
+          <div className="grid content-start gap-2 text-sm font-medium text-text-primary">
+            <p>Gallery images</p>
+            <ImageInput
+              multiple
+              label="Gallery images"
+              value={gallery}
+              setValue={setGallery}
+              setUploading={setUploading}
+            />
+          </div>
+        </div>
 
         <Input
-          label={'Location'}
+          label="Map location URL"
           placeholder="https://maps.app.goo.gl/..."
           value={location}
           setValue={setLocation}
         />
 
-        <div>
-          <label>Video URL:</label>
-
-          <div className="flex gap-2">
+        <fieldset className="grid gap-4 rounded-xl border border-border-subtle bg-app-bg/50 p-4">
+          <legend className="px-1 text-sm font-semibold text-text-primary">
+            Video details (optional)
+          </legend>
+          <div className="grid gap-4 sm:grid-cols-3">
             <Input
-              placeholder="Video ID"
+              label="Video ID"
+              placeholder="YouTube ID"
               value={videoId}
               setValue={setVideoId}
             />
             <Input
+              label="Start time"
               placeholder="0:00 (start time)"
               value={videoStart}
               setValue={setVideoStart}
             />
             <Input
+              label="End time"
               placeholder="1:00 (end time)"
               value={videoEnd}
               setValue={setVideoEnd}
             />
           </div>
-        </div>
+        </fieldset>
 
-        <label>
-          Region:
-          <select
+        <div className="grid gap-5 sm:grid-cols-2">
+          <AdminSelect
+            label="Region"
             value={region}
-            onChange={(e) => setRegion(e.target.value)}
-            className="bg-blue-500/10 w-full p-2 rounded"
+            onChange={(event) => setRegion(event.target.value)}
           >
             <option value="menchhayayem">Menchhayayem</option>
             <option value="morahang">Morahang</option>
             <option value="shreejung">Shreejung</option>
             <option value="paunthak">Paunthak</option>
-          </select>
-        </label>
-        <label>
-          Category:
-          <select
+          </AdminSelect>
+          <AdminSelect
+            label="Category"
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="bg-blue-500/10 w-full p-2 rounded"
+            onChange={(event) => setCategory(event.target.value)}
           >
-            <option value="place">Select tourism type</option>
+            <option value="">Select a category</option>
+            <option value="place">General site</option>
             <option value="temple">Temple</option>
             <option value="river">River</option>
             <option value="lake">Lake</option>
             <option value="park">Park</option>
-            <option value="heritage">Heritage Site</option>
-          </select>
-        </label>
+            <option value="heritage">Heritage site</option>
+          </AdminSelect>
+        </div>
 
-        <button
-          type="submit"
-          disabled={uploading}
-          className="cursor-pointer font-bold bg-blue-600 mt-4 text-white px-5 py-2 rounded-xl"
-        >
-          {uploading ? 'Uploading...' : `${patch ? 'Update' : 'Add'} Item`}
-        </button>
+        <div className="flex justify-end border-t border-border-subtle pt-5">
+          <button
+            type="submit"
+            disabled={uploading}
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {uploading ? 'Uploading…' : patch ? 'Save changes' : 'Add site'}
+          </button>
+        </div>
       </form>
-    </>
   );
 }

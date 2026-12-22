@@ -1,104 +1,134 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import Input from '../Input';
 import createLog from '@/lib/createLog';
+import AdminSelect from '../AdminSelect';
+import { invalidateItemQueries } from '@/lib/queries';
 
-export default function UserForm() {
+export default function UserForm({ patch = false, item }) {
   const [name, setName] = useState('');
   const [role, setRole] = useState('contributor');
-  const [_id, setId] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [uploading, setUploading] = useState(false);
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (patch && item) {
+      setName(item.name || '');
+      setRole(item.role || 'contributor');
+      setEmail(item.email || '');
+    }
+  }, [patch, item]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = { name, role, email, password };
+    const data = { name, role, email };
+    if (password) data.password = password;
 
     try {
       setUploading(true);
 
-      const res = await fetch('/api/v1/users', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      setUploading(false);
+      const res = await fetch(
+        patch ? `/api/v1/users/${item._id}` : '/api/v1/users',
+        {
+          method: patch ? 'PATCH' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        }
+      );
 
-      if (!res.ok) {
-        const { message } = await res.json();
-        toast.error(message);
-        throw new Error(message);
-      }
       const result = await res.json();
-      // console.log('Saved successfully:', result);
-      toast.success(result.message);
+      if (!res.ok) {
+        throw new Error(result.message || 'Could not save the user.');
+      }
 
-       createLog('create','user', data._id);
+      toast.success(result.message || 'User saved.');
+      await invalidateItemQueries(queryClient, 'users');
+      await createLog(
+        patch ? 'update' : 'create',
+        'user',
+        item?._id || result.user?._id
+      );
 
-      setName('');
-      setRole('contributor');
-      setId('');
-      setEmail('');
+      if (!patch) {
+        setName('');
+        setRole('contributor');
+        setEmail('');
+      }
       setPassword('');
+      router.refresh();
+    } catch (error) {
+      toast.error(error.message || 'There was a problem saving the user.');
+    } finally {
       setUploading(false);
-    } catch (err) {
-      console.error(err);
-      alert(err.message);
     }
   };
 
   return (
-    <>
-      <div className="text-3xl font-bold text-blue-600 justify-center flex mb-4">
-        ADD User
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4 p-4">
+    <form onSubmit={handleSubmit} className="space-y-5 p-4 sm:p-6">
+      <div className="grid gap-5 md:grid-cols-2">
         <Input
-          label={'Name'}
-          placeholder="Ram Krishna Aryal"
+          required
+          label="Name"
+          placeholder="Full name"
           value={name}
           setValue={setName}
         />
-
-        <label>
-          Role:
-          <select
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            className="bg-blue-500/10 w-full p-2 rounded"
-          >
-            <option value="contributor">Mantri</option>
-            <option value="admin">Raja</option>
-          </select>
-        </label>
-
         <Input
+          required
           type="email"
-          label={'Email'}
-          placeholder="pagal@baula.com"
+          label="Email address"
+          placeholder="name@example.com"
           value={email}
           setValue={setEmail}
         />
+      </div>
 
+      <div className="grid gap-5 md:grid-cols-2">
+        <AdminSelect
+          label="Role"
+          value={role}
+          onChange={(event) => setRole(event.target.value)}
+          disabled={patch}
+        >
+          <option value="contributor">Contributor</option>
+          <option value="admin">Administrator</option>
+        </AdminSelect>
         <Input
           type="password"
-          label={'Password'}
-          placeholder="gopya sutra"
+          label={patch ? 'New password (optional)' : 'Password'}
+          placeholder={patch ? 'Leave blank to keep current password' : 'Enter a secure password'}
           value={password}
           setValue={setPassword}
+          required={!patch}
         />
+      </div>
 
+      <p className="rounded-lg bg-app-bg px-4 py-3 text-sm leading-6 text-text-secondary">
+        {patch
+          ? 'Leave the password blank to keep the current password.'
+          : 'Share this password securely with the user after creating the account.'}
+      </p>
+
+      <div className="flex justify-end border-t border-border-subtle pt-5">
         <button
           type="submit"
           disabled={uploading}
-          className="cursor-pointer mt-2 font-bold bg-blue-600 text-white px-5 py-2 rounded-xl"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-teal px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {uploading ? 'Uploading...' : 'Add Item'}
+          {uploading
+            ? 'Saving…'
+            : patch
+              ? 'Save changes'
+              : 'Add user'}
         </button>
-      </form>
-    </>
+      </div>
+    </form>
   );
 }
