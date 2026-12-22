@@ -71,7 +71,7 @@ export default function DirectoryCard({
               </div>
             )}
           </div>
-          <p className="line-clamp-3 text-sm leading-5 text-text-secondary md:text-base md:leading-6.5">
+          <p className="line-clamp-2 md:line-clamp-3 text-sm leading-5 text-text-secondary md:text-base md:leading-6.5">
             <ShortText text={description} limit={300} />
           </p>
         </div>

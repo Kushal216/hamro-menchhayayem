@@ -217,7 +217,7 @@ export default function HeroImage() {
           {heroPhotos[heroIndex].description}
         </p>
       </div>
-      <div className="pointer-events-none absolute inset-x-3 top-1/2 z-20 flex -translate-y-1/2 justify-between md:px-3">
+      <div className="pointer-events-none absolute inset-x-3 top-1/2 z-10 flex -translate-y-1/2 justify-between md:px-3">
         <button type="button" onClick={showPreviousImage} aria-label="अघिल्लो दृश्य" className="pointer-events-auto flex size-8 items-center justify-center rounded-full bg-white/90 text-[#111827] shadow hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange md:size-10">
           <RiArrowLeftWideFill className="text-2xl" />
         </button>
@@ -225,7 +225,7 @@ export default function HeroImage() {
           <RiArrowRightWideFill className="text-2xl" />
         </button>
       </div>
-      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 z-20 flex items-center gap-1 md:bottom-4 md:right-6">
+      <div role="group" aria-label="स्लाइड नियन्त्रण" className="absolute bottom-3 right-4 z-10 flex items-center gap-1 md:bottom-4 md:right-6">
         {heroPhotos.map((photo, index) => (
           <button key={photo.src} type="button" aria-label={`स्लाइड ${index + 1}`} aria-current={index === heroIndex ? 'true' : undefined} onClick={() => selectImage(index)} className={`h-2 rounded-full border border-black/40 shadow-sm transition-[width,background-color] duration-300 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-alert-orange ${index === heroIndex ? 'w-5 bg-alert-orange md:w-6' : 'w-2 bg-white/90 hover:bg-white'}`} />
         ))}

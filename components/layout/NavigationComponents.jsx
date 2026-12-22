@@ -73,7 +73,7 @@ const NavigationComponents = ({ children, footer }) => {
               ref={menuRef}
               id="sidebar-nav"
               className={
-                `fixed bottom-0 left-0 top-16 z-20 w-64 overflow-y-auto border-r border-border-subtle bg-sidebar-bg pb-24 shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
+                `fixed bottom-0 left-0 top-16 z-20 w-64 overflow-y-auto border-r border-border-subtle bg-sidebar-bg pb-24 shadow-xl transition-[translate] duration-300 ease-in-out lg:hidden ${
                   isMenuOpen ? 'translate-x-0' : '-translate-x-full'
                 }`
               }
