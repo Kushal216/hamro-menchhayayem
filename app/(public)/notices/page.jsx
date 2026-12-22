@@ -27,7 +27,6 @@ function formatNoticeDate(value) {
 }
 
 const FACEBOOK_PAGE_LINK = 'https://www.facebook.com/menchhayayemmun/';
-const FACEBOOK_PAGE_URL = encodeURIComponent(FACEBOOK_PAGE_LINK);
 
 export default async function NoticesPage() {
   await connectMongoDB();
@@ -41,18 +40,7 @@ export default async function NoticesPage() {
       <h1 className="text-[28px] font-bold leading-9.5 text-text-primary">
         सूचनाहरू
       </h1>
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)]">
-        <div className="rounded-md bg-surface p-3 shadow-sm">
-          <iframe
-            src={`https://www.facebook.com/plugins/page.php?href=${FACEBOOK_PAGE_URL}&tabs=timeline&width=500&height=600`}
-            width="100%"
-            height={600}
-            style={{ border: 0, maxWidth: 500 }}
-            title="Facebook page posts"
-            className="mx-auto"
-          />
-        </div>
-        <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4">
           <section className="rounded-md bg-surface p-5 shadow-sm md:p-6">
             <div className="flex items-center gap-2 text-brand-teal">
               <MdFacebook aria-hidden="true" className="text-2xl" />
@@ -98,7 +86,6 @@ export default async function NoticesPage() {
               ))}
             </div>
           )}
-        </div>
       </div>
     </Container>
   );
