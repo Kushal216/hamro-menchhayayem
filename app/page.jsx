@@ -67,16 +67,16 @@ export default async function HomePage() {
           <HomeSectionTitle><span id="suchanaharu-heading">सूचनाहरू</span></HomeSectionTitle>
           {notices.length > 0 ? (
             <div className="flex flex-col gap-3 md:gap-4">
-              {notices.map((notice, index) => (
-                <Link key={notice.title} href="/notices" className="group flex flex-col gap-2 rounded-md bg-white p-4 text-[#111827] shadow-sm transition-shadow hover:shadow-md md:gap-3 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]">
+              {notices.map((notice) => (
+                <Link key={notice.id} href={`/notices/${notice.id}`} className="group flex flex-col gap-2 rounded-md bg-white p-4 text-[#111827] shadow-sm transition-shadow hover:shadow-md md:gap-3 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]">
                   <div className="flex items-start justify-between gap-2 md:gap-3">
                     <h3 className="text-base font-bold leading-7 group-hover:text-[#00796B] md:text-lg">{notice.title}</h3>
                     <span className="shrink-0 whitespace-nowrap pt-1 text-[10px] tabular-nums text-[#4B5563] md:text-xs">{notice.date}</span>
                   </div>
                   <p className="line-clamp-2 text-sm leading-6 text-[#4B5563]">{notice.description}</p>
-                  {index === 0 && (
+                  {notice.gallery?.length > 0 && (
                     <div className="flex items-center gap-1" aria-label="संलग्न तस्बिरहरू">
-                      {['/images/home-notice-1.png', '/images/home-notice-2.png', '/images/home-culture.png'].map((src) => (
+                      {notice.gallery.slice(0, 3).map((src) => (
                         <span key={src} className="relative h-9 w-12 shrink-0 overflow-hidden rounded-sm bg-[#E7F3EF]">
                           <Image src={src} alt="" fill sizes="48px" className="object-cover" />
                         </span>

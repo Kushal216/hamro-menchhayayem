@@ -14,6 +14,7 @@ export default function CoverImage({
   route,
   video,
   gallery,
+  showGalleryLink = true,
 }) {
   const [showVideo, setShowVideo] = useState(false);
   const path = usePathname().replace(/\/$/, '').split('/')[1];
@@ -24,7 +25,8 @@ export default function CoverImage({
         .slice(0, 6)
     : [];
   const hasGalleryImages = galleryImages.length > 0;
-  const hasGalleryRoute = path !== 'literature' && path !== 'articles';
+  const hasGalleryRoute =
+    showGalleryLink && path !== 'literature' && path !== 'articles';
 
   return (
     <section className="flex flex-col gap-3">

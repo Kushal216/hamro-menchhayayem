@@ -5,9 +5,9 @@ import { fetchItem } from '@/lib/fetchItem';
 import CoverImage from './CoverImage';
 import MarkdownViewer from './MarkdownViewer';
 
-export default async function ItemDetails({ route, id }) {
-  const res = await fetchItem(route, id);
-  const item = res.data;
+export default async function ItemDetails({ route, id, initialItem }) {
+  const item = initialItem ?? (await fetchItem(route, id)).data;
+  const isNotice = route === 'notices';
 
   return (
     <Container>
@@ -16,12 +16,21 @@ export default async function ItemDetails({ route, id }) {
         <h1 className="text-[28px] font-bold leading-[38px] text-[#111827]">
           {item.title}
         </h1>
+        {item.date && (
+          <p className="-mt-4 text-sm leading-6 text-[#4B5563]">{item.date}</p>
+        )}
+        {isNotice && (
+          <section className="rounded-md bg-white p-6 shadow-sm lg:p-8">
+            <MarkdownViewer content={item.description} />
+          </section>
+        )}
         <CoverImage
           title={item.title}
           coverImage={item.coverImage || '/images/fallback-image.jpg'}
           route={`/${route}/${id}`}
           video={item.video}
           gallery={item.gallery}
+          showGalleryLink={route !== 'notices'}
         />
         {(item.location || item.phoneNo) && (
           <section
@@ -66,9 +75,11 @@ export default async function ItemDetails({ route, id }) {
             </div>
           </section>
         )}
-        <section className="rounded-md bg-white p-6 shadow-sm lg:p-8">
-          <MarkdownViewer content={item.description} />
-        </section>
+        {!isNotice && (
+          <section className="rounded-md bg-white p-6 shadow-sm lg:p-8">
+            <MarkdownViewer content={item.description} />
+          </section>
+        )}
       </div>
     </Container>
   );
