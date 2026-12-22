@@ -53,7 +53,15 @@ export default function DirectoryCard({
                     <FaMapMarkerAlt size={18} aria-hidden="true" />
                   </a>
                 )}
-                
+                {phoneHref && (
+                  <a
+                    href={phoneHref}
+                    aria-label={`${title} मा फोन सम्पर्क गर्नुहोस्`}
+                    className="pointer-events-auto relative z-20 flex min-h-11 min-w-11 items-center justify-center rounded-full text-[#00796B] transition-colors hover:bg-[#E7F3EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
+                  >
+                    <IoCall size={18} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             )}
           </div>
