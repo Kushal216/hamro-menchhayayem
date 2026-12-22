@@ -1,6 +1,10 @@
 export const metadata = {
-  title: '४०४ - पेज भेटिएन',
-  description: 'fallback page for invalid route.',
+  title: 'पृष्ठ भेटिएन | हाम्रो मेन्छ्यायेम',
+  description: 'अनुरोध गरिएको पृष्ठ फेला परेन।',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function TourismLayout({ children }) {

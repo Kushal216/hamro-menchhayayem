@@ -4,6 +4,7 @@ import HeroImage from '@/components/homepage/HeroImage';
 import Container from '@/components/layout/Container';
 import ToastTrigger from '@/components/ToastTrigger';
 import notices from '@/app/Data/Notices';
+import { createPageMetadata, SITE_DESCRIPTION, SITE_NAME } from '@/lib/seo';
 import { MdChevronRight, MdLocationOn, MdMenuBook, MdTempleHindu } from 'react-icons/md';
 
 const features = [
@@ -109,13 +110,9 @@ export default async function HomePage() {
 }
 
 export async function generateMetadata() {
-  return {
-    title: 'हाम्रो मेन्छयायेम',
-    openGraph: {
-      title: 'हाम्रो मेन्छयायेम',
-      type: 'article',
-      url: process.env.NEXT_PUBLIC_SITE_URL || 'https://hamromenchhayayem.vercel.app',
-      images: [{ url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://hamromenchhayayem.vercel.app'}/images/og-image.webp`, width: 1200, height: 630, alt: 'हाम्रो मेन्छयायेम' }],
-    },
-  };
+  return createPageMetadata({
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    path: '/',
+  });
 }

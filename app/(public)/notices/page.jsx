@@ -2,7 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Container from '@/components/layout/Container';
 import notices from '@/app/Data/Notices';
+import {
+  createPageMetadata,
+  SITE_NAME,
+  getSeoDescription,
+} from '@/lib/seo';
 import { MdChevronRight } from 'react-icons/md';
+
+export const metadata = createPageMetadata({
+  title: `सूचनाहरू | ${SITE_NAME}`,
+  description:
+    'मेन्छ्यायेम गाउँपालिकाका सार्वजनिक सूचना, कार्यक्रम र नागरिक जानकारी।',
+  path: '/notices',
+});
 
 export default function NoticesPage() {
   return (

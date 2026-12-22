@@ -1,8 +1,11 @@
-export const metadata = {
-  title: 'सांस्कृिती - हाम्रो मेन्छ्यायेम',
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata = createPageMetadata({
+  title: 'संस्कृति | हाम्रो मेन्छ्यायेम',
   description:
-    'This page shows the cultural identities of the people living in menchhayayem rm',
-};
+    'मेन्छ्यायेमका संस्कृति, परम्परा, चाडपर्व र सांस्कृतिक पहिचानबारे जानकारी।',
+  path: '/cultures',
+});
 
 export default function CulturesLayout({ children }) {
   return <>{children}</>;

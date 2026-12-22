@@ -3,6 +3,10 @@ import ToasterContainer from '@/components/ToasterContainer';
 export const metadata = {
   title: 'Admin - Hamro Menchhayayem',
   description: 'This is the Admin of Hamro Menchhayayem Website.',
+  robots: {
+    index: false,
+    follow: false,
+  },
   icons: {
     icon: '/images/logo.webp',
   },
