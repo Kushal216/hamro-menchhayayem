@@ -14,7 +14,7 @@
 
 ## Structure
 - `app/(public)/*` public pages; `app/(admin)/admin/*` admin (protected by `proxy.js`).
-- `app/api/v1/{auth,places,cultures,literature,schools,people,users,logs,upload,swagger}`.
+- `app/api/v1/{auth,places,cultures,literature,schools,people,users,logs,site-content,upload,swagger}`.
 - `components/{layout,homepage,sections,ui,Admin}` for shared UI.
 - `lib/fetchItem.js` (`fetchData`, `fetchItem`) fetches server-side using `API_BASE_URL`; uses Next revalidate.
 - `models/*` define Mongoose schemas; `temp-refined-design/` is the homepage visual reference.
@@ -33,3 +33,6 @@
 - Keep public pages server-rendered where practical. TanStack Query data is prefetched with `PrefetchedQuery` and hydrated into client components; query definitions live in `lib/queries.js`.
 - Public SEO metadata is built with `lib/seo.js`; detail-page social images should use the item's `coverImage`. Keep sitemap and robots behavior in `app/sitemap.js` and `app/robots.js`.
 - Preserve the homepage hero behavior in `components/homepage/HeroImage.jsx`: preload the next image, crossfade only after it loads, pause/resume autoplay on hover, and keep carousel controls independently clickable. Optional slide `link` values accept site-relative paths (for example `/places/gaukhuri-dham`) or absolute HTTP(S) URLs and navigate in the same tab.
+- Editable homepage, About, municipality, and contact content is stored in page-level models and served from `/api/v1/site-content/{home|about|municipality|contacts}`. GET is public; PUT/PATCH require an admin token.
+- Admins edit these documents at `/admin/site-content`; the editor supports adding/removing slides, cards, creator profiles, contact groups, and entries, plus uploading images through Cloudinary.
+- Seed missing initial content with `npm run seed:site-content`; it reads `data/site-content.seed.json` and `DB_URL`, and leaves existing documents unchanged. Notices remain on their current source until Goal 2; the municipality anthem audio stays hardcoded.
