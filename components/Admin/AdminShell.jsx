@@ -15,6 +15,7 @@ import {
   MdPlace,
   MdSchool,
   MdPeopleAlt,
+  MdSettings,
 } from 'react-icons/md';
 import AdminThemeToggle from './AdminThemeToggle';
 import LogoutButton from './LogoutButton';
@@ -32,6 +33,7 @@ const navigationGroups = [
       { label: 'Schools', href: '/admin/schools', icon: MdSchool },
       { label: 'Representatives', href: '/admin/people', icon: MdGroups },
       { label: 'Literature', href: '/admin/literature', icon: MdMenuBook },
+      { label: 'Site content', href: '/admin/site-content', icon: MdSettings },
     ],
   },
   {

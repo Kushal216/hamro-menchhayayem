@@ -10,6 +10,7 @@ import {
   MdMenuBook,
   MdPlace,
   MdSchool,
+  MdSettings,
 } from 'react-icons/md';
 
 const sections = [
@@ -47,6 +48,13 @@ const sections = [
     route: 'literature',
     icon: MdMenuBook,
     tone: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  },
+  {
+    title: 'Site content',
+    description: 'Homepage, About, municipality, and contact information',
+    route: 'site-content',
+    icon: MdSettings,
+    tone: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
   },
 ];
 
