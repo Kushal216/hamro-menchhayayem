@@ -8,6 +8,11 @@ const nextConfig = {
         destination: '/articles/:path*',
         permanent: true,
       },
+      {
+        source: '/suchanaharu',
+        destination: '/notices',
+        permanent: true,
+      },
     ];
   },
   images: {
