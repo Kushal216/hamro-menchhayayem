@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import AdminPageHeader from '@/components/Admin/AdminPageHeader';
 import SiteContentEditor from '@/components/Admin/SiteContentEditor';
 import fetchData from '@/lib/fetchItem';
@@ -25,6 +25,7 @@ const pageConfig = {
 
 export default async function SiteContentEditorPage({ params }) {
   const { key } = await params;
+  if (key === 'home') redirect('/admin/homepage');
   if (!Object.hasOwn(pageConfig, key)) notFound();
   const config = pageConfig[key];
 

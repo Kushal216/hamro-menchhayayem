@@ -1,14 +1,8 @@
 import Link from 'next/link';
 import AdminPageHeader from '@/components/Admin/AdminPageHeader';
-import { MdArrowForward, MdContacts, MdHome, MdInfo, MdLocationCity } from 'react-icons/md';
+import { MdArrowForward, MdContacts, MdInfo, MdLocationCity } from 'react-icons/md';
 
 const contentPages = [
-  {
-    key: 'home',
-    title: 'Homepage',
-    description: 'Edit hero slides and homepage feature cards.',
-    icon: MdHome,
-  },
   {
     key: 'about',
     title: 'About us',
