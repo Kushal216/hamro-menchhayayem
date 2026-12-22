@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MdAccountBalance, MdCall, MdHome, MdInfo, MdLandscape, MdMenuBook, MdSchool, MdTempleHindu } from 'react-icons/md';
+import { MdAccountBalance, MdCall, MdHome, MdInfo, MdLandscape, MdMenuBook, MdNotifications, MdSchool, MdTempleHindu } from 'react-icons/md';
 
 const links = [
   { href: '/', label: 'गृहपृष्ठ', Icon: MdHome },
+  { href: '/notices', label: 'सूचनाहरू', Icon: MdNotifications },
   { href: '/places', label: 'पर्यटकीय स्थलहरू', Icon: MdLandscape },
   { href: '/cultures', label: 'सांस्कृतिक पहिचान', Icon: MdTempleHindu },
   { href: '/schools', label: 'विद्यालयहरू', Icon: MdSchool },
