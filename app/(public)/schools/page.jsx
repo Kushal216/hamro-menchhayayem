@@ -1,6 +1,6 @@
-import SchoolCard from "@/components/ui/SchoolCard";
+import DirectoryCard from '@/components/ui/DirectoryCard';
 import RouteTitle from '@/components/layout/RouteTitle';
-import fetchData from "@/lib/fetchItem";
+import fetchData from '@/lib/fetchItem';
 
 export default async function SchoolPage() {
     const res = await fetchData('schools');
@@ -27,16 +27,15 @@ export default async function SchoolPage() {
     <>
       <RouteTitle title={'हाम्रा शिक्षण संस्थाहरु'} />
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-        {data.map((item, index) => (
-          <SchoolCard
-            key={index}
+        {data.map((item) => (
+          <DirectoryCard
+            key={item._id}
+            href={`/schools/${item._id}`}
             image={item.coverImage || '/images/fallback-image.jpg'}
             title={item.title}
-            id={item._id}
             description={item.description}
-            phone={item.phone}
-            location={item.location}
-            likes={item.likes || 0}
+            contactNo={item.phoneNo}
+            locationUrl={item.location}
           />
         ))}
       </div>

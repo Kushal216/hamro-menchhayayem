@@ -1,4 +1,4 @@
-import TourismCard from '@/components/ui/TourismCard';
+import DirectoryCard from '@/components/ui/DirectoryCard';
 import Container from '@/components/layout/Container';
 import fetchData from '@/lib/fetchItem';
 import Link from 'next/link';
@@ -44,12 +44,12 @@ async function TourismPage() {
           className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2"
         >
           {data.map((item) => (
-            <TourismCard
+            <DirectoryCard
+              href={`/places/${item._id}`}
               key={item._id}
               image={item.coverImage || '/images/fallback-image.jpg'}
-              id={item._id}
               title={item.title}
-              location={item.location}
+              locationUrl={item.location}
               description={item.description}
             />
           ))}
