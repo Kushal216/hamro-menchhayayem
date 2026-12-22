@@ -6,8 +6,7 @@ export default function Providers({ children }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="light"
       storageKey="hamro-theme"
     >
       {children}
