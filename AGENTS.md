@@ -23,15 +23,13 @@
 - Follow existing patterns/style in nearby files; keep JS/JSX (no TS migration).
 - Preserve API/schema field names (`title`, `description`, `coverImage`, `gallery`, `location`, `likesCount`, etc.).
 - Nepali/Devanagari copy is primary; keep existing wording when wiring backend data.
+- Keep admin UI in English except for the login page.
 - Homepage redesign must match `temp-refined-design/` exactly, except `सुचनाहरु` stays hardcoded (no backend).
 - Reuse existing assets/data; do not add placeholder design assets unless asked.
 - Use `next/image` and existing icon/style patterns; avoid unnecessary comments.
 - Never expose/log secrets or commit `.env` values.
 
-## UI Refining Update Phase
-The site is currently ongoing UI Updates, while doing so keep in mind these:
-- The UI references are in temp-refined-design
-- The UI components are needed to be almost exactly like the designs specified in that directory
-- The updated UI components are needed to support the existing data flow i.e. backend or static assets that are used by old ui components
-- When updating UI, first read how the old component is wired, and then update that component with the new one
-- If u incur any ambiguity between the refined design and the existing infra for data then ask me don't assume things
+## Current UI and data-flow notes
+- Keep public pages server-rendered where practical. TanStack Query data is prefetched with `PrefetchedQuery` and hydrated into client components; query definitions live in `lib/queries.js`.
+- Public SEO metadata is built with `lib/seo.js`; detail-page social images should use the item's `coverImage`. Keep sitemap and robots behavior in `app/sitemap.js` and `app/robots.js`.
+- Preserve the homepage hero behavior in `components/homepage/HeroImage.jsx`: preload the next image, crossfade only after it loads, pause/resume autoplay on hover, and keep carousel controls independently clickable. Optional slide `link` values accept site-relative paths (for example `/places/gaukhuri-dham`) or absolute HTTP(S) URLs and navigate in the same tab.
