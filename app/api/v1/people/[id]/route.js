@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import People from '@/models/people';
 import isLoggedIn, { isAdmin } from '@/lib/middlewares/validateAuth';
+import { cleanupRemovedCloudinaryImages } from '@/lib/cloudinary.js';
 
 /**
  * @swagger
@@ -64,6 +65,7 @@ export async function PUT(req, { params }) {
   try {
     const body = await req.json();
 
+    const previousPerson = await People.findById(id).lean();
     const updatedPerson = await People.findByIdAndUpdate(
       id,
       { $set: body },
@@ -76,11 +78,16 @@ export async function PUT(req, { params }) {
         { status: 404 }
       );
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousPerson,
+      updatedPerson
+    );
 
     return NextResponse.json(
       {
         message: 'Person updated successfully',
         data: updatedPerson,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       },
       { status: 200 }
     );
@@ -108,11 +115,16 @@ export async function DELETE(req, { params }) {
     if (!deletedPerson) {
       return NextResponse.json({ data: 'Person not found' }, { status: 404 });
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      deletedPerson,
+      null
+    );
 
     return NextResponse.json(
       {
         message: 'Person deleted successfully',
         id: deletedPerson._id,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       },
       { status: 200 }
     );
@@ -144,6 +156,7 @@ export async function PATCH(req, { params }) {
       );
     }
 
+    const previousPerson = await People.findById(id).lean();
     const updatedPerson = await People.findByIdAndUpdate(
       id,
       { $set: updates },
@@ -156,11 +169,16 @@ export async function PATCH(req, { params }) {
         { status: 404 }
       );
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousPerson,
+      updatedPerson
+    );
 
     return NextResponse.json(
       {
         message: 'Person partially updated successfully',
         data: updatedPerson,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       },
       { status: 200 }
     );

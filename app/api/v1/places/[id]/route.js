@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import isLoggedIn, { isAdmin } from '@/lib/middlewares/validateAuth';
 import Places from '@/models/places';
+import { cleanupRemovedCloudinaryImages } from '@/lib/cloudinary.js';
 
 /**
  * @swagger
@@ -54,6 +55,7 @@ export async function PATCH(req, { params }) {
   const { id } = await params;
   const body = await req.json();
   try {
+    const previousPlace = await Places.findById(id).lean();
     const updated = await Places.findByIdAndUpdate(
       id,
       { $set: body },
@@ -63,9 +65,14 @@ export async function PATCH(req, { params }) {
     if (!updated) {
       return NextResponse.json({ message: 'Not found' }, { status: 404 });
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousPlace,
+      updated
+    );
     return NextResponse.json({
       message: `Updated Places ${updated.title}`,
       data: updated,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json(
@@ -107,11 +114,13 @@ export async function PUT(req, { params }) {
         category: body.category,
       }
     );
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(place, body);
 
     return NextResponse.json({
       message: `replaced places ${body.title} with ${body.title}`,
       id: id,
       data: dbResponse,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json(
@@ -135,9 +144,11 @@ export async function DELETE(req, { params }) {
     const place = await Places.findByIdAndDelete(id);
 
     if (place) {
+      const cleanupWarning = await cleanupRemovedCloudinaryImages(place, null);
       return NextResponse.json({
         message: `deleted ${place.title}`,
         data: place,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       });
     } else {
       return NextResponse.json(

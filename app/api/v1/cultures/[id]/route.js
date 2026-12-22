@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Culture from '@/models/culture';
 import isLoggedIn, { isAdmin } from '@/lib/middlewares/validateAuth';
+import { cleanupRemovedCloudinaryImages } from '@/lib/cloudinary.js';
 
 /**
  * @swagger
@@ -57,6 +58,7 @@ export async function PATCH(req, { params }) {
   const body = await req.json();
 
   try {
+    const previousCulture = await Culture.findById(id).lean();
     const updated = await Culture.findByIdAndUpdate(
       id,
       { $set: body }, // only update provided fields
@@ -66,10 +68,15 @@ export async function PATCH(req, { params }) {
     if (!updated) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousCulture,
+      updated
+    );
 
     return NextResponse.json({
       message: `Updated culture ${updated.title}`,
       data: updated,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json({
@@ -113,11 +120,13 @@ export async function PUT(req, { params }) {
         category: body.category,
       }
     );
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(culture, body);
 
     return NextResponse.json({
       message: `replaced culture ${body.title} with ${body.title}`,
       id: id,
       data: dbResponse,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
       return NextResponse.json({
@@ -142,9 +151,11 @@ export async function DELETE(req, { params }) {
     const culture = await Culture.findByIdAndDelete(id);
 
     if (culture) {
+      const cleanupWarning = await cleanupRemovedCloudinaryImages(culture, null);
       return NextResponse.json({
         message: `deleted ${culture.title}`,
         data: culture,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       });
     } else {
       return NextResponse.json(

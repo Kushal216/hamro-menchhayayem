@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Literature from '@/models/literature';
 import isLoggedIn, { isAdmin } from '@/lib/middlewares/validateAuth';
+import { cleanupRemovedCloudinaryImages } from '@/lib/cloudinary.js';
 
 /**
  * @swagger
@@ -52,6 +53,7 @@ export async function PATCH(req, { params }) {
   const body = await req.json();
 
   try {
+    const previousLiterature = await Literature.findById(id).lean();
     const updated = await Literature.findByIdAndUpdate(
       id,
       { $set: body }, // only update provided fields
@@ -61,10 +63,15 @@ export async function PATCH(req, { params }) {
     if (!updated) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousLiterature,
+      updated
+    );
 
     return NextResponse.json({
       message: `Updated literature ${updated.title}`,
       data: updated,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json(
@@ -105,11 +112,16 @@ export async function PUT(req, { params }) {
         category: body.category,
       }
     );
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      literature,
+      body
+    );
 
     return NextResponse.json({
       message: `replaced literature ${body.title} with ${body.title}`,
       id: id,
       data: dbResponse,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json(
@@ -133,9 +145,14 @@ export async function DELETE(req, { params }) {
     const literature = await Literature.findByIdAndDelete(id);
 
     if (literature) {
+      const cleanupWarning = await cleanupRemovedCloudinaryImages(
+        literature,
+        null
+      );
       return NextResponse.json({
         message: `deleted ${literature.title}`,
         data: literature,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       });
     } else {
       return NextResponse.json(

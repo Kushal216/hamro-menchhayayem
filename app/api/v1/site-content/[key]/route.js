@@ -4,6 +4,7 @@ import ContactDirectory from '@/models/contactDirectory.js';
 import HomeContent from '@/models/homeContent.js';
 import MunicipalityContent from '@/models/municipalityContent.js';
 import { isAdmin } from '@/lib/middlewares/validateAuth';
+import { cleanupRemovedCloudinaryImages } from '@/lib/cloudinary.js';
 
 const contentModels = {
   home: HomeContent,
@@ -100,6 +101,7 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
 
+    const previousContent = await Model.findById(key).lean();
     const content = await Model.findOneAndReplace(
       { _id: key },
       { ...result.content, _id: key },
@@ -111,8 +113,15 @@ export async function PUT(request, { params }) {
         strict: 'throw',
       }
     ).select('-__v');
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousContent,
+      content
+    );
 
-    return NextResponse.json({ data: content });
+    return NextResponse.json({
+      data: content,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
+    });
   } catch (error) {
     if (error instanceof SyntaxError) {
       return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
@@ -139,6 +148,7 @@ export async function PATCH(request, { params }) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
 
+    const previousContent = await Model.findById(key).lean();
     const content = await Model.findByIdAndUpdate(
       key,
       { $set: result.content },
@@ -148,7 +158,14 @@ export async function PATCH(request, { params }) {
     if (!content) {
       return NextResponse.json({ error: 'Site content not found.' }, { status: 404 });
     }
-    return NextResponse.json({ data: content });
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousContent,
+      content
+    );
+    return NextResponse.json({
+      data: content,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
+    });
   } catch (error) {
     if (error instanceof SyntaxError) {
       return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });

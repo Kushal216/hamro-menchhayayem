@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import School from '@/models/school.js';
 import isLoggedIn, { isAdmin } from '@/lib/middlewares/validateAuth';
+import { cleanupRemovedCloudinaryImages } from '@/lib/cloudinary.js';
 
 /**
  * @swagger
@@ -72,10 +73,12 @@ export async function PUT(req, { params }) {
         phoneNo: body.phoneNo,
       }
     );
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(school, body);
     return NextResponse.json({
       message: `replaced school ${body.title} with ${body.title}`,
       id: id,
       data: dbResponse,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json(
@@ -96,6 +99,7 @@ export async function PATCH(req, { params }) {
   const body = await req.json();
 
   try {
+    const previousSchool = await School.findById(id).lean();
     const updated = await School.findByIdAndUpdate(
       id,
       { $set: body },
@@ -105,10 +109,15 @@ export async function PATCH(req, { params }) {
     if (!updated) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
+    const cleanupWarning = await cleanupRemovedCloudinaryImages(
+      previousSchool,
+      updated
+    );
 
     return NextResponse.json({
       message: `Updated school ${updated.title}`,
       data: updated,
+      ...(cleanupWarning ? { cleanupWarning } : {}),
     });
   } catch (err) {
     return NextResponse.json(
@@ -131,9 +140,11 @@ export async function DELETE(req, { params }) {
     const school = await School.findByIdAndDelete(id);
 
     if (school) {
+      const cleanupWarning = await cleanupRemovedCloudinaryImages(school, null);
       return NextResponse.json({
         message: `deleted ${school.title}`,
         data: school,
+        ...(cleanupWarning ? { cleanupWarning } : {}),
       });
     } else {
       return NextResponse.json(
