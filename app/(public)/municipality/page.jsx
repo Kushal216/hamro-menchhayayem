@@ -1,24 +1,28 @@
-import Titlebar from '@/components/ui/Titlebar';
-import RouteTitle from '@/components/layout/RouteTitle';
+import Container from '@/components/layout/Container';
 import Audio from '@/components/ui/Audio';
 import OurCard from '@/components/ui/OurCard';
-import fetchData from '@/lib/fetchItem';
 import MarkdownViewer from '@/components/layout/MarkdownViewer';
-export default async function HomePage() {
-  const res = await fetchData('people');
-  const data = res?.data || [];
+import fetchData from '@/lib/fetchItem';
+import Link from 'next/link';
+import { IoArrowBackSharp } from 'react-icons/io5';
+import {
+  MdGridView,
+  MdGroups,
+  MdLocationCity,
+  MdMusicNote,
+} from 'react-icons/md';
 
-  const introduction = `
+const pageDescription =
+  'मेन्छयायेम गाउँपालिकाको आधिकारिक प्रशासनिक परिचय, वडा संरचना, पालिका गान तथा जनप्रतिनिधिहरूको विवरण।';
 
-मेन्छयायेम गाउँपालिका, कोशी प्रदेशको तेह्रथुम जिल्लामा अवस्थित उत्तर–पूर्वी गाउँपालिका हो, जसको क्षेत्रफल ७०.०९ वर्ग कि.मि. फैलिएको छ। यहाँको भू–भाग दुर्गम भए पनि अत्यन्तै मनोरम छ, जहाँ उच्च पहाडी क्षेत्र, खोला–नाला, समथल बेसी, र लालीगुराँसको घना जंगलले प्राकृतिक सौन्दर्य थपेको छ। ऐतिहासिक र धार्मिक दृष्टिले पनि मेन्छयायेम महत्वपूर्ण छ; यहाँ प्राचीन समयमा तेनाहाङ राजाको दरबार, गौखुरी धाम, र मेन्छयायेम डाँडा जस्ता स्थलहरू रहेका छन्।
+const introduction = `मेन्छयायेम गाउँपालिका, कोशी प्रदेशको तेह्रथुम जिल्लामा अवस्थित उत्तर–पूर्वी गाउँपालिका हो, जसको क्षेत्रफल ७०.०९ वर्ग कि.मि. फैलिएको छ। यहाँको भू–भाग दुर्गम भए पनि अत्यन्तै मनोरम छ, जहाँ उच्च पहाडी क्षेत्र, खोला–नाला, समथल बेसी, र लालीगुराँसको घना जंगलले प्राकृतिक सौन्दर्य थपेको छ। ऐतिहासिक र धार्मिक दृष्टिले पनि मेन्छयायेम महत्वपूर्ण छ; यहाँ प्राचीन समयमा तेनाहाङ राजाको दरबार, गौखुरी धाम, र मेन्छयायेम डाँडा जस्ता स्थलहरू रहेका छन्।
 
-स्थानीय तहको नाम स्थानीय पहिचान, सांस्कृतिक, भाषिक र जातीय सभ्यताका आधारमा राखिएको हो र मेन्छयायेमको नाम लिम्बू धर्म तथा संस्कृतिमा आधारित छ। किम्बदन्ती अनुसार, ‘मेन्छया’ र ‘येप’ शब्दको अपभ्रंशबाट ‘मेन्छयायेम’ नाम उत्पन्न भएको हो। मेन्छयायेम डाँडा तेह्रथुम, संखुवासभा र ताप्लेजुङ जिल्लाको संगम स्थलमा अवस्थित छ र यस डाँडाको धार्मिक तथा सांस्कृतिक महत्वले गाउँपालिकाको जीवनशैली, रीतिरिवाज, र धर्म–संस्कृतिमा गहिरो प्रभाव पारेको छ।
+स्थानीय तहको नाम स्थानीय पहिचान, सांस्कृतिक, भाषिक र जातीय सभ्यताका आधारमा राखिएको हो र मेन्छयायेमको नाम लिम्बू धर्म तथा संस्कृतिमा आधारित छ। किम्बदन्ती अनुसार, ‘मेन्छया’ र ‘येप’ शब्दको अपभ्रंशबाट ‘मेन्छयायेम’ नाम उत्पन्न भएको हो। मेन्छयायेम डाँडा तेह्रथुम, संखुवासभा र ताप्लेजुङ जिल्लाको संगम स्थलमा अवस्थित छ र यस डाँडाको धार्मिक तथा सांस्कृतिक महत्वले गाउँपालिकाको जीवनशैली, रीतिरिवाज, र धर्म–संस्कृतिमा गहिरो प्रभाव पारेको छ।`;
 
-गाउँपालिकामा कुल ६ वटा वडाहरू रहेका छन्, जसको विवरण यस प्रकार छ:
+const wardIntroduction =
+  'गाउँपालिकामा कुल ६ वटा वडाहरू रहेका छन्, जसको विवरण यस प्रकार छ:';
 
-## वडा विवरण
-
-- **वडा १**
+const wardDetails = `- **वडा १**
   - कार्यालयको स्थान: डाँडागाउँ
   - साबिकको वडा: पौठाक १, २, ३ र ४
   - क्षेत्रफल: १०.९७ वर्ग कि.मि.
@@ -39,74 +43,123 @@ export default async function HomePage() {
   - क्षेत्रफल: १०.३५ वर्ग कि.मि.
 
 - **वडा ५**
-    - कार्यालयको स्थान: मोराहाङ्ग बजार
-    - साबिकको वडा: श्रीजुङ १, २, ३, ७, ८
-    - क्षेत्रफल: १५.७५ वर्ग कि.मि.
+  - कार्यालयको स्थान: मोराहाङ्ग बजार
+  - साबिकको वडा: श्रीजुङ १, २, ३, ७, ८
+  - क्षेत्रफल: १५.७५ वर्ग कि.मि.
 
 - **वडा ६**
   - कार्यालयको स्थान: मोराहाङ्ग बजार
   - साबिकको वडा: मोराहाङ ४, ५, ६, ९
-  - क्षेत्रफल: १८.४९ वर्ग कि.मि.
-  #
+  - क्षेत्रफल: १८.४९ वर्ग कि.मि.`;
 
-मेन्छयायेम गाउँपालिकाले सांस्कृतिक विविधता, ऐतिहासिक महत्त्व र प्राकृतिक सौन्दर्यको अद्वितीय मिश्रण प्रस्तुत गर्दछ, जसले पर्यटक, अनुसन्धानकर्ता, र स्थानीय बासिन्दा सबैका लागि आकर्षणको केन्द्र बनेको छ।
+const municipalitySummary = `मेन्छयायेम गाउँपालिकाले सांस्कृतिक विविधता, ऐतिहासिक महत्त्व र प्राकृतिक सौन्दर्यको अद्वितीय मिश्रण प्रस्तुत गर्दछ, जसले पर्यटक, अनुसन्धानकर्ता, र स्थानीय बासिन्दा सबैका लागि आकर्षणको केन्द्र बनेको छ।
 
-**वेबसाइट:** [menchhayayemmun.gov.np](https://menchhayayemmun.gov.np)
-`;
+**वेबसाइट:** [menchhayayemmun.gov.np](https://menchhayayemmun.gov.np)`;
+
+function SectionHeading({ id, icon: Icon, children }) {
   return (
-    <>
-      <RouteTitle title={'पालिका विवरण'} />
-      <div className="flex-4/5 ">
-        <div className="lg:mt-5">
-          <Titlebar title="मेन्छयायेम परीचय" />
-          <div className="px-4 py-2 md:text-xl text-justify ">
-            <MarkdownViewer content={introduction} />
-          </div>
-        </div>
-
-        <Audio />
-      </div>
-
-      <Titlebar title="जनप्रतिनिधी" />
-
-      {data
-        .filter((item) => item.position === 'अध्यक्ष')
-        .map((item, index) => (
-          <OurCard
-            key={`adhakshya-${index}`}
-            image={item.photo}
-            name={item.name}
-            position={item.position}
-            email={item.email}
-            phone={item.phone}
-            facebook={item.facebook}
-            imgHeight={250}
-            imgWidth={250}
-            height={350}
-            width={350}
-          />
-        ))}
-
-      <div className="flex justify-center mb-5 mt-5 gap-10">
-        {data
-          .filter((item) => item.position !== 'अध्यक्ष')
-          .map((item, index) => (
-            <OurCard
-              key={`other-${index}`}
-              image={item.photo}
-              name={item.name}
-              position={item.position}
-              email={item.email}
-              phone={item.phone}
-              facebook={item.facebook}
-              imgHeight={250}
-              imgWidth={250}
-              height={350}
-              width={500}
-            />
-          ))}
-      </div>
-    </>
+    <div className="flex items-center gap-2">
+      <Icon aria-hidden="true" className="shrink-0 text-2xl text-[#00796B]" />
+      <h2 id={id} className="text-[22px] font-semibold leading-[30px] text-[#111827]">
+        {children}
+      </h2>
+    </div>
   );
 }
+
+export default async function MunicipalityPage() {
+  const res = await fetchData('people');
+  const people = res?.data || [];
+  const representatives = [
+    ...people.filter((item) => item.position === 'अध्यक्ष'),
+    ...people.filter((item) => item.position !== 'अध्यक्ष'),
+  ];
+
+  return (
+    <div className="min-h-full bg-[#F3F4F6]">
+      <Container as="main" className="flex flex-col gap-8 md:gap-10">
+        <header className="flex flex-col gap-1">
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              aria-label="पछाडि जानुहोस्"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-900 shadow-sm transition-colors hover:text-[#00796B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] md:hidden"
+            >
+              <IoArrowBackSharp aria-hidden="true" />
+            </Link>
+            <h1 className="text-[28px] font-bold leading-[38px] text-[#111827]">
+              पालिका विवरण
+            </h1>
+          </div>
+          <p className="max-w-prose text-sm leading-5 text-[#4B5563] md:text-base md:leading-[26px]">
+            {pageDescription}
+          </p>
+        </header>
+
+        <section
+          aria-labelledby="municipality-intro-heading"
+          className="flex flex-col gap-4 rounded-md bg-white p-4 shadow-sm md:gap-6 md:p-8"
+        >
+          <SectionHeading id="municipality-intro-heading" icon={MdLocationCity}>
+            मेन्छयायेम परिचय
+          </SectionHeading>
+          <MarkdownViewer content={introduction} />
+        </section>
+
+        <section
+          aria-labelledby="municipality-wards-heading"
+          className="flex flex-col gap-4 md:gap-6"
+        >
+          <SectionHeading id="municipality-wards-heading" icon={MdGridView}>
+            वडा विवरण
+          </SectionHeading>
+          <MarkdownViewer content={wardIntroduction} />
+          <MarkdownViewer content={wardDetails} listStyle="cards" />
+          <MarkdownViewer content={municipalitySummary} />
+        </section>
+
+        <section
+          aria-labelledby="municipality-anthem-heading"
+          className="flex flex-col gap-4 md:gap-6"
+        >
+          <SectionHeading id="municipality-anthem-heading" icon={MdMusicNote}>
+            मेन्छयायेम गान
+          </SectionHeading>
+          <Audio />
+        </section>
+
+        <section
+          aria-labelledby="municipality-representatives-heading"
+          className="flex flex-col gap-4 md:gap-6"
+        >
+          <SectionHeading
+            id="municipality-representatives-heading"
+            icon={MdGroups}
+          >
+            जनप्रतिनिधी
+          </SectionHeading>
+          {representatives.length > 0 && (
+            <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {representatives.map((item, index) => (
+                <OurCard
+                  key={item._id || index}
+                  image={item.photo}
+                  name={item.name}
+                  position={item.position}
+                  email={item.email}
+                  phone={item.phone}
+                  facebook={item.facebook}
+                  imgHeight={96}
+                  imgWidth={96}
+                  variant="profile"
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </Container>
+    </div>
+  );
+}
+
 export const revalidate = 3600;
